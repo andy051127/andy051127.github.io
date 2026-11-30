@@ -512,13 +512,17 @@
           "적합도 판정 · Lambda",
           "열람 해제"
         ],
+        "colors": [3, 0, 2, 1],
         "note": "앱 ⇄ EC2: HTTPS · REST · JWT / 푸시 · EC2 → Lambda: 커밋 후 비동기 호출 · EC2 ⇄ RDS: JDBC"
       },
       "shots": [
-        ["images/projects/hawe/1.png", "HA`WE 화면 1"],
-        ["images/projects/hawe/2.png", "HA`WE 화면 2"],
-        ["images/projects/hawe/3.png", "HA`WE 화면 3"]
+        ["images/projects/hawe/1.png", "오늘의 미션 알림 · 그룹 홈"],
+        ["images/projects/hawe/2.png", "참여 현황 · 콕 찌르기"],
+        ["images/projects/hawe/3.png", "그룹원 작품 모아보기"],
+        ["images/projects/hawe/4.png", "작품 상세 · 리액션 · 댓글"],
+        ["images/projects/hawe/5.png", "AI 마스코트 별이의 그림 추측 댓글"]
       ],
+      "shotRatio": "9 / 20",
       "lambda": {
         "title": "비전 서비스를 Lambda로 분리한 이유",
         "lead": "430MB 판정 모델을 EC2에 상주시키면 t3.small 메모리가 85%까지 찬다. 서버를 키우는 대신, 사진이 제출될 때만 판정을 Lambda에서 실행하도록 떼어냈다.",
@@ -664,6 +668,14 @@
         ],
         "note": "인쇄 큐를 5초마다 가져와 출력하고, 스풀 큐가 비면 완료 문자 발송"
       },
+      "shots": [
+        ["images/projects/pikcha/1.png", "포토부스 시작 화면"],
+        ["images/projects/pikcha/2.png", "촬영 화면 · 촬영 횟수 · 남은 시간"],
+        ["images/projects/pikcha/3.png", "운영 관리 홈 (모바일 위젯)"],
+        ["images/projects/pikcha/4.png", "웨이팅 리스트 관리"],
+        ["images/projects/pikcha/5.png", "사진 인화 관리 · SMS 재발송"]
+      ],
+      "shotRatio": "16 / 10",
       "options": [
         [
           "--edsdk-worker",
@@ -781,6 +793,14 @@
         ],
         "note": ""
       },
+      "shots": [
+        ["images/projects/ridely/1.png", "지도 · 주변 인프라 검색"],
+        ["images/projects/ridely/2.png", "관광지 상세 · 주변 인프라"],
+        ["images/projects/ridely/3.png", "코스 조건 입력 · 우선순위"],
+        ["images/projects/ridely/4.png", "AI 추천 코스 결과"],
+        ["images/projects/ridely/5.png", "경유지 · 사고다발지 안내"]
+      ],
+      "shotRatio": "1170 / 2532",
       "options": [
         [
           "--distrust-llm",
@@ -872,6 +892,15 @@
         }
       ],
       "extra": null,
+      "shots": [
+        ["images/projects/watchman/1.png", "랜딩 페이지"],
+        ["images/projects/watchman/2.png", "홈 대시보드 · 최근 세션"],
+        ["images/projects/watchman/3.png", "스터디 세션 · 실시간 집중 감지"],
+        ["images/projects/watchman/4.png", "내 공부 통계"],
+        ["images/projects/watchman/5.png", "플래너 · 할 일 · 타임 테이블"],
+        ["images/projects/watchman/6.png", "업적"]
+      ],
+      "shotRatio": "16 / 10",
       "options": [
         [
           "--client-side-vision",
@@ -1398,10 +1427,13 @@
       if (!cv.isConnected) { window.removeEventListener('pointermove', onMove); return; }
       const r = cv.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
-      const dy = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+      /* 로고가 화면 위쪽에 있어 위로 움직일 공간이 적으므로, 위쪽은 로고~화면 위 끝 거리 기준 + 더 큰 기울기 */
+      const cy = r.top + r.height / 2;
+      const up = e.clientY < cy;
+      const dy = (e.clientY - cy) / (up ? Math.max(60, cy * 0.6) : window.innerHeight / 3);
       ptr = true;
       yawTo = Math.max(-1, Math.min(1, dx)) * 0.4;
-      pitchTo = BASE_TILT + Math.max(-1, Math.min(1, dy)) * 0.08;
+      pitchTo = BASE_TILT + Math.max(-1, Math.min(1, dy)) * (up ? 0.5 : 0.16);
     }
     cv.addEventListener('click', () => {
       spinTo = Math.round(spinTo / (Math.PI * 2)) * Math.PI * 2 + Math.PI * 2;
@@ -2149,11 +2181,11 @@
       put('/usr/bin/sudo', BIN(0o4755)); put('/usr/bin/su', BIN(0o4755)); put('/usr/bin/passwd', BIN(0o4755)); put('/usr/bin/gpasswd', BIN(0o4755));
       put('/usr/bin/chsh', BIN(0o4755)); put('/usr/bin/newgrp', BIN(0o4755)); put('/usr/bin/mount', BIN(0o4755)); put('/usr/bin/umount', BIN(0o4755));
       ['adduser', 'addgroup', 'chpasswd', 'cron', 'deluser', 'delgroup', 'fdisk', 'groupadd', 'groupdel', 'groupmod', 'ip', 'iptables', 'mkfs.ext4', 'reboot', 'shutdown', 'sshd', 'useradd', 'userdel', 'usermod', 'visudo'].forEach((n) => put('/usr/sbin/' + n, BIN()));
-      ['breakout', 'invaders'].forEach((n) => put('/usr/games/' + n, BIN()));
       put('/usr/lib/os-release', F(['PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"', 'NAME="Debian GNU/Linux"', 'VERSION_ID="12"', 'VERSION="12 (bookworm)"', 'VERSION_CODENAME=bookworm', 'ID=debian', 'HOME_URL="https://www.debian.org/"', 'SUPPORT_URL="https://www.debian.org/support"', 'BUG_REPORT_URL="https://bugs.debian.org/"']));
       dirs('/usr/lib', ['apt', 'dpkg', 'locale', 'modules', 'openssh', 'python3', 'sudo', 'systemd', 'udev', 'x86_64-linux-gnu']);
       put('/usr/lib64/ld-linux-x86-64.so.2', LN('/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2'));
       dirs('/usr', ['games', 'include', 'libexec', 'src']);
+      ['breakout', 'invaders'].forEach((n) => put('/usr/games/' + n, nd('f', 0o755, 0, 0, { lines: [], kind: 'bin', size: 141936, game: n })));
       dirs('/usr/local', ['bin', 'etc', 'games', 'include', 'lib', 'man', 'sbin', 'share', 'src'], 0o755, 0, 50);
       dirs('/usr/share', ['common-licenses', 'doc', 'info', 'locale', 'man', 'zoneinfo']);
       put('/usr/share/zoneinfo/Asia/Seoul', nd('f', 0o644, 0, 0, { lines: [], kind: 'bin', size: 617 }));
@@ -2474,6 +2506,18 @@
       const ok = (plain, rich) => ({ plain: plain || [], rich: rich || null });
       const fail = (err, hint) => ({ err, hint });
       const openSecret = () => ({ plain: ['Hello World'], rich: [L('decrypting ~/.secrets ... ok', 'muted')], secret: true });
+      const runFile = (abs) => {
+        const r = this.lookup(abs);
+        if (!r.node) return fail('bash: ' + name + ': 그런 파일이나 디렉터리가 없습니다');
+        if (r.node.t === 'd') return fail('bash: ' + name + ': 디렉터리입니다');
+        if (!this.can(r.node, 'x')) return fail('bash: ' + name + ': 허가 거부');
+        if (r.node.game) return { plain: [], rich: [], game: r.node.game };
+        /* /bin/ls 처럼 경로로 부른 일반 명령은 이름만 떼어 그대로 실행 */
+        const base = abs.split('/').pop();
+        if (r.node.kind === 'bin' && base && base.indexOf('/') < 0) return this.cmd([base].concat(args).join(' '), cwd, hist, stdin, piped);
+        return ok([]);
+      };
+      if (name && name.indexOf('/') >= 0) return runFile(this.absPath(name, cwd));
       const readInput = (files, label) => {
         if (files.length === 0) return stdin ? { lines: stdin } : { err: label + ': 파일 이름이 필요합니다. 예) ' + label + ' stack.txt' };
         let acc = [];
@@ -3023,7 +3067,7 @@
         }
         case 'help': {
           const key = (c, d) => L(d, 'bright', ' ' + c.padEnd(24), 'accent');
-          const defs = ['adduser [-m] name', 'cat [file ...]', 'cd [dir]', 'chgrp group file ...', 'chmod mode file ...', 'chown owner file ...', 'clear', 'cp src dest', 'date', 'breakout', 'display image', 'games', 'invaders', 'xdg-open file', 'echo [-n] [arg ...]', 'exit', 'git log', 'grep word [file]', 'groupadd name', 'head [-n N] [file]', 'help', 'history', 'id [user]', 'ls [-la] [dir]', 'man project', 'mkdir dir ...', 'mv src dest', 'neofetch', 'passwd [user]', 'pwd', 'rm [-rf] file ...', 'sort [file]', 'startx', 'su [-] [user]', 'sudo command', 'tail [-n N] [file]', 'tee file', 'touch file ...', 'tree', 'uname -a', 'usermod opts user', 'vi file', 'wc [-l] [file]', 'whoami'];
+          const defs = ['adduser [-m] name', 'cat [file ...]', 'cd [dir]', 'chgrp group file ...', 'chmod mode file ...', 'chown owner file ...', 'clear', 'cp src dest', 'date', 'display image', 'xdg-open file', 'echo [-n] [arg ...]', 'exit', 'git log', 'grep word [file]', 'groupadd name', 'head [-n N] [file]', 'help', 'history', 'id [user]', 'ls [-la] [dir]', 'man project', 'mkdir dir ...', 'mv src dest', 'neofetch', 'passwd [user]', 'pwd', 'rm [-rf] file ...', 'sort [file]', 'startx', 'su [-] [user]', 'sudo command', 'tail [-n N] [file]', 'tee file', 'touch file ...', 'tree', 'uname -a', 'usermod opts user', 'vi file', 'wc [-l] [file]', 'whoami'];
           const cols = [];
           for (let i = 0; i < defs.length; i += 2) cols.push(L((' ' + defs[i]).padEnd(36) + (defs[i + 1] ? ' ' + defs[i + 1] : '')));
           return ok(null, [
@@ -3039,7 +3083,6 @@
             key('cat certs.txt', '자격증'),
             key('cat paper.txt', '논문 요약 (KAICTS 2026)  →  PDF: xdg-open papers/' + PAPER.file),
             key('startx', 'GUI 모드로 전환 (아래로 스크롤)'),
-            key('breakout · invaders', '미니게임: 벽돌깨기 · 외계인 슈팅'),
             key('ls -la', '숨김 파일까지 전체 목록')
           ]));
         }
@@ -3117,9 +3160,10 @@
         case 'echo': return ok([rest.join(' ').replace(/^['"]|['"]$/g, '')]);
         case 'history': return ok(hist.concat([str]).map((h, i) => String(i + 1).padStart(5) + '  ' + h));
         case 'clear': return { plain: [], clear: true };
-        case 'breakout': case 'arkanoid': return { plain: [], rich: [L('Loading /usr/games/breakout ...', 'muted')], game: 'breakout' };
-        case 'invaders': case 'space-invaders': return { plain: [], rich: [L('Loading /usr/games/invaders ...', 'muted')], game: 'invaders' };
-        case 'games': return ok(['breakout    벽돌깨기', 'invaders    외계인 슈팅']);
+        case 'breakout': case 'invaders': {
+          if (this.me().uid === 0) return fail("Command '" + name + "' is available in '/usr/games/" + name + "'", "The command could not be located because '/usr/games' is not included in the PATH environment variable.");
+          return runFile('/usr/games/' + name);
+        }
         case 'startx': return { plain: [], rich: [L('Starting X.Org X Server 21.1 ...', 'muted'), L('Started GUI session.', 'out', '[  OK  ] ', 'accent')], startx: true };
         default: {
           const r = this.resolve(name, cwd);
@@ -3255,7 +3299,7 @@
     }
     completions(v) {
       const parts = v.split(/\s+/);
-      const cmds = ['help', 'ls', 'cd', 'pwd', 'cat', 'head', 'tail', 'grep', 'wc', 'tree', 'file', 'stat', 'vi', 'vim', 'man', 'git', 'neofetch', 'uname', 'whoami', 'id', 'groups', 'who', 'history', 'clear', 'startx', 'echo', 'date', 'sort', 'display', 'xdg-open', 'evince', 'breakout', 'invaders', 'games', 'mkdir', 'rmdir', 'touch', 'rm', 'cp', 'mv', 'ln', 'chmod', 'chown', 'chgrp', 'tee', 'su', 'sudo', 'exit', 'useradd', 'adduser', 'userdel', 'deluser', 'usermod', 'groupadd', 'groupdel', 'gpasswd', 'passwd', 'hostname'];
+      const cmds = ['help', 'ls', 'cd', 'pwd', 'cat', 'head', 'tail', 'grep', 'wc', 'tree', 'file', 'stat', 'vi', 'vim', 'man', 'git', 'neofetch', 'uname', 'whoami', 'id', 'groups', 'who', 'history', 'clear', 'startx', 'echo', 'date', 'sort', 'display', 'xdg-open', 'evince', 'breakout', 'invaders', 'mkdir', 'rmdir', 'touch', 'rm', 'cp', 'mv', 'ln', 'chmod', 'chown', 'chgrp', 'tee', 'su', 'sudo', 'exit', 'useradd', 'adduser', 'userdel', 'deluser', 'usermod', 'groupadd', 'groupdel', 'gpasswd', 'passwd', 'hostname'];
       if (parts.length === 1) return cmds.filter((x) => x.startsWith(parts[0]) && x !== parts[0]);
       const last = parts[parts.length - 1];
       const head = parts.slice(0, -1).join(' ') + ' ';
@@ -3601,7 +3645,7 @@
   input.addEventListener('focus', () => {
     setTimeout(() => { out.scrollTop = out.scrollHeight; input.scrollIntoView({ block: 'nearest' }); }, 300);
   });
-  skipBtn.addEventListener('click', finishBoot);
+  skipBtn.addEventListener('click', () => { finishBoot(); scrollToGui(); });
 
   const term = $('top');
   if (window.visualViewport) {
@@ -3786,6 +3830,8 @@
   let manId = null;
   let manBug = 0;
   let manErdFull = false;
+  let manArchFresh = false;   // 상세 페이지를 새로 열 때만 아키텍처 패킷 애니메이션을 재생
+  const ARCH_PAL = ['#55FFFF', '#55FF55', '#FF55FF', '#FFFF55'];
   let manReturn = null;
   let pushed = false;
   let backTimer = null;
@@ -3901,30 +3947,41 @@
 
     if (m.shots) {
       s = sec('SCREENSHOTS');
-      const g = el('div', 'man-ind man-shots');
+      const wide = m.shotRatio && (([w, h]) => w / h)(m.shotRatio.split('/').map(Number)) > 1;
+      const g = el('div', 'man-ind man-shots' + (wide ? ' wide' : ''));
+      if (m.shotRatio) g.style.setProperty('--shot-ar', m.shotRatio);
+      g.style.setProperty('--shot-n', Math.min(5, m.shots.length));
       m.shots.forEach((sh) => {
         const f = el('figure', 'man-shot');
         const im = el('img');
         im.alt = sh[1]; im.loading = 'lazy';
-        im.addEventListener('error', () => { f.classList.add('empty'); im.remove(); });
+        im.addEventListener('error', () => { f.classList.add('empty'); (im.parentNode || im).remove(); });
         im.src = sh[0];
-        f.appendChild(im);
-        f.appendChild(el('figcaption', null, sh[0].split('/').pop()));
+        const a = el('a', 'man-shot-link');
+        a.href = sh[0]; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', sh[1] + ' (새 탭에서 크게 보기)');
+        a.appendChild(im);
+        f.appendChild(a);
+        f.appendChild(el('figcaption', null, sh[1]));
         g.appendChild(f);
       });
       s.appendChild(g); manBody.appendChild(s);
     }
 
     s = sec('ARCHITECTURE');
-    const ar = el('div', 'man-ind man-arch');
+    const ar = el('div', 'man-ind man-arch' + (manArchFresh ? '' : ' pkt-done'));
+    manArchFresh = false;
     const cols = el('div', 'man-cols');
     m.arch.forEach((c, i) => {
+      const color = ARCH_PAL[i % ARCH_PAL.length];
       if (i > 0) {
         const w = el('div', 'man-wire'); w.setAttribute('aria-hidden', 'true');
         const pk = el('span', 'pkt'); pk.style.animationDelay = (i * 0.6) + 's';
+        pk.style.background = ARCH_PAL[(i - 1) % ARCH_PAL.length];
         w.appendChild(pk); cols.appendChild(w);
       }
       const col = el('div', 'man-col');
+      col.style.setProperty('--c', color);
       col.appendChild(el('span', 'man-lbl', c.label));
       c.items.forEach((it) => {
         const b = el('div', 'man-box' + (c.hl ? ' hl' : ''));
@@ -3944,10 +4001,13 @@
           const pk = el('span', 'pkt'); pk.style.animationDelay = (i * 0.4) + 's';
           w.appendChild(pk); ch.appendChild(w);
         }
-        ch.appendChild(el('span', 'man-chip', x));
+        const chip = el('span', 'man-chip', x);
+        const ci = m.extra.colors ? m.extra.colors[i] : null;
+        if (ci != null) chip.style.setProperty('--c', ARCH_PAL[ci]);
+        ch.appendChild(chip);
       });
-      if (m.extra.note) ch.appendChild(el('span', 'man-note', m.extra.note));
       ar.appendChild(ch);
+      if (m.extra.note) ar.appendChild(el('span', 'man-note', m.extra.note));
     }
     s.appendChild(ar);
     if (m.lambda) s.appendChild(lambdaBlock(m.lambda));
@@ -4051,8 +4111,11 @@
   function showMan(id, fromTerminal) {
     if (!MAN[id]) return;
     if (man.hidden) manReturn = fromTerminal ? input : document.activeElement;
+    man.classList.toggle('man-gui', !fromTerminal);
+    manClose.textContent = fromTerminal ? 'q 닫기' : '닫기 ×';
     manId = id;
     manBug = 0;
+    manArchFresh = true;
     renderMan();
     manMsg.textContent = '';
     manCmd.value = '';
@@ -4524,6 +4587,12 @@
     r.appendChild(d);
     r.appendChild(el('span', 'row-date', p.period));
     r.appendChild(el('span', 'pr-arrow', '→'));
+    if (p.featured) {
+      r.classList.add('proj-featured');
+      d.appendChild(el('span', 'pr-role', p.role));
+      d.appendChild(el('span', 'pr-evidence', p.tags.join(' · ')));
+      d.appendChild(el('span', 'pr-cta', '프로젝트 상세 보기 →'));
+    }
     r.addEventListener('click', () => openMan(p.id, false));
     $('project-grid').appendChild(r);
   });
