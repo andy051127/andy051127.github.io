@@ -165,10 +165,10 @@
         "# HA`WE",
         "> 그룹마다 매일 미션이 열리고, 내가 먼저 답해야 그룹원의 답이 보이는 모바일 그룹 앱",
         "",
-        "- 기간: 2026.09 ~ (커밋 170개)",
+        "- 기간: 2026.09 ~ (커밋 207개)",
         "- 팀: Sapphire Developers (4인) · KAICTS 학술대회 논문",
         "- 역할: 백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계",
-        "- 스택: Spring Boot · Java 25 · MyBatis · Flyway · MySQL(RDS) · Python FastAPI · ONNX · SwiftUI · Jetpack Compose",
+        "- 스택: Spring Boot 4 · Java 25 · MyBatis · Flyway · MariaDB / MySQL(RDS) · Python FastAPI · ONNX · Solidity · web3j · SwiftUI · Jetpack Compose",
         "",
         "## 문제 → 해결",
         "청년 고립 문제에서 출발했다. 혼자 지내는 청년이 늘면서 가까운 사람과도 연락이 뜸해지고, 일상을 먼저 꺼내기가 부담스러워진다.",
@@ -176,33 +176,47 @@
         "",
         "## 아키텍처",
         "```",
-        "[iOS · SwiftUI]  [Android · Compose]     ← 그림 분류는 기기 안 (TFLite int8)",
+        "[iOS · SwiftUI]  [Android · Compose]     ← 그림 인식 · 얼굴 모자이크는 기기 안",
         "        │ REST + JWT",
         "        ▼",
-        "Spring Boot ──> MyBatis ──> MySQL (RDS)",
-        "   ├─ @Scheduled 미션 발행 ──> LLM (서버가 검증 · 폴백)",
+        "Spring Boot ──> MyBatis ──> MySQL (RDS) · Flyway V1–V10",
+        "   ├─ @Scheduled 미션 발행 ──> 틀 선택(톰슨 샘플링) ──> LLM (서버가 검증 · 폴백)",
         "   ├─ 커밋 후 비동기 ──> 비전 서비스 Lambda (VPC · CLIP + ONNX)",
-        "   └─ 파일 저장 ──> S3 (presigned URL)",
+        "   ├─ 배지 outbox ──> 민팅 워커 ──> EVM 체인 (소울바운드 토큰)",
+        "   └─ 파일 저장 ──> S3 (비공개 버킷)",
         "```",
         "",
         "## 핵심 설계",
         "- 서버 주도 LLM 생성: 틀·시각은 서버가 정하고 LLM은 문장만 채움. 길이·형식·유사도 재검증, 실패 시 고정 문장 폴백",
         "- \"제출해야 열람\"을 앱의 블러가 아니라 서버 423 Locked로 강제",
         "- AI 작업은 커밋 이후 별도 스레드로 분리 → 제출 응답이 AI를 기다리지 않음",
-        "- LLM에는 닉네임·제출 내용을 보내지 않음 (개인정보 최소화)",
+        "- LLM에는 닉네임·그룹명·제출 내용을 보내지 않음. 검색어 확장과 밴딧에도 같은 원칙 (개인정보 최소화)",
+        "- 미션 틀 선택: 그룹별 계층형 톰슨 샘플링 밴딧 (ε 0.05 · 반복 감점 · 7일 40% 상한). random/bandit 전환, 선택 확률을 기록해 오프폴리시 평가",
+        "- 블록체인 업적 배지: DB가 원본이고 체인은 발급 증명. outbox + 단일 워커라 체인 장애가 제출을 막지 않고, 탈퇴 시 토큰 소각",
+        "- 지난 미션 검색: LLM은 검색어만 확장하고 Nori 형태소로 매칭. 내 그룹의 마감됐거나 제출한 미션만 나와 열람 잠금을 우회하지 못함",
         "",
         "## 측정 결과",
-        "- 그림 모델: Quick, Draw! 테스트셋 top-1 93.1% · int8 모델 158KB",
+        "- 그림 모델: Quick, Draw! 테스트셋 top-1 93.1% (팀원 그림 206장 86.4%) · int8 모델 158KB",
         "- 사진–주제 적합도: ROC-AUC 0.958 (사진 177장 기준)",
         "- ONNX fp16 전환: 설치 2.3GB → 0.7GB, 시작 36초 → 2초, 판정 변화 0",
+        "- 밴딧 (합성 시뮬레이션): 누적 후회 랜덤 대비 54% · 최근 30일 1인당 보상 +9.5%",
         "",
         "## 트러블슈팅",
         "### HTTP-400  비전 서비스 호출 실패",
         "- 원인: Java HTTP 클라이언트의 h2c 업그레이드 요청을 uvicorn이 거절",
         "- 해결: HTTP/1.1로 고정하고, 실제 클라이언트로 재현하는 회귀 테스트 추가",
+        "### UNIQUE-NULL  전역 밴딧 통계 행 중복",
+        "- 원인: MariaDB UNIQUE는 NULL을 여러 개 허용해, group_id가 NULL인 전역 행이 중복 생성됨",
+        "- 해결: 전역 범위는 group_id = 0으로 저장 (FK 없음, 그룹 삭제 시 서비스가 먼저 정리)",
+        "### CHAIN-DOWN  체인 장애와 배지 발급",
+        "- 원인: 체인 RPC가 멈추면 배지 발급이 제출 흐름까지 막을 수 있음",
+        "- 해결: outbox 테이블 + 단일 워커 + 영수증 재확인. 체인이 꺼져 있으면 ISSUED_OFFCHAIN으로 두고 켜질 때 일괄 발행",
         "",
         "## 한계",
         "- 실사용자 데이터가 없어 참여율 향상은 주장하지 않음",
+        "- 밴딧 수치는 합성 환경 시뮬레이션 결과",
+        "- 배지는 중앙 서버가 판정·발급하며, 공개 테스트넷(Base Sepolia)에는 아직 배포하지 않음",
+        "- 원격 푸시 알림은 미구현 (앱 내 알림 목록만)",
         "",
         "## 링크",
         "- GitHub: https://github.com/Maenghansoo1/Sapphire"
@@ -471,7 +485,11 @@
             ],
             [
               "미션 스케줄러 · 비동기 처리",
-              "룸 선택(편성) · 결과 재검증 · 커밋 후 비동기"
+              "틀 선택(톰슨 샘플링 밴딧) · LLM 결과 재검증 · 커밋 후 비동기"
+            ],
+            [
+              "배지 outbox 워커",
+              "15초 폴링 · 민팅 · 영수증 재확인 · 탈퇴 시 소각 · web3j"
             ]
           ]
         },
@@ -481,11 +499,11 @@
           "items": [
             [
               "비전 서비스 (Lambda)",
-              "ECR 컨테이너 · ONNX Runtime · CLIP 사진-주제 적합도 · 다국어 문장 임베딩"
+              "ECR 컨테이너 · ONNX Runtime · CLIP 사진-주제 적합도 · 다국어 텍스트 인코더"
             ],
             [
               "RDS · MySQL",
-              "JDBC · 그룹 · 미션 · 제출 · 댓글"
+              "JDBC · 테이블 21개 · Flyway V1–V10"
             ]
           ]
         },
@@ -495,11 +513,15 @@
           "items": [
             [
               "S3",
-              "사진 · 그림 파일 업로드"
+              "사진 · 그림 파일 (비공개 버킷)"
             ],
             [
-              "LLM 게이트웨이",
-              "Amazon Bedrock (Claude) · 톤 · 주제 → 미션 문장"
+              "LLM API",
+              "Anthropic Messages API (Claude) · 미션 문장 · 검색어 확장"
+            ],
+            [
+              "EVM 체인",
+              "소울바운드 배지 (ERC-721 + ERC-5192) · Base Sepolia 목표, 미배포"
             ]
           ]
         }
@@ -513,7 +535,7 @@
           "열람 해제"
         ],
         "colors": [3, 0, 2, 1],
-        "note": "앱 ⇄ EC2: HTTPS · REST · JWT / 푸시 · EC2 → Lambda: 커밋 후 비동기 호출 · EC2 ⇄ RDS: JDBC"
+        "note": "앱 ⇄ EC2: REST · JWT · EC2 → Lambda: 커밋 후 비동기 호출 · EC2 ⇄ RDS: JDBC"
       },
       "shots": [
         ["images/projects/hawe/1.png", "오늘의 미션 알림 · 그룹 홈"],
@@ -571,13 +593,22 @@
         ],
         [
           "--privacy",
-          "LLM에는 닉네임·제출 내용을 보내지 않음"
+          "LLM에는 닉네임·그룹명·제출 내용을 보내지 않음. 검색어 확장과 밴딧에도 같은 원칙"
+        ],
+        [
+          "--bandit",
+          "미션 틀은 그룹별 계층형 톰슨 샘플링으로 선택. random/bandit 전환, 선택 확률을 기록해 오프폴리시 평가"
+        ],
+        [
+          "--soulbound",
+          "업적 배지는 DB가 원본, 체인은 발급 증명. outbox + 단일 워커로 체인 장애가 제출을 막지 않음"
         ]
       ],
       "results": [
-        "그림 모델: Quick, Draw! 테스트셋 top-1 93.1% · int8 모델 158KB",
+        "그림 모델: Quick, Draw! 테스트셋 top-1 93.1% (팀원 그림 206장 86.4%) · int8 모델 158KB",
         "사진–주제 적합도: ROC-AUC 0.958 (사진 177장 기준)",
-        "ONNX fp16 전환: 설치 2.3GB → 0.7GB, 시작 36초 → 2초, 판정 변화 0"
+        "ONNX fp16 전환: 설치 2.3GB → 0.7GB, 시작 36초 → 2초, 판정 변화 0",
+        "밴딧 (합성 시뮬레이션): 누적 후회 랜덤 대비 54% · 최근 30일 1인당 보상 +9.5%"
       ],
       "bugs": [
         {
@@ -585,10 +616,25 @@
           "title": "비전 서비스 호출 실패",
           "cause": "Java HTTP 클라이언트의 h2c 업그레이드 요청을 uvicorn이 거절",
           "fix": "HTTP/1.1로 고정하고, 실제 클라이언트로 재현하는 회귀 테스트 추가"
+        },
+        {
+          "code": "UNIQUE-NULL",
+          "title": "전역 밴딧 통계 행 중복",
+          "cause": "MariaDB UNIQUE는 NULL을 여러 개 허용해, group_id가 NULL인 전역 행이 중복 생성됨",
+          "fix": "전역 범위는 group_id = 0으로 저장 (FK 없음, 그룹 삭제 시 서비스가 먼저 정리)"
+        },
+        {
+          "code": "CHAIN-DOWN",
+          "title": "체인 장애와 배지 발급",
+          "cause": "체인 RPC가 멈추면 배지 발급이 제출 흐름까지 막을 수 있음",
+          "fix": "outbox 테이블 + 단일 워커 + 영수증 재확인. 체인이 꺼져 있으면 ISSUED_OFFCHAIN으로 두고 켜질 때 일괄 발행"
         }
       ],
       "notes": [
-        "실사용자 데이터가 없어 참여율 향상은 주장하지 않음"
+        "실사용자 데이터가 없어 참여율 향상은 주장하지 않음",
+        "밴딧 수치는 합성 환경 시뮬레이션 결과",
+        "배지는 중앙 서버가 판정·발급하며, 공개 테스트넷(Base Sepolia)에는 아직 배포하지 않음",
+        "원격 푸시 알림은 미구현 (앱 내 알림 목록만)"
       ],
       "links": [
         [
@@ -1045,7 +1091,7 @@
       "meta": [
         [
           "DBMS",
-          "MariaDB"
+          "MariaDB (로컬) / MySQL (RDS)"
         ],
         [
           "접근",
@@ -1053,11 +1099,11 @@
         ],
         [
           "스키마",
-          "Flyway"
+          "Flyway V1–V10 (적용된 파일은 수정하지 않음)"
         ],
         [
           "규모",
-          "테이블 14개 · 사용자·그룹·미션·제출·소통·AI 영역"
+          "테이블 21개 · 사용자·그룹·미션·제출·소통·AI·밴딧·배지 영역"
         ]
       ],
       "points": [
@@ -1076,6 +1122,14 @@
         [
           "계산으로 대신한 테이블",
           "도장(참잘했어요·지각)은 별도 테이블 없이 제출 여부와 is_late로 계산하고, token_version으로 비밀번호 변경 시 기존 JWT를 끊어요."
+        ],
+        [
+          "체인과 분리한 배지 발급",
+          "user_badges와 badge_mint_jobs(outbox)를 한 트랜잭션에 쓰고, 워커가 따로 민팅해요. 체인이 멈춰도 제출은 막히지 않아요."
+        ],
+        [
+          "흔적을 남기지 않는 탈퇴",
+          "CASCADE 없이 민팅 작업 → 배지 → 체인 계정 → 사용자 순으로 지우고, chain_burn_jobs에는 주소만 남겨 탈퇴 후 사용자와 이어지지 않아요."
         ]
       ]
     },
@@ -1541,10 +1595,10 @@
             "# HA`WE",
             "> 그룹마다 매일 미션이 열리고, 내가 먼저 답해야 그룹원의 답이 보이는 모바일 그룹 앱",
             "",
-            "- 기간: 2026.09 ~ (커밋 170개)",
+            "- 기간: 2026.09 ~ (커밋 207개)",
             "- 팀: Sapphire Developers (4인) · KAICTS 학술대회 논문",
             "- 역할: 백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계",
-            "- 스택: Spring Boot · Java 25 · MyBatis · Flyway · MySQL(RDS) · Python FastAPI · ONNX · SwiftUI · Jetpack Compose",
+            "- 스택: Spring Boot 4 · Java 25 · MyBatis · Flyway · MariaDB / MySQL(RDS) · Python FastAPI · ONNX · Solidity · web3j · SwiftUI · Jetpack Compose",
             "",
             "## 문제 → 해결",
             "청년 고립 문제에서 출발했다. 혼자 지내는 청년이 늘면서 가까운 사람과도 연락이 뜸해지고, 일상을 먼저 꺼내기가 부담스러워진다.",
@@ -1552,33 +1606,47 @@
             "",
             "## 아키텍처",
             "```",
-            "[iOS · SwiftUI]  [Android · Compose]     ← 그림 분류는 기기 안 (TFLite int8)",
+            "[iOS · SwiftUI]  [Android · Compose]     ← 그림 인식 · 얼굴 모자이크는 기기 안",
             "        │ REST + JWT",
             "        ▼",
-            "Spring Boot ──> MyBatis ──> MySQL (RDS)",
-            "   ├─ @Scheduled 미션 발행 ──> LLM (서버가 검증 · 폴백)",
+            "Spring Boot ──> MyBatis ──> MySQL (RDS) · Flyway V1–V10",
+            "   ├─ @Scheduled 미션 발행 ──> 틀 선택(톰슨 샘플링) ──> LLM (서버가 검증 · 폴백)",
             "   ├─ 커밋 후 비동기 ──> 비전 서비스 Lambda (VPC · CLIP + ONNX)",
-            "   └─ 파일 저장 ──> S3 (presigned URL)",
+            "   ├─ 배지 outbox ──> 민팅 워커 ──> EVM 체인 (소울바운드 토큰)",
+            "   └─ 파일 저장 ──> S3 (비공개 버킷)",
             "```",
             "",
             "## 핵심 설계",
             "- 서버 주도 LLM 생성: 틀·시각은 서버가 정하고 LLM은 문장만 채움. 길이·형식·유사도 재검증, 실패 시 고정 문장 폴백",
             "- \"제출해야 열람\"을 앱의 블러가 아니라 서버 423 Locked로 강제",
             "- AI 작업은 커밋 이후 별도 스레드로 분리 → 제출 응답이 AI를 기다리지 않음",
-            "- LLM에는 닉네임·제출 내용을 보내지 않음 (개인정보 최소화)",
+            "- LLM에는 닉네임·그룹명·제출 내용을 보내지 않음. 검색어 확장과 밴딧에도 같은 원칙 (개인정보 최소화)",
+            "- 미션 틀 선택: 그룹별 계층형 톰슨 샘플링 밴딧 (ε 0.05 · 반복 감점 · 7일 40% 상한). random/bandit 전환, 선택 확률을 기록해 오프폴리시 평가",
+            "- 블록체인 업적 배지: DB가 원본이고 체인은 발급 증명. outbox + 단일 워커라 체인 장애가 제출을 막지 않고, 탈퇴 시 토큰 소각",
+            "- 지난 미션 검색: LLM은 검색어만 확장하고 Nori 형태소로 매칭. 내 그룹의 마감됐거나 제출한 미션만 나와 열람 잠금을 우회하지 못함",
             "",
             "## 측정 결과",
-            "- 그림 모델: Quick, Draw! 테스트셋 top-1 93.1% · int8 모델 158KB",
+            "- 그림 모델: Quick, Draw! 테스트셋 top-1 93.1% (팀원 그림 206장 86.4%) · int8 모델 158KB",
             "- 사진–주제 적합도: ROC-AUC 0.958 (사진 177장 기준)",
             "- ONNX fp16 전환: 설치 2.3GB → 0.7GB, 시작 36초 → 2초, 판정 변화 0",
+            "- 밴딧 (합성 시뮬레이션): 누적 후회 랜덤 대비 54% · 최근 30일 1인당 보상 +9.5%",
             "",
             "## 트러블슈팅",
             "### HTTP-400  비전 서비스 호출 실패",
             "- 원인: Java HTTP 클라이언트의 h2c 업그레이드 요청을 uvicorn이 거절",
             "- 해결: HTTP/1.1로 고정하고, 실제 클라이언트로 재현하는 회귀 테스트 추가",
+            "### UNIQUE-NULL  전역 밴딧 통계 행 중복",
+            "- 원인: MariaDB UNIQUE는 NULL을 여러 개 허용해, group_id가 NULL인 전역 행이 중복 생성됨",
+            "- 해결: 전역 범위는 group_id = 0으로 저장 (FK 없음, 그룹 삭제 시 서비스가 먼저 정리)",
+            "### CHAIN-DOWN  체인 장애와 배지 발급",
+            "- 원인: 체인 RPC가 멈추면 배지 발급이 제출 흐름까지 막을 수 있음",
+            "- 해결: outbox 테이블 + 단일 워커 + 영수증 재확인. 체인이 꺼져 있으면 ISSUED_OFFCHAIN으로 두고 켜질 때 일괄 발행",
             "",
             "## 한계",
             "- 실사용자 데이터가 없어 참여율 향상은 주장하지 않음",
+            "- 밴딧 수치는 합성 환경 시뮬레이션 결과",
+            "- 배지는 중앙 서버가 판정·발급하며, 공개 테스트넷(Base Sepolia)에는 아직 배포하지 않음",
+            "- 원격 푸시 알림은 미구현 (앱 내 알림 목록만)",
             "",
             "## 링크",
             "- GitHub: https://github.com/Maenghansoo1/Sapphire"
@@ -1746,12 +1814,14 @@
       return {
         hawe: {
           img: '/_blob/818e7ba080f66dcc4aa810220bcbc632', w: 2064, h: 1045,
-          meta: [['DBMS', 'MariaDB'], ['접근', 'MyBatis (Controller → Service → DAO)'], ['스키마', 'Flyway'], ['규모', '테이블 14개 · 사용자·그룹·미션·제출·소통·AI 영역']],
+          meta: [['DBMS', 'MariaDB (로컬) / MySQL (RDS)'], ['접근', 'MyBatis (Controller → Service → DAO)'], ['스키마', 'Flyway V1–V10 (적용된 파일은 수정하지 않음)'], ['규모', '테이블 21개 · 사용자·그룹·미션·제출·소통·AI·밴딧·배지 영역']],
           points: [
             ['하이브리드 답 저장', '집계하는 값(별점·밸런스 게임)은 컬럼, 미션 틀마다 모양이 다른 답은 JSON(answer_data). 새 틀이 생겨도 마이그레이션이 필요 없어요.'],
             ['규칙을 UNIQUE로 보장', '(group_id, mission_date, slot_no)로 중복 발행, (mission_id, user_id)로 중복 제출, 리액션은 (제출, 사용자, 스티커)로 중복을 DB가 막아요.'],
             ['시각을 미션에 고정', '발행·마감 시각을 미션 행에 저장해서, 그룹 설정이 바뀌어도 이미 열린 미션의 지각 판정은 그대로예요.'],
-            ['계산으로 대신한 테이블', '도장(참잘했어요·지각)은 별도 테이블 없이 제출 여부와 is_late로 계산하고, token_version으로 비밀번호 변경 시 기존 JWT를 끊어요.']
+            ['계산으로 대신한 테이블', '도장(참잘했어요·지각)은 별도 테이블 없이 제출 여부와 is_late로 계산하고, token_version으로 비밀번호 변경 시 기존 JWT를 끊어요.'],
+            ['체인과 분리한 배지 발급', 'user_badges와 badge_mint_jobs(outbox)를 한 트랜잭션에 쓰고, 워커가 따로 민팅해요. 체인이 멈춰도 제출은 막히지 않아요.'],
+            ['흔적을 남기지 않는 탈퇴', 'CASCADE 없이 민팅 작업 → 배지 → 체인 계정 → 사용자 순으로 지우고, chain_burn_jobs에는 주소만 남겨 탈퇴 후 사용자와 이어지지 않아요.']
           ]
         },
         pikcha: {
@@ -1792,7 +1862,7 @@
     }
     manData() {
       return {
-        "hawe": {"summary": "그룹마다 매일 미션이 열리고, 내가 먼저 답해야 그룹원의 답이 보이는 모바일 그룹 앱", "synopsis": "hawe --group <초대코드> --mission daily --submit-to-unlock", "meta": "팀 Sapphire Developers (4인) · 2026.09 ~ · 역할: 백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계 · KAICTS 학술대회 논문", "desc": ["청년 고립 문제에서 출발했다. 혼자 지내는 청년이 늘면서 가까운 사람과도 연락이 뜸해지고, 일상을 먼저 꺼내기가 부담스러워진다.", "작은 그룹에 매일 정해진 시각 가벼운 미션을 열고, 내가 먼저 답해야 그룹원의 답이 보이게 해 부담 없이 일상을 나누도록 했다."], "arch": [{"label": "CLIENT", "hl": false, "items": [["모바일 앱", "iOS (SwiftUI) · Android (Kotlin · Compose)"], ["그림 인식", "온디바이스 · 소형 CNN · LiteRT · Core ML"], ["얼굴 검출", "온디바이스 · 모자이크 후 업로드 · ML Kit · Vision"]]}, {"label": "VPC · PUBLIC", "hl": true, "items": [["EC2 · Docker · Spring Boot", "Java 25 · Spring Security · JWT · MyBatis · Flyway"], ["미션 스케줄러 · 비동기 처리", "룸 선택(편성) · 결과 재검증 · 커밋 후 비동기"]]}, {"label": "VPC · PRIVATE", "hl": true, "items": [["비전 서비스 (Lambda)", "ECR 컨테이너 · ONNX Runtime · CLIP 사진-주제 적합도 · 다국어 문장 임베딩"], ["RDS · MySQL", "JDBC · 그룹 · 미션 · 제출 · 댓글"]]}, {"label": "OUTSIDE VPC", "hl": false, "items": [["S3", "사진 · 그림 파일 업로드"], ["LLM 게이트웨이", "Amazon Bedrock (Claude) · 톤 · 주제 → 미션 문장"]]}], "extra": {"label": "일일 미션 파이프라인", "chain": ["미션 생성 · LLM", "제출 · 사진/그림", "적합도 판정 · Lambda", "열람 해제"], "note": "앱 ⇄ EC2: HTTPS · REST · JWT / 푸시 · EC2 → Lambda: 커밋 후 비동기 호출 · EC2 ⇄ RDS: JDBC"}, "options": [["--server-driven-llm", "틀·시각은 서버가 정하고 LLM은 문장만 채움. 길이·형식·유사도 재검증, 실패 시 고정 문장 폴백"], ["--locked", "\"제출해야 열람\"을 앱의 블러가 아니라 서버 423 Locked로 강제"], ["--async-ai", "AI 작업은 커밋 이후 별도 스레드로 분리 → 제출 응답이 AI를 기다리지 않음"], ["--privacy", "LLM에는 닉네임·제출 내용을 보내지 않음"]], "results": ["그림 모델: Quick, Draw! 테스트셋 top-1 93.1% · int8 모델 158KB", "사진–주제 적합도: ROC-AUC 0.958 (사진 177장 기준)", "ONNX fp16 전환: 설치 2.3GB → 0.7GB, 시작 36초 → 2초, 판정 변화 0"], "bugs": [{"code": "HTTP-400", "title": "비전 서비스 호출 실패", "cause": "Java HTTP 클라이언트의 h2c 업그레이드 요청을 uvicorn이 거절", "fix": "HTTP/1.1로 고정하고, 실제 클라이언트로 재현하는 회귀 테스트 추가"}], "notes": ["실사용자 데이터가 없어 참여율 향상은 주장하지 않음"], "links": [["github(1)", "https://github.com/Maenghansoo1/Sapphire"]]},
+        "hawe": {"summary": "그룹마다 매일 미션이 열리고, 내가 먼저 답해야 그룹원의 답이 보이는 모바일 그룹 앱", "synopsis": "hawe --group <초대코드> --mission daily --submit-to-unlock", "meta": "팀 Sapphire Developers (4인) · 2026.09 ~ · 역할: 백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계 · KAICTS 학술대회 논문", "desc": ["청년 고립 문제에서 출발했다. 혼자 지내는 청년이 늘면서 가까운 사람과도 연락이 뜸해지고, 일상을 먼저 꺼내기가 부담스러워진다.", "작은 그룹에 매일 정해진 시각 가벼운 미션을 열고, 내가 먼저 답해야 그룹원의 답이 보이게 해 부담 없이 일상을 나누도록 했다."], "arch": [{"label": "CLIENT", "hl": false, "items": [["모바일 앱", "iOS (SwiftUI) · Android (Kotlin · Compose)"], ["그림 인식", "온디바이스 · 소형 CNN · LiteRT · Core ML"], ["얼굴 검출", "온디바이스 · 모자이크 후 업로드 · ML Kit · Vision"]]}, {"label": "VPC · PUBLIC", "hl": true, "items": [["EC2 · Docker · Spring Boot", "Java 25 · Spring Security · JWT · MyBatis · Flyway"], ["미션 스케줄러 · 비동기 처리", "틀 선택(톰슨 샘플링 밴딧) · LLM 결과 재검증 · 커밋 후 비동기"], ["배지 outbox 워커", "15초 폴링 · 민팅 · 영수증 재확인 · 탈퇴 시 소각 · web3j"]]}, {"label": "VPC · PRIVATE", "hl": true, "items": [["비전 서비스 (Lambda)", "ECR 컨테이너 · ONNX Runtime · CLIP 사진-주제 적합도 · 다국어 텍스트 인코더"], ["RDS · MySQL", "JDBC · 테이블 21개 · Flyway V1–V10"]]}, {"label": "OUTSIDE VPC", "hl": false, "items": [["S3", "사진 · 그림 파일 (비공개 버킷)"], ["LLM API", "Anthropic Messages API (Claude) · 미션 문장 · 검색어 확장"], ["EVM 체인", "소울바운드 배지 (ERC-721 + ERC-5192) · Base Sepolia 목표, 미배포"]]}], "extra": {"label": "일일 미션 파이프라인", "chain": ["미션 생성 · LLM", "제출 · 사진/그림", "적합도 판정 · Lambda", "열람 해제"], "colors": [3, 0, 2, 1], "note": "앱 ⇄ EC2: REST · JWT · EC2 → Lambda: 커밋 후 비동기 호출 · EC2 ⇄ RDS: JDBC"}, "shots": [["images/projects/hawe/1.png", "오늘의 미션 알림 · 그룹 홈"], ["images/projects/hawe/2.png", "참여 현황 · 콕 찌르기"], ["images/projects/hawe/3.png", "그룹원 작품 모아보기"], ["images/projects/hawe/4.png", "작품 상세 · 리액션 · 댓글"], ["images/projects/hawe/5.png", "AI 마스코트 별이의 그림 추측 댓글"]], "shotRatio": "9 / 20", "lambda": {"title": "비전 서비스를 Lambda로 분리한 이유", "lead": "430MB 판정 모델을 EC2에 상주시키면 t3.small 메모리가 85%까지 찬다. 서버를 키우는 대신, 사진이 제출될 때만 판정을 Lambda에서 실행하도록 떼어냈다.", "steps": [["온프레미스", "개발자 PC에서만 실행돼, 앱이 상시 접속할 수 없고 데이터가 흩어져 있던 출발점"], ["클라우드 이전", "EC2 · RDS · S3로 옮겨 고정 주소로 언제든 접속하고, 기기 간 데이터를 공유"], ["컨테이너화", "Docker · GHCR · GitHub Actions로 빌드와 배포를 자동화"], ["판정 Lambda 분리", "430MB 판정 모델을 사진 제출 때만 실행해 EC2 상주 메모리를 없앰"]], "mem": {"label": "EC2 메모리 사용량 (t3.small, 가용 약 1.9GB)", "total": 1900, "rows": [["전환 전", [["OS", 320, "os"], ["API", 610, "api"], ["판정 서버", 690, "judge"]], "1.62GB (85%)"], ["전환 후", [["OS", 320, "os"], ["API", 650, "api"]], "0.97GB (51%)"]]}, "cost": {"label": "사진 판정 서버 월 비용 (서울 리전 온디맨드)", "max": 38, "rows": [["A. EC2 증설", "t3.medium 4GB 1대에 함께 실행", 38], ["B. 판정 전용 EC2", "t3.small 2GB 2대 (API · 판정)", 38], ["C. Lambda 분리", "t3.small 1대 + Lambda + ECR", 19]], "stats": [["-51%", "월 약 $19 절감 · 1년이면 약 $228 (A/B 대비)"], ["약 15%", "Lambda 월 무료 한도 사용률 (5.9만 / 40만 GB-초)"], ["약 $1", "무료 한도가 없어도 드는 Lambda 월 실행 비용"]], "note": "사진 월 3,000건 가정 · t3.small $0.026/h, t3.medium $0.052/h, Lambda $0.0000166667/GB-초, ECR 약 $0.1 기준 · 공통 비용(RDS · S3 · 퍼블릭 IPv4) 제외 · 예상값이며 실측 후 갱신 예정"}}, "options": [["--server-driven-llm", "틀·시각은 서버가 정하고 LLM은 문장만 채움. 길이·형식·유사도 재검증, 실패 시 고정 문장 폴백"], ["--locked", "\"제출해야 열람\"을 앱의 블러가 아니라 서버 423 Locked로 강제"], ["--async-ai", "AI 작업은 커밋 이후 별도 스레드로 분리 → 제출 응답이 AI를 기다리지 않음"], ["--privacy", "LLM에는 닉네임·그룹명·제출 내용을 보내지 않음. 검색어 확장과 밴딧에도 같은 원칙"], ["--bandit", "미션 틀은 그룹별 계층형 톰슨 샘플링으로 선택. random/bandit 전환, 선택 확률을 기록해 오프폴리시 평가"], ["--soulbound", "업적 배지는 DB가 원본, 체인은 발급 증명. outbox + 단일 워커로 체인 장애가 제출을 막지 않음"]], "results": ["그림 모델: Quick, Draw! 테스트셋 top-1 93.1% (팀원 그림 206장 86.4%) · int8 모델 158KB", "사진–주제 적합도: ROC-AUC 0.958 (사진 177장 기준)", "ONNX fp16 전환: 설치 2.3GB → 0.7GB, 시작 36초 → 2초, 판정 변화 0", "밴딧 (합성 시뮬레이션): 누적 후회 랜덤 대비 54% · 최근 30일 1인당 보상 +9.5%"], "bugs": [{"code": "HTTP-400", "title": "비전 서비스 호출 실패", "cause": "Java HTTP 클라이언트의 h2c 업그레이드 요청을 uvicorn이 거절", "fix": "HTTP/1.1로 고정하고, 실제 클라이언트로 재현하는 회귀 테스트 추가"}, {"code": "UNIQUE-NULL", "title": "전역 밴딧 통계 행 중복", "cause": "MariaDB UNIQUE는 NULL을 여러 개 허용해, group_id가 NULL인 전역 행이 중복 생성됨", "fix": "전역 범위는 group_id = 0으로 저장 (FK 없음, 그룹 삭제 시 서비스가 먼저 정리)"}, {"code": "CHAIN-DOWN", "title": "체인 장애와 배지 발급", "cause": "체인 RPC가 멈추면 배지 발급이 제출 흐름까지 막을 수 있음", "fix": "outbox 테이블 + 단일 워커 + 영수증 재확인. 체인이 꺼져 있으면 ISSUED_OFFCHAIN으로 두고 켜질 때 일괄 발행"}], "notes": ["실사용자 데이터가 없어 참여율 향상은 주장하지 않음", "밴딧 수치는 합성 환경 시뮬레이션 결과", "배지는 중앙 서버가 판정·발급하며, 공개 테스트넷(Base Sepolia)에는 아직 배포하지 않음", "원격 푸시 알림은 미구현 (앱 내 알림 목록만)"], "links": [["github(1)", "https://github.com/Maenghansoo1/Sapphire"], ["paper.pdf", "papers/hawe-kaicts-2026.pdf"]]},
         "pikcha": {"summary": "DSLR로 찍고, 인화하고, 문자까지 — 사람 손 없이 흘러가는 인생네컷 포토부스 + 웨이팅 시스템", "synopsis": "pikcha --dslr canon-800d --print selphy-cp1500 --sms", "meta": "학교 EXPO · 2026.08 ~ 2026.11 (커밋 55개) · EXPO 2026.10.21 ~ 10.23 · 역할: 백엔드 Lambda, 로컬 프린터 서버, 프론트 API 연동, DynamoDB 설계", "desc": ["QR로 웨이팅 등록 → 순번 발급 → 부스에서 순번 입력 → 4컷 촬영", "→ 프레임 합성 → 업로드 → 자동 인화 → 완료 문자까지 사람 개입 없이 이어지게 만들었다."], "arch": [{"label": "CLIENT", "hl": false, "items": [["손님 폰", "웨이팅 웹 (S3)"], ["부스 PC", "FastAPI + EDSDK"]]}, {"label": "EDGE", "hl": true, "items": [["API Gateway", "단일 진입점"]]}, {"label": "COMPUTE", "hl": true, "items": [["Lambda ×5", "presign · print · waitlist …"]]}, {"label": "STORAGE", "hl": false, "items": [["DynamoDB", "세션 · 인쇄 큐 · 웨이팅"], ["S3", "사진 원본"]]}], "extra": {"label": "ON-SITE", "chain": ["프린트 워커", "Canon SELPHY", "SOLAPI 문자"], "note": "인쇄 큐를 5초마다 가져와 출력하고, 스풀 큐가 비면 완료 문자 발송"}, "options": [["--edsdk-worker", "EDSDK 전용 스레드 + 메시지 큐 펌핑으로 SDK의 스레드 제약 해결"], ["--presigned", "학교 보안 정책상 PC에 AWS 키를 둘 수 없어 Presigned URL로 업로드"], ["--pull-only", "사설망이라 통신은 항상 로컬 → AWS 방향 (프린터는 푸시 대신 폴링)"], ["--atomic-ticket", "DynamoDB 원자적 ADD로 웨이팅 순번 중복 발급 방지"], ["--mock", "카메라가 없으면 Mock 촬영으로 전환해 전체 파이프라인 테스트"]], "results": [], "bugs": [{"code": "RACE-01", "title": "처리 순서에 따라 세션 정보가 사라짐", "cause": "put_item이 먼저 기록된 이름·전화번호를 통째로 덮어씀", "fix": "update_item + if_not_exists로 기존 값을 지키며 상태만 채움"}, {"code": "PRINT-01", "title": "인쇄가 끝나기 전에 문자가 갈 수 있음", "cause": "인쇄 명령을 보낸 시점과 실제 출력 완료 시점이 다름", "fix": "Windows 스풀 큐가 완전히 빈 뒤에만 완료 보고 · 문자 발송, 중복 발송 플래그"}], "notes": ["웨이팅 번호와 세션이 DB에서 직접 연결되지 않아 문자 누락 가능 → 서버가 연결 관계를 기록하는 것이 개선안"], "links": [["github(1)", "https://github.com/andy051127/pik-cha"]]},
         "ridely": {"summary": "흩어진 자전거 인프라와 관광 데이터를 엮어 코스를 설계하는 AI 트레이너 \"Coach Ridely\"", "synopsis": "ridely --from <출발> --to <도착> --distance 12km --priority scenery", "meta": "2026 관광데이터 활용 공모전 (한국관광공사) · 2026.07 · 본선 진출 · 팀 git push --force · 역할: 프론트엔드, 백엔드 일부 리팩터링", "desc": ["급수대·수리소·따릉이·사고다발지·관광지 정보가 기관별로 흩어져 있다.", "공공데이터 5종 이상을 통합하고, \"12km, 풍경 위주, 물 마실 곳 있게\" 같은 목적 기반 코스를 만든다."], "arch": [{"label": "CLIENT", "hl": false, "items": [["Android", "Cordova"]]}, {"label": "EDGE", "hl": true, "items": [["CloudFront", ""]]}, {"label": "SERVER", "hl": true, "items": [["Spring Boot", "EC2 · 코스 파이프라인"]]}, {"label": "DATA", "hl": false, "items": [["PostgreSQL", "PostGIS"], ["LLM", "Bedrock · Gemini · LiteLLM"], ["공공 API", "ORS · Kakao · TourAPI · TAAS"]]}], "extra": {"label": "PIPELINE", "chain": ["검증", "PostGIS 후보", "LLM 경유지", "경로 생성", "거리 보정", "코치 코멘트"], "note": ""}, "options": [["--distrust-llm", "후보에 없는 ID(환각)는 재시도 후 규칙 기반 폴백, 폴백 결과는 \"FALLBACK\"으로 정직하게 표시"], ["--no-location-upload", "주변 인프라는 전체 목록을 받아 폰에서 필터링, 계약 테스트로 고정"], ["--llm-provider", "환경변수 하나로 LLM 공급자 전환 → 운영 중 권한 회수 일정에 코드 변경 없이 대응"], ["--iac", "Terraform으로 AWS 정의, PR마다 Testcontainers 통합 테스트, main 병합 시 자동 배포"]], "results": [], "bugs": [{"code": "DIST-01", "title": "목표 12km인데 코스가 6~7km", "cause": "후보 정렬·상한 해제 등 4번 시도가 실패, 데이터로 원인을 다시 정의", "fix": "거리 책임을 LLM에서 서비스 단계로 옮겨 PostGIS로 연장점 삽입 → 4건 중 3건 오차 +3~7%"}, {"code": "ELEV-01", "title": "고도 보정은 하지 않기로 결정", "cause": "6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상", "fix": "보정 대신 강도 판정에서 고도를 제외"}], "notes": [], "links": []},
         "watchman": {"summary": "브라우저가 직접 얼굴 방향을 분석해 집중도를 재고, 친구들과 함께 공부하는 스터디 웹 서비스", "synopsis": "watchman --calibrate 10s --grace 3s --room <초대코드>", "meta": "캡스톤 · 팀 Smokers (3인) · 2026.05 ~ (커밋 77개) · 역할: 백엔드 아키텍처 설계·제작, DB 설계 및 ERD 제작, 백엔드 API 제작", "desc": ["혼자 공부하면 집중 상태를 객관적으로 알기 어렵고, 동기 부여 수단이 부족하다.", "카메라 기반 집중 측정 + 그룹 실시간 공유 + 업적(게임화)으로 풀었다."], "arch": [{"label": "BROWSER", "hl": false, "items": [["MediaPipe", "얼굴 방향 분석"], ["WebRTC", "P2P 영상"]]}, {"label": "REALTIME", "hl": true, "items": [["WebSocket · STOMP", "입장 · 집중 · 채팅 · 시그널"]]}, {"label": "SERVER", "hl": true, "items": [["Spring Boot 3.5", "Controller → Service → Repository"]]}, {"label": "STORAGE", "hl": false, "items": [["MySQL (RDS)", "JdbcTemplate · 12 tables"]]}], "extra": null, "options": [["--client-side-vision", "얼굴 분석은 100% 브라우저에서 → 서버엔 영상 없이 집중 시간(초)만 저장"], ["--calibrate", "10초 캘리브레이션으로 사용자별 임계값, 3초 유예로 순간 고개 돌림 오탐 방지"], ["--raw-sql", "ORM 없이 SQL 직접 작성 (12개 테이블, 그룹 랭킹 집계)"], ["--achievements", "업적 30개: INSERT IGNORE + UNIQUE 키로 중복 지급 방지"]], "results": [], "bugs": [{"code": "RTC-01", "title": "연결 중 ICE candidate 유실", "cause": "remoteDescription 설정 전에 ICE candidate가 먼저 도착", "fix": "먼저 온 후보를 큐에 보관했다가 설정 후 일괄 적용"}, {"code": "LOOP-01", "title": "얼굴 감지 루프가 멈춤", "cause": "루프 중간 예외·조기 return으로 다음 프레임 예약이 빠짐", "fix": "requestAnimationFrame을 함수 최상단에서 먼저 재등록해 예외가 나도 루프 유지"}], "notes": [], "links": [["github(1)", "https://github.com/andy051127/watchman-springboot"]]},
