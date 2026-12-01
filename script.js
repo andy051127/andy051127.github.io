@@ -1086,8 +1086,8 @@
   const DB = {
     "hawe": {
       "img": "images/erd/hawe.png",
-      "w": 2064,
-      "h": 1045,
+      "w": 2898,
+      "h": 2152,
       "meta": [
         [
           "DBMS",
@@ -1813,7 +1813,7 @@
     dbData() {
       return {
         hawe: {
-          img: '/_blob/818e7ba080f66dcc4aa810220bcbc632', w: 2064, h: 1045,
+          img: '/_blob/818e7ba080f66dcc4aa810220bcbc632', w: 2898, h: 2152,
           meta: [['DBMS', 'MariaDB (로컬) / MySQL (RDS)'], ['접근', 'MyBatis (Controller → Service → DAO)'], ['스키마', 'Flyway V1–V10 (적용된 파일은 수정하지 않음)'], ['규모', '테이블 21개 · 사용자·그룹·미션·제출·소통·AI·밴딧·배지 영역']],
           points: [
             ['하이브리드 답 저장', '집계하는 값(별점·밸런스 게임)은 컬럼, 미션 틀마다 모양이 다른 답은 JSON(answer_data). 새 틀이 생겨도 마이그레이션이 필요 없어요.'],
