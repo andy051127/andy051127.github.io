@@ -199,11 +199,26 @@ button { font: inherit; }
 /* =====================================================================
  * 2. GUI
  * ===================================================================== */
-/* 터미널과 GUI 사이: 검정 → GUI 배경으로 넘어가는 여백 + 가운데 구분선 */
-.mode-divider { display: flex; align-items: center; gap: 16px; padding: 56px max(24px, calc((100% - 1072px) / 2)); background: linear-gradient(to bottom, #000000, var(--bg)); }
-.md-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--line-3)); }
-.md-line:last-child { background: linear-gradient(to left, transparent, var(--line-3)); }
-.md-label { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+/* 터미널과 GUI 사이: 터미널 끝을 알리는 포인트색 경계선 + 검정 → GUI 배경 여백 + 가운데 라벨 */
+.mode-divider {
+  position: relative; display: flex; align-items: center; gap: 16px;
+  padding: 56px max(24px, calc((100% - 1072px) / 2));
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    linear-gradient(to bottom, #000000, var(--bg));
+}
+.mode-divider::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.md-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, color-mix(in srgb, var(--accent) 55%, transparent)); }
+.md-line:last-child { background: linear-gradient(to left, transparent, color-mix(in srgb, var(--accent) 55%, transparent)); }
+.md-label {
+  padding: 6px 16px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--accent);
+}
 .container { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(14, 17, 22, 0.94); border-bottom: 1px solid var(--line); }
 .nav { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
