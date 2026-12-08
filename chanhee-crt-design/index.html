@@ -227,12 +227,12 @@ a{color:inherit}
       nameEl.hidden = step < 7;
     }
     for (let i = 0; i < 40; i++) {
-      const v = (Math.sin((i / 40) * Math.PI * 2 - Math.PI / 2 + t * .02) + 1) / 2;
+      const v = (Math.sin((i / 40) * Math.PI * 2 - Math.PI / 2 + t * .04) + 1) / 2;
       bars[i].style.height = (8 + 88 * Math.pow(v, 1.6)).toFixed(1) + '%';
     }
     const W = 22, grid = Array.from({ length: 4 }, () => new Array(W).fill(0));
     for (let x = 0; x < W * 2; x++) {
-      const y = Math.round(7.5 + 6.8 * Math.sin((x / (W * 2)) * Math.PI * 4 + t * .03));
+      const y = Math.round(7.5 + 6.8 * Math.sin((x / (W * 2)) * Math.PI * 4 + t * .06));
       grid[y >> 2][x >> 1] |= BIT[x % 2][y % 4];
     }
     brlEl.textContent = grid.map((r) => r.map((c) => String.fromCharCode(0x2800 + c)).join('')).join('\n');
