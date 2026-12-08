@@ -66,9 +66,6 @@ a{color:inherit}
 .job .bar{flex:1 1 auto;height:14px;border:1px solid var(--amber);position:relative}
 .job .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amber)}
 .job .s{flex:0 0 64px;text-align:right;font-family:'Nanum Gothic Coding',monospace;font-size:13px}
-.fkeys{display:flex;flex-wrap:wrap;gap:6px 4px;font-size:21px;line-height:1}
-.fkeys span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 0}
-.fkeys b{font-weight:400;background:var(--amber);color:#120B04;text-shadow:none;padding:2px 5px}
 .glare{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(160deg,rgba(255,240,215,.07) 0%,rgba(255,240,215,.025) 28%,transparent 42%)}
 .rgb{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:var(--m);mix-blend-mode:multiply;background-image:repeating-linear-gradient(180deg,transparent 0 2.5px,#000 2.5px 3px),repeating-linear-gradient(90deg,#FF2A00 0 1px,#1FFF2A 1px 2px,#2A4BFF 2px 3px)}
 .frame{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:5;pointer-events:none;user-select:none}
@@ -99,7 +96,7 @@ a{color:inherit}
      <div class="screen-bg"></div>
      <div class="term crt-flicker">
       <div class="menubar">
-       <span>[■]</span><span>File</span><span>View</span><span>Projects</span><span>Stack</span><span>Paper</span><span>Contact</span>
+       <span>[■]</span>
        <span class="r">CHANHEE-OS 2.0 · <span class="blink">READY</span></span>
       </div>
       <div class="body">
@@ -125,9 +122,6 @@ a{color:inherit}
         </section>
         <section class="panel jobs span2" id="jobs"><span class="lbl">Jobs</span></section>
        </div>
-      </div>
-      <div class="fkeys" aria-hidden="true">
-       <span><b>F1</b>About</span><span><b>F2</b>Projects</span><span><b>F3</b>Stack</span><span><b>F4</b>Paper</span><span><b>F5</b>Workflow</span><span><b>F6</b>Certs</span><span><b>F7</b>Timeline</span><span><b>F10</b>Contact</span>
       </div>
      </div>
      <div class="scan" style="z-index:2" aria-hidden="true"></div>
@@ -233,12 +227,12 @@ a{color:inherit}
       nameEl.hidden = step < 7;
     }
     for (let i = 0; i < 40; i++) {
-      const v = (Math.sin((i / 40) * Math.PI * 2 - Math.PI / 2 + t * .12) + 1) / 2;
+      const v = (Math.sin((i / 40) * Math.PI * 2 - Math.PI / 2 + t * .02) + 1) / 2;
       bars[i].style.height = (8 + 88 * Math.pow(v, 1.6)).toFixed(1) + '%';
     }
     const W = 22, grid = Array.from({ length: 4 }, () => new Array(W).fill(0));
     for (let x = 0; x < W * 2; x++) {
-      const y = Math.round(7.5 + 6.8 * Math.sin((x / (W * 2)) * Math.PI * 4 + t * .18));
+      const y = Math.round(7.5 + 6.8 * Math.sin((x / (W * 2)) * Math.PI * 4 + t * .03));
       grid[y >> 2][x >> 1] |= BIT[x % 2][y % 4];
     }
     brlEl.textContent = grid.map((r) => r.map((c) => String.fromCharCode(0x2800 + c)).join('')).join('\n');
