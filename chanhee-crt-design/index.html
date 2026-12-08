@@ -20,7 +20,6 @@ a{color:inherit}
 @keyframes roll{0%{transform:translateY(-200px)}100%{transform:translateY(954px)}}
 @keyframes jitter{0%,93%,100%{transform:none}94%{transform:translateX(2px)}95%{transform:translateX(-1.5px) skewX(-.4deg)}96%{transform:translateX(1px)}}
 @keyframes glitch{0%,90%,100%{opacity:0}91%{opacity:.55;background-position:0 0}92%{opacity:.25;background-position:0 -180px}93.5%{opacity:.6;background-position:0 -420px}95%{opacity:0}}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 @keyframes lampflick{0%,100%{opacity:.9}3%{opacity:.72}5%{opacity:.95}40%{opacity:.88}41.5%{opacity:.6}43%{opacity:.93}70%{opacity:.85}71.5%{opacity:.7}73%{opacity:.9}}
 @keyframes led{0%,100%{opacity:.2}8%{opacity:1}11%{opacity:.3}14%{opacity:.95}30%{opacity:.25}52%{opacity:1}54%{opacity:.2}56%{opacity:.9}60%{opacity:.25}}
 @keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
@@ -83,7 +82,6 @@ a{color:inherit}
 /* ── FX: CRT ── */
 .fx{position:absolute;pointer-events:none}
 .fx-roll{left:0;right:0;top:0;height:200px;z-index:3;background:linear-gradient(to bottom,transparent,rgba(255,190,110,.06) 42%,rgba(255,225,170,.11) 50%,rgba(255,190,110,.06) 58%,transparent);mix-blend-mode:screen;animation:roll 8s linear infinite}
-.fx-sgrain{inset:-10%;z-index:3;background:url(assets/fx-grain.webp) center/cover;mix-blend-mode:screen;opacity:.16;animation:grain .9s steps(1) infinite}
 .fx-glitch{inset:0;z-index:3;background:url(assets/fx-glitch.webp) 0 0/100% auto repeat-y;mix-blend-mode:screen;opacity:0;animation:glitch 9s steps(1) infinite}
 .fx-curve{inset:0;z-index:6;box-shadow:inset 0 0 110px 24px rgba(0,0,0,.7),inset 0 0 14px 2px rgba(0,0,0,.85)}
 /* ── FX: room ── */
@@ -147,7 +145,6 @@ a{color:inherit}
       </div>
      </div>
      <div class="scan" style="z-index:2" aria-hidden="true"></div>
-     <div class="fx fx-sgrain" aria-hidden="true"></div>
      <div class="fx fx-roll" aria-hidden="true"></div>
      <div class="fx fx-glitch" aria-hidden="true"></div>
      <div class="vig" style="z-index:3" aria-hidden="true"></div>
@@ -284,33 +281,33 @@ a{color:inherit}
       gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(.35, `rgba(${r},${g},${b},.5)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
       x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c;
     };
-    const WARM = sprite(255, 222, 175), AMBER = sprite(255, 168, 60);
+    const WARM = sprite(255, 222, 175);
     const rnd = (a, b) => a + Math.random() * (b - a);
     // layer 0: 먼 곳(작고 선명), 1: 중간, 2: 가까운 곳(크고 흐림)
-    const LAYERS = [{ n: 80, r: [1.6, 3.2], v: .35, a: 1 }, { n: 36, r: [3.5, 7], v: .6, a: .85 }, { n: 10, r: [14, 28], v: 1.1, a: .28 }];
+    const LAYERS = [{ n: 22, r: [1.6, 3], v: .3, a: 1 }, { n: 8, r: [3.5, 6], v: .5, a: .8 }, { n: 2, r: [14, 22], v: .9, a: .25 }];
+    const B = { x0: -20, x1: 560, y0: 200, y1: 900 };   // 스탠드 빛이 닿는 범위
     const P = [];
-    LAYERS.forEach((L) => { for (let k = 0; k < L.n; k++) P.push({ x: rnd(0, 1920), y: rnd(0, 1080), r: rnd(L.r[0], L.r[1]), v: L.v, a: L.a, vx: rnd(.02, .12), vy: rnd(-.12, .02), ph: rnd(0, 6.28), fs: rnd(.0003, .0009), tw: rnd(.0008, .0025) }); });
+    LAYERS.forEach((L) => { for (let k = 0; k < L.n; k++) P.push({ x: rnd(B.x0, B.x1), y: rnd(B.y0, B.y1), r: rnd(L.r[0], L.r[1]), v: L.v, a: L.a, vx: rnd(.02, .12), vy: rnd(-.12, .02), ph: rnd(0, 6.28), fs: rnd(.0003, .0009), tw: rnd(.0008, .0025) }); });
     const light = (x, y) => {
-      const lx = (x - 330) / 560, ly = (y - 470) / 520;           // 스탠드 빛 원뿔
-      const sx = (x - 960) / 640, sy = (y - 480) / 420;           // 모니터 빛
-      return { lamp: Math.exp(-(lx * lx + ly * ly)), scr: .55 * Math.exp(-(sx * sx + sy * sy)) };
+      const lx = (x - 230) / 300, ly = (y - 430) / 380;           // 스탠드 빛 원뿔
+      return Math.exp(-(lx * lx + ly * ly));
     };
     let last = performance.now();
     const loop = (now) => {
       requestAnimationFrame(loop);
       const dt = Math.min(50, now - last) / 16.7; last = now;
       if (!dustOn || document.hidden) return;
-      ctx.clearRect(0, 0, 1920, 1080);
+      ctx.clearRect(B.x0 - 40, B.y0 - 40, B.x1 - B.x0 + 80, B.y1 - B.y0 + 80);
       ctx.globalCompositeOperation = 'lighter';
       for (const p of P) {
         p.x += (p.vx + Math.sin(now * p.fs + p.ph) * .18) * p.v * dt;
         p.y += (p.vy + Math.cos(now * p.fs * 1.3 + p.ph) * .12) * p.v * dt;
-        if (p.x < -30) p.x = 1950; else if (p.x > 1950) p.x = -30;
-        if (p.y < -30) p.y = 1110; else if (p.y > 1110) p.y = -30;
-        const L = light(p.x, p.y), lum = .12 + 1.6 * L.lamp + L.scr;
+        if (p.x < B.x0) p.x = B.x1; else if (p.x > B.x1) p.x = B.x0;
+        if (p.y < B.y0) p.y = B.y1; else if (p.y > B.y1) p.y = B.y0;
+        const lum = 1.8 * light(p.x, p.y);
         const tw = .5 + .5 * Math.sin(now * p.tw + p.ph);
         ctx.globalAlpha = Math.min(1, p.a * lum * (.35 + .65 * tw));
-        ctx.drawImage(L.scr > L.lamp ? AMBER : WARM, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        ctx.drawImage(WARM, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
       }
     };
     requestAnimationFrame(loop);
