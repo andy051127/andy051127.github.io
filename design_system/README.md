@@ -51,6 +51,7 @@ design_system/
 ├─ DESIGN.md            품질 기준: 쓰지 않는 디자인 패턴 (README보다 우선)
 ├─ index.html           확인용 페이지: 메인 페이지 전체 + 토큰 견본
 ├─ detail.html          확인용 페이지: 상세 페이지 (HA`WE) 전체
+├─ hero-options.html    검토용 페이지: 첫 화면 후보 A~G (미정, ?o=a 처럼 한 안만 보기)
 ├─ ds.css               진입 파일: 아래 파일들을 순서대로 @import
 ├─ tokens.css           :root 변수만 둠 (그려지는 것 없음)
 ├─ base.css             초기화 + 태그 기본값
