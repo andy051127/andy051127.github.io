@@ -55,14 +55,20 @@ design_system/
 ├─ base.css             초기화 + 태그 기본값
 ├─ layout.css           컨테이너, 섹션 여백, 반응형 지점
 └─ components/
-   ├─ header.css        상단 메뉴
-   ├─ section-head.css  섹션 머리
-   ├─ row.css           라벨 | 내용 | 날짜 행
-   ├─ link.css          밑줄 링크
-   ├─ flow.css          흐름도 (A → B → C)
-   ├─ stat.css          수치 강조
-   ├─ figure.css        이미지와 ERD + 캡션
-   └─ footer.css        푸터
+   ├─ site-header.css   상단 메뉴
+   ├─ section.css       섹션 (메인용, 상세용)
+   ├─ intro.css         메인 소개 + 듀오톤 사진
+   ├─ feature.css       대표 프로젝트
+   ├─ line-item.css     한 줄 항목
+   ├─ kv.css            키-값 목록
+   ├─ dated-list.css    날짜 목록 (자격증, 활동)
+   ├─ flow.css          흐름도
+   ├─ titled-list.css   제목 + 설명 목록
+   ├─ data-table.css    엑셀형 표
+   ├─ stat.css          핵심 수치
+   ├─ figure.css        그림 + 캡션
+   ├─ toc.css           상세 페이지 고정 목차
+   └─ page-head.css     상세 페이지 머리
 ```
 
 ### 층 규칙
@@ -76,8 +82,9 @@ design_system/
 
 ### 이름 규칙
 
-- 토큰: —
-- 클래스: —
+- 토큰: `--{분류}-{이름}`. 분류는 `color`, `font`, `fs`(글자 크기), `lh`(줄 간격), `ls`(자간), `space`, `layout`, `line`.
+- 클래스 (가안): 컴포넌트는 `.이름`, 안쪽 부분은 `.이름__부분`, 변형은 `.이름--변형`. 예: `.kv`, `.kv__key`, `.kv--label-key`.
+- 파일 이름은 컴포넌트 이름과 같다.
 
 ---
 
@@ -367,39 +374,124 @@ DESIGN.md에 따라 모든 섹션을 같은 틀로 만들지 않는다. 섹션�
 
 ## 9. 컴포넌트
 
-각 컴포넌트는 구조, 쓰는 토큰, 변형, 반응형 동작을 적는다.
+DESIGN.md의 "단순 텍스트로 표현 가능한 정보를 별도 컴포넌트로 만들지 않는다"를 따른다. 태그 하나로 끝나는 것은 base 스타일로 두고, 모양이 같은 것은 하나로 합친다. 컴포넌트는 토큰만 참조하고 숫자를 직접 쓰지 않는다.
 
-### 상단 메뉴 (`header`)
+### 기본 스타일 (base.css)
 
-—
+| 대상 | 규칙 |
+|---|---|
+| `body` | `--color-paper` 배경, `--color-ink` 글씨, `--font-body`, `--fs-body`, `--lh-body`, `word-break: keep-all` |
+| `a` | 밑줄 (두께 1px, 간격 5px). hover 시 `--color-hover`. 화살표를 붙이지 않는다 |
+| `p` (긴 글) | `--fs-body`, `--lh-long`, 최대 폭 `--layout-measure` |
+| `ol` | 번호는 `--font-label`, `--fs-label-sm`, `--color-ink-2` |
+| `code` | `--font-label` |
+| `img` | `display: block`, 최대 폭 100% |
 
-### 섹션 머리 (`section-head`)
+### 컴포넌트 목록
 
-—
+| # | 이름 | 쓰는 곳 | 변형 |
+|---|---|---|---|
+| 1 | `site-header` | 모든 페이지 | — |
+| 2 | `section` | 모든 섹션 | `--main` (왼쪽 열 제목 `--fs-h2`), `--detail` (내용 위 제목 `--fs-h3`), `--compact` (아래 여백 `--space-8`) |
+| 3 | `intro` | 메인 첫 화면 | — |
+| 4 | `feature` | 대표 프로젝트 | — |
+| 5 | `line-item` | 나머지 프로젝트 | — |
+| 6 | `kv` | 기술 스택, 연락처, 대표작 정보, 상세 개요, DB, 측정 결과, 트러블슈팅 | `--label-key` (키를 DM Mono로), 키 폭 `--key-w` |
+| 7 | `dated-list` | 자격증, 활동 | `--date-end` (날짜 오른쪽), `--by-year` (연도 묶음, 월이 앞) |
+| 8 | `flow` | 워크플로, 아키텍처 파이프라인 | 단계 설명 있음 / 없음 |
+| 9 | `titled-list` | 핵심 설계, DB 설계 포인트, 아키텍처 | `--grouped` (영역 라벨로 묶기) |
+| 10 | `data-table` | 상세 페이지 비교 수치 | — |
+| 11 | `stat` | 상세 페이지 핵심 수치 | — |
+| 12 | `figure` | ERD | — |
+| 13 | `toc` | 상세 페이지 | — |
+| 14 | `page-head` | 상세 페이지 | — |
 
-### 행 (`row`)
+### 1. site-header
 
-—
+- 구조: 로고(`chanhee.dev`) + 메뉴(영어 7개).
+- 배치: 2단 틀에 맞춘다. 로고는 왼쪽 열, 메뉴는 오른쪽 열 시작선. 위아래 `--space-4`.
+- 글자: 로고 `--font-label` `--fs-label`, 메뉴 `--fs-meta`. 둘 다 밑줄 없음, hover 시 밑줄.
+- 선: 아래 `--line-thick`, 화면 전체 폭.
+- 1024px 이하: 로고 아래로 메뉴가 줄바꿈된다.
 
-### 링크 (`link`)
+### 2. section
 
-—
+- `--main`: 왼쪽 열에 제목(`--fs-h2`, `--lh-tight`, `--ls-h2`), 오른쪽 열에 내용. 아래 여백 `--space-9`.
+- `--compact`: 아래 여백 `--space-8`. 기술 스택, 자격증, 활동, 상세 페이지 섹션.
+- `--detail`: 제목(`--fs-h3`)을 오른쪽 열 내용 위에 둔다. 제목 아래 `--space-4`, 블록 사이 `--space-5`.
+- 1024px 이하: 1단으로 접히고 제목이 내용 위로 올라간다 (제목 아래 `--space-5`).
+- 섹션 사이에 선을 긋지 않는다.
 
-### 흐름도 (`flow`)
+### 3. intro
 
-—
+- 왼쪽 열: 사진(200px, 4:5, 듀오톤 필터, 테두리 없음), 이름(`--fs-title` 600), 직무 3줄(`--font-label` `--fs-label-sm` `--color-ink-2`).
+- 오른쪽 열: 제목(`--fs-display`), 소개 문구(`--fs-lead` `--color-ink-2`), 링크 2개.
+- 두 열 높이를 맞춘다. 제목 윗선은 사진 윗선, 링크는 마지막 직무 줄에 맞춘다 (`margin-top: auto`).
+- 위 `--space-8`, 아래 `--space-9`.
+- 1024px 이하: 사진(96px)과 이름이 한 줄로 제목 위에 온다.
+- 듀오톤 필터 값은 7장 "사진 표현"을 따른다. SVG 필터는 페이지에 한 번만 넣는다.
 
-### 수치 강조 (`stat`)
+### 4. feature
 
-—
+- 이름(`--fs-h2`, 링크), 한 줄 소개(`--fs-lead`), 그 아래 `kv`(역할, 기술, 맥락, 기간).
+- 아래 여백 `--space-7`.
 
-### 그림 (`figure`)
+### 5. line-item
 
-—
+- 한 줄: 이름(`--fs-title` 600, 링크, 폭 160px) | 한 줄 소개(`--fs-body`) | 기간(`--font-label` `--fs-label-sm` `--color-ink-2`, 오른쪽).
+- 위아래 `--space-3`. 선 없음.
+- 900px 이하: 세 요소가 세로로 쌓인다.
 
-### 푸터 (`footer`)
+### 6. kv
 
-—
+- 키 | 값 두 열. 키 `--fs-meta` `--color-ink-2`, 값 `--fs-body` (feature 안에서는 `--fs-meta`).
+- `--label-key`: 키를 `--font-label` `--fs-label-sm`으로. 기술 스택, 연락처.
+- 키 폭은 `--key-w`로 지정한다 (64 / 96 / 140 / 160px).
+- 행 사이 `--space-3`. 선 없음.
+- 640px 이하: 키가 값 위로 올라간다.
+
+### 7. dated-list
+
+- 항목: 제목(`--fs-title` 500) + 설명(`--fs-meta` `--color-ink-2`) + 날짜(`--font-label` `--fs-label-sm` `--color-ink-2`).
+- `--date-end`: 날짜를 오른쪽에 두 줄(상태 / 날짜)로, 오른쪽 정렬. 자격증.
+- `--by-year`: 연도(`--font-label` `--fs-label`)로 묶고, 항목 앞에 "N월". 활동.
+- 항목 위아래 `--space-3`. 선 없음.
+- 640px 이하: 날짜가 내용 아래로 내려간다.
+
+### 8. flow
+
+- 단계 이름(`--font-label` `--fs-title`) + 설명(`--fs-meta` `--color-ink-2`), 단계 사이 화살표 `→`(`--font-label` `--color-ink-2`, `aria-hidden`).
+- 단계 사이 `--space-4`. 좁은 화면에서는 줄바꿈된다.
+- 화살표는 실제 순서를 나타낼 때만 쓴다.
+
+### 9. titled-list
+
+- 항목: 제목(`--fs-title` 500) + 설명(`--fs-body`). 항목 사이 `--space-4`.
+- `--grouped`: 영역 라벨(`--font-label` `--fs-label-sm` `--color-ink-2`) 아래에 항목을 묶는다. 묶음 사이 `--space-5`. 박스를 쓰지 않는다.
+
+### 10. data-table
+
+- 8장 "표 (엑셀형)"를 따른다.
+
+### 11. stat
+
+- 숫자(`--font-label` `--fs-h3`) + 설명(`--fs-meta` `--color-ink-2`, 최대 220px). 가로로 나열, 사이 `--space-6`.
+- 근거와 가정이 같은 페이지에 있을 때만 쓴다. 가정은 바로 아래 `--fs-micro` `--color-ink-2`로 적는다.
+
+### 12. figure
+
+- 그림은 오른쪽 열 폭에 맞춘다. 아래 캡션(`--fs-meta` `--color-ink-2`)에 원본 보기 링크와 원본 크기.
+
+### 13. toc
+
+- 왼쪽 열에 "목차" 라벨(`--font-label` `--fs-label-sm` `--color-ink-2`)과 섹션 링크(`--fs-meta` `--color-ink-2`, 밑줄 없음, hover 시 `--color-ink`와 밑줄). 링크 사이 `--space-2`.
+- `position: sticky`로 화면에 붙어 있다.
+- 1024px 이하: 머리 아래에 가로로 펼치고, 아래 여백 `--space-7`.
+
+### 14. page-head
+
+- 오른쪽 열에 돌아가기 링크(`--fs-meta`, "프로젝트 목록" 또는 "메인으로"), 제목(`--fs-display`, 위 `--space-5`), 한 줄 요약(`--fs-lead`, 위 `--space-4`, 폭 680px).
+- 위아래 `--space-8`.
 
 ---
 
@@ -438,3 +530,4 @@ DESIGN.md에 따라 모든 섹션을 같은 틀로 만들지 않는다. 섹션�
 | 2026-12-10 | 상세 페이지 | D1안: 메인과 같은 2단, 섹션 제목 왼쪽 36px. 번호, 터미널 장식, 플래그 제목, 대문자 라벨, 박스 제거 | 메인과 같은 틀로 일관성 유지 |
 | 2026-12-10 | 상세 페이지 변경 | D1에서 D2로: 왼쪽 열 고정 목차, 섹션 제목 26px | 섹션이 10개인 긴 문서에서 위치 확인과 이동이 쉽도록 |
 | 2026-12-10 | 선 | 상단 메뉴 아래 굵은 선만, 섹션 사이 없음, 표는 엑셀형 | 선은 기능이 있는 곳에만. 표는 숫자 비교 가시성 우선 |
+| 2026-12-10 | 컴포넌트 | 14개로 정리 (같은 모양은 합치고, 단순 태그는 base로). 파일 구조와 이름 규칙도 맞춤 | DESIGN.md의 "단순 텍스트를 컴포넌트로 만들지 않기" |
