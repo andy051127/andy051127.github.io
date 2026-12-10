@@ -113,7 +113,7 @@ design_system/
   - DM Mono: Google Fonts `family=DM+Mono:wght@400;500`
 - 대체 글꼴:
   - `--font-body`: `'SUIT Variable', system-ui, sans-serif`
-  - `--font-label`: `'DM Mono', ui-monospace, monospace`
+  - `--font-label`: `'DM Mono', 'SUIT Variable', ui-monospace, monospace`. 한글은 DM Mono에 없으므로 바로 다음 순서인 SUIT로 표시된다. SUIT를 빼면 한글이 시스템 고정폭 글꼴로 바뀌어 자간이 벌어진다.
 - 한글 라벨: DM Mono에는 한글이 없다. "취득", "준비 중" 같은 한글 라벨은 SUIT로 표시되며, 이것을 의도된 동작으로 둔다.
 - 사용하지 않는 글꼴: Pixelbuddha 프리미엄 글꼴. Plus(Commercial License)는 웹폰트 사용 불가, Extended도 공개 저장소 업로드 불가.
 
