@@ -2,293 +2,247 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>찬희 | Backend &amp; Cloud Developer</title>
-<meta name="description" content="Spring Boot와 AWS로 설계부터 배포까지 동작하는 서버를 만듭니다. 리눅스 터미널로 둘러보는 포트폴리오.">
-<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-<!-- 링크 공유 카드 (OG) -->
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="chanhee.dev">
-<meta property="og:title" content="찬희 | Backend &amp; Cloud Developer">
-<meta property="og:description" content="Spring Boot와 AWS로 설계부터 배포까지 동작하는 서버를 만듭니다. 리눅스 터미널로 둘러보는 포트폴리오.">
-<meta property="og:url" content="https://andy051127.github.io/">
-<meta property="og:image" content="https://andy051127.github.io/images/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CHANHEE-LINUX 터미널 화면에 찬희, Backend & Cloud Developer가 적힌 이미지">
-<meta name="twitter:card" content="summary_large_image">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=VT323&amp;display=swap">
-<link rel="stylesheet" href="style.css">
-<noscript><style>#top, #gui, .vim, .imgview, .man, .secview { display: none !important; }</style></noscript>
-<script src="script.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:auto}
+body{margin:0;background:#F4F4F1}
+a{color:#111111}a:hover{color:#555550}
+</style>
 </head>
-<body class="crt-on">
+<body>
+<div style="min-height: 100vh; background: #F4F4F1; color: #111111; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<!-- ===================== JS가 꺼져 있을 때 ===================== -->
-<noscript>
-  <div class="nojs">
-    <p class="nojs-warn">[ !! ] JavaScript가 꺼져 있어 터미널을 켤 수 없습니다. 요약본을 보여드려요.</p>
-    <img src="images/profile.jpg" alt="찬희 증명사진" width="160" height="200">
-    <h1>찬희 — Backend &amp; Cloud Developer</h1>
-    <p>신구대학교 컴퓨터소프트웨어과 · Spring Boot · AWS · 서버 검증과 폴백으로 끝까지 동작하는 서버를 만듭니다.</p>
-    <h2>projects</h2>
-    <ul>
-      <li><b>HA`WE</b> — 그룹마다 매일 미션이 열리는 모바일 그룹 앱 · KAICTS 학술대회 논문</li>
-      <li><b>Pik-Cha!</b> — DSLR 촬영부터 인화·문자까지 이어지는 서버리스 포토부스 · 학교 EXPO</li>
-      <li><b>Ridely</b> — 공공데이터로 자전거 코스를 설계하는 AI 코치 · 2026 관광데이터 활용 공모전</li>
-      <li><b>Watchman</b> — 브라우저 얼굴 인식으로 집중도를 재는 스터디 웹 서비스 · 캡스톤</li>
-    </ul>
-    <h2>engineering workflow</h2>
-    <p>ORCA 터미널로 Claude Code와 Codex의 역할을 나눈 AI 협업 개발환경 설계</p>
-    <h2>certs</h2>
-    <ul>
-      <li>AWS Certified AI Practitioner (AIF-C01) — 2026.07 취득</li>
-      <li>리눅스마스터 2급 — 1차 합격 · 2차 2027.01 응시 예정</li>
-      <li>SQLD — 2027.02 응시 예정</li>
-    </ul>
-    <h2>contact</h2>
-    <p><a href="https://github.com/andy051127">github.com/andy051127</a> · <a href="mailto:andy051127@gmail.com">andy051127@gmail.com</a></p>
-  </div>
-</noscript>
+<header style="border-bottom: 1.5px solid #111111">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="#top" style="font-family: 'DotGothic16', monospace; font-size: 22px; text-decoration: none">chanhee.dev</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px">
+<a href="#projects" style="text-decoration: none">Projects</a>
+<a href="#stack" style="text-decoration: none">Stack</a>
+<a href="#paper" style="text-decoration: none">Paper</a>
+<a href="#workflow" style="text-decoration: none">Workflow</a>
+<a href="#certs" style="text-decoration: none">Certifications</a>
+<a href="#timeline" style="text-decoration: none">Timeline</a>
+<a href="#contact" style="text-decoration: none">Contact</a>
+</nav>
+</div>
+</header>
 
-<!-- ===================== 1. 풀스크린 터미널 ===================== -->
-<section id="top" class="term crt-power-a" aria-label="터미널">
-  <div class="term-titlebar">
-    <span>CHANHEE-LINUX 2.0</span>
-    <span class="term-title">tty1 · <span class="js-cwd">~</span></span>
-    <button type="button" id="skip-btn" class="skip-btn">ESC 건너뛰기</button>
-  </div>
-
-  <div id="term-out" class="term-out">
-    <div id="prompt-row" class="prompt-row">
-      <label for="cmd-input" class="prompt"><span id="p-user" class="k-accent">guest@chanhee</span><span id="p-colon" class="k-out">:</span><span id="p-cwd" class="k-path">~</span><span id="p-sign" class="k-out">$ </span></label>
-      <div class="cmdwrap">
-        <span id="cmd-mirror" class="cmd-mirror" aria-hidden="true"></span><span class="cur" aria-hidden="true"></span>
-        <input id="cmd-input" class="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="명령어 입력">
-      </div>
-    </div>
-  </div>
-
-  <a href="#gui" id="scroll-hint" class="scroll-hint" aria-label="아래로 스크롤해 GUI 모드로 보기" hidden>
-    <span>scroll  ·  startx</span>
-    <svg class="bob" width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10 10-10"/></svg>
-  </a>
-
-  <div id="proj-menu-pop" class="menu-pop" hidden>
-    <div id="proj-menu" class="menu" role="menu" aria-label="프로젝트 바로 열기">
-      <span class="menu-cap">~/projects</span>
-    </div>
-  </div>
-
-  <div class="statusbar sb-scroll">
-    <span id="tabs-left" class="sb-group"></span>
-    <div id="proj-menu-wrap" class="menu-wrap">
-      <button type="button" id="proj-menu-btn" class="fkey" aria-haspopup="true" aria-expanded="false" aria-controls="proj-menu"><span class="fk-n">3</span><span class="fk-l">Projects ▴</span></button>
-    </div>
-    <span id="tabs-right" class="sb-group"></span>
-    <span class="sb-help">↑↓ 기록</span>
-  </div>
-
-  <div class="crt" aria-hidden="true"></div>
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 112px 40px 128px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 16px">Backend &amp; Cloud Developer</p>
+<h1 style="margin: 0; font-size: 64px; font-weight: 600; line-height: 1.2; letter-spacing: -1px">설계부터 배포까지,<br>서버 제작과 운영까지.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A3A36; max-width: 680px">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고<br>클라우드 서비스를 통해 운영까지 합니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 8px; font-size: 17px">
+<a href="#projects" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">프로젝트 보기</a>
+<a href="https://github.com/andy051127" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">GitHub</a>
+</div>
+</div>
+<img src="images/profile-gray.jpg" alt="김찬희 사진" style="flex: 0 1 280px; min-width: 0; width: 280px; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
 </section>
 
-<!-- ===================== 2. GUI 모드 ===================== -->
-<div id="gui">
-  <header class="nav-wrap">
-    <nav class="nav container">
-      <a href="#gui" class="logo">chanhee<span class="k-accent">.dev</span></a>
-      <div class="nav-links">
-        <a href="#stack">Stack</a>
-        <a href="#projects">Projects</a>
-        <a href="#paper">Paper</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#certs">Certifications</a>
-        <a href="#timeline">Timeline</a>
-        <a href="#contact">Contact</a>
-        <a href="#top" class="mono k-accent">↑ terminal</a>
-      </div>
-    </nav>
-  </header>
-
-  <section class="container intro reveal" data-rv>
-    <div class="intro-text">
-      <p class="eyebrow"><span class="eyebrow-type" style="--tn: 25">Backend &amp; Cloud Developer</span><span class="cur-sm" aria-hidden="true"></span></p>
-      <h1>설계부터 배포까지,<br>서버 제작과 운영까지.</h1>
-      <p class="lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-      <div class="btn-row">
-        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
-        <a href="https://github.com/andy051127" class="btn btn-outline">GitHub</a>
-      </div>
-    </div>
-    <canvas id="portrait" class="portrait" role="img" aria-label="김찬희 사진을 점으로 표현한 이미지"></canvas>
-  </section>
-
-  <section id="stack" class="sec reveal" data-rv>
-    <div class="container sec-inner">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="eyebrow-type" style="--tn: 10">01 / stack</span><span class="cur-sm" aria-hidden="true"></span></p>
-        <h2>기술 스택</h2>
-      </div>
-      <div id="stack-grid" class="list"></div>
-    </div>
-  </section>
-
-  <section id="projects" class="sec reveal" data-rv>
-    <div class="container sec-inner">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="eyebrow-type" style="--tn: 13">02 / projects</span><span class="cur-sm" aria-hidden="true"></span></p>
-        <h2>프로젝트</h2>
-        <p class="sub">누르면 아키텍처와 트러블슈팅을 볼 수 있습니다.</p>
-      </div>
-      <div id="project-grid" class="list"></div>
-    </div>
-  </section>
-
-  <section id="paper" class="sec reveal" data-rv>
-    <div class="container sec-inner">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="eyebrow-type" style="--tn: 10">03 / paper</span><span class="cur-sm" aria-hidden="true"></span></p>
-        <h2>논문</h2>
-      </div>
-      <article id="paper-card" class="paper"></article>
-    </div>
-  </section>
-
-  <section id="workflow" class="sec reveal" data-rv>
-    <div class="container sec-inner">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="eyebrow-type" style="--tn: 13">04 / workflow</span><span class="cur-sm" aria-hidden="true"></span></p>
-        <h2>개발 워크플로</h2>
-        <p class="sub">Claude Code와 Codex의 역할을 나눠 계획 → 구현 → 리뷰를 문서로 주고받는 AI 협업 환경입니다.</p>
-      </div>
-      <div class="wf">
-        <ol class="wf-flow mono" aria-label="개발자, Claude Code, .agent 문서, Codex로 이어지는 흐름">
-          <li class="wf-node"><span>개발자</span><small>요구사항 · 승인</small></li>
-          <li class="wf-node wf-ai"><span>Claude Code</span><small>설계 · 리뷰</small></li>
-          <li class="wf-node wf-doc"><span>.agent/</span><small>plan · report · review</small></li>
-          <li class="wf-node wf-ai"><span>Codex</span><small>구현 · 테스트</small></li>
-        </ol>
-        <ul class="list wf-list">
-          <li class="row"><span class="row-k mono">01</span><span><code>.agent/*.md</code> 파일을 세션 간 작업 계약으로 사용</span></li>
-          <li class="row"><span class="row-k mono">02</span><span>완료 기준은 AI의 말이 아니라 git diff와 테스트 결과</span></li>
-          <li class="row"><span class="row-k mono">03</span><span>리뷰는 P0 / P1 / P2로 분류하고, 병합은 사람이 결정</span></li>
-        </ul>
-        <button type="button" id="wf-open" class="link-btn mono">자세히 보기 →</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="certs" class="sec reveal" data-rv>
-    <div class="container sec-inner">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="eyebrow-type" style="--tn: 19">05 / certifications</span><span class="cur-sm" aria-hidden="true"></span></p>
-        <h2>자격증</h2>
-      </div>
-      <ul id="cert-list" class="list"></ul>
-    </div>
-  </section>
-
-  <section id="timeline" class="sec reveal" data-rv>
-    <div class="container sec-inner">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="eyebrow-type" style="--tn: 13">06 / timeline</span><span class="cur-sm" aria-hidden="true"></span></p>
-        <h2>활동</h2>
-      </div>
-      <ol id="timeline-list" class="list"></ol>
-    </div>
-  </section>
-
-  <section id="contact" class="sec reveal" data-rv>
-    <div class="container sec-inner contact">
-      <p class="eyebrow"><span class="eyebrow-type" style="--tn: 12">07 / contact</span><span class="cur-sm" aria-hidden="true"></span></p>
-      <h2>함께 만들 것이 있다면 연락주세요.</h2>
-      <div class="btn-row">
-        <a href="mailto:andy051127@gmail.com" class="btn btn-primary btn-glow">andy051127@gmail.com</a>
-        <a href="https://github.com/andy051127" class="btn btn-outline">GitHub</a>
-        <a href="#top" class="btn btn-outline mono k-accent">↑ 터미널로 돌아가기</a>
-      </div>
-      <p class="footer mono">© 2026 chanhee · deployed on github.io</p>
-    </div>
-  </section>
+<section id="projects" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">프로젝트</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">01 / projects</p>
 </div>
-
-<!-- ===================== vim 뷰어 ===================== -->
-<div id="vim" class="vim" role="dialog" aria-modal="true" aria-labelledby="vim-title" hidden>
-  <div class="vim-top">
-    <span id="vim-title" class="vim-title">vim</span>
-    <button type="button" id="vim-close" class="btn-ghost-sm">닫기 ✕</button>
-  </div>
-  <div id="vim-body" class="vim-body"></div>
-  <div class="vim-status">
-    <span class="vim-mode">NORMAL</span>
-    <span id="vim-name" class="vim-name"></span>
-    <span class="vim-ro">[readonly]</span>
-    <span id="vim-pos" class="vim-pos"></span>
-  </div>
-  <div class="vim-cmdline">
-    <label for="vim-cmd">:</label>
-    <input id="vim-cmd" type="text" autocomplete="off" spellcheck="false" placeholder="q 입력 후 Enter 로 닫기">
-    <span id="vim-msg" class="vim-msg"></span>
-  </div>
-  <div class="crt crt-soft" aria-hidden="true"></div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 18px">01</p>
+<p style="margin: 0; flex: 0 0 220px; font-size: 26px; font-weight: 600; line-height: 1.3">HA`WE <span style="font-family: 'DotGothic16', monospace; font-size: 14px; font-weight: 400; vertical-align: 4px; margin-left: 6px">대표</span></p>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 18px; font-weight: 500">먼저 답해야 그룹원의 답이 열리는 매일 미션 그룹 앱</p>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">Spring Boot · MyBatis · LLM API</p>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">백엔드 설계 · 구현</p>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">팀 Sapphire Developers · KAICTS 학술대회 논문</p>
+<a href="projects/hawe.html" style="font-size: 15px; margin-top: 6px; text-underline-offset: 5px">프로젝트 상세 보기 →</a>
 </div>
-
-<!-- ===================== man 상세 페이지 ===================== -->
-<div id="man" class="man" role="dialog" aria-modal="true" aria-labelledby="man-hdr-l" hidden>
-  <div class="man-hdr">
-    <span id="man-hdr-l"></span>
-    <span class="man-hdr-c">Chanhee Projects Manual</span>
-    <span id="man-hdr-r" class="man-hdr-r"></span>
-    <button type="button" id="man-close" class="man-close">q 닫기</button>
-  </div>
-  <div id="man-scroll" class="man-scroll">
-    <div id="man-body" class="man-pad man-body"></div>
-  </div>
-  <div class="man-foot">
-    <span id="man-foot-l"></span>
-    <label for="man-cmd" class="man-foot-label">:</label>
-    <input id="man-cmd" type="text" autocomplete="off" spellcheck="false" aria-label="명령 입력 (q 로 닫기)" placeholder="q">
-    <span id="man-msg" class="man-msg"></span>
-  </div>
-  <div class="crt crt-soft" aria-hidden="true"></div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2026.09 ~</p>
 </div>
-
-<!-- ===================== ~/.secrets ===================== -->
-<div id="secview" class="secview" role="dialog" aria-modal="true" aria-label="~/.secrets — Hello World" hidden>
-  <div class="sec-hdr"><span class="sec-title">~/.secrets</span><button type="button" id="sec-close" class="sec-close">q 닫기</button></div>
-  <div class="sec-stage">
-    <pre class="hw" aria-label="Hello World"><span class="hw-line" style="animation-delay: 0.00s"> _   _      _ _        __        __         _     _ </span>
-<span class="hw-line" style="animation-delay: 0.15s">| | | | ___| | | ___   \ \      / /__  _ __| | __| |</span>
-<span class="hw-line" style="animation-delay: 0.30s">| |_| |/ _ \ | |/ _ \   \ \ /\ / / _ \| &#x27;__| |/ _` |</span>
-<span class="hw-line" style="animation-delay: 0.45s">|  _  |  __/ | | (_) |   \ V  V / (_) | |  | | (_| |</span>
-<span class="hw-line" style="animation-delay: 0.60s">|_| |_|\___|_|_|\___/     \_/\_/ \___/|_|  |_|\__,_|</span>
-</pre>
-    <div class="globe" aria-hidden="true"><pre id="g-sky" class="g-sky"></pre><pre id="g-sea" class="g-sea"></pre><pre id="g-land" class="g-land"></pre></div>
-    <p class="sec-msg">guest@chanhee:~$ <span>여기까지 찾아오셨네요. 반가워요!</span></p>
-  </div>
-  <div class="sec-foot">Press q to quit</div>
-  <div class="crt crt-soft" aria-hidden="true"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 18px">02</p>
+<p style="margin: 0; flex: 0 0 220px; font-size: 26px; font-weight: 600; line-height: 1.3">Pik-Cha!</p>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 18px; font-weight: 500">촬영부터 인화·QR·웨이팅까지 무인으로 도는 DIY 포토부스</p>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">Python · FastAPI · Canon EDSDK · Lambda</p>
+<a href="projects/pikcha.html" style="font-size: 15px; margin-top: 6px; text-underline-offset: 5px">프로젝트 상세 보기 →</a>
 </div>
-
-<!-- ===================== 이미지 뷰어 ===================== -->
-<div id="imgview" class="imgview" role="dialog" aria-modal="true" aria-label="chanhee.jpg 이미지 보기" hidden>
-  <div class="vim-top">
-    <span class="vim-title">display — chanhee.jpg  (Esc 또는 닫기)</span>
-    <button type="button" id="img-close" class="btn-ghost-sm">닫기 ✕</button>
-  </div>
-  <div class="imgview-body"><canvas id="img-dots" class="img-dots" role="img" aria-label="김찬희 사진을 점으로 표현한 이미지"></canvas></div>
-  <div class="vim-status">
-    <span class="vim-mode img-mode">IMAGE</span>
-    <span class="vim-name">chanhee.jpg</span>
-    <span class="vim-pos">DOT MATRIX · 72×90</span>
-  </div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2026.08 ~ 2026.11</p>
 </div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 18px">03</p>
+<p style="margin: 0; flex: 0 0 220px; font-size: 26px; font-weight: 600; line-height: 1.3">Ridely</p>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 18px; font-weight: 500">자전거·관광 데이터로 AI가 한강 코스를 짜주는 앱</p>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">Spring Boot · Spring AI · PostGIS</p>
+<a href="projects/ridely.html" style="font-size: 15px; margin-top: 6px; text-underline-offset: 5px">프로젝트 상세 보기 →</a>
+</div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2026.07</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 18px">04</p>
+<p style="margin: 0; flex: 0 0 220px; font-size: 26px; font-weight: 600; line-height: 1.3">Watchman</p>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 18px; font-weight: 500">얼굴 방향으로 집중도를 재는 실시간 스터디 서비스</p>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">Spring Boot 3.5 · JdbcTemplate · STOMP</p>
+<a href="projects/watchman.html" style="font-size: 15px; margin-top: 6px; text-underline-offset: 5px">프로젝트 상세 보기 →</a>
+</div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2026.05 ~</p>
+</div>
+</div>
+</section>
 
+<section id="stack" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 40px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">기술 스택</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">02 / stack</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 40px">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px">Backend</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">Java<br>Spring Boot<br>Spring Security · JWT<br>MyBatis<br>JdbcTemplate<br>WebSocket/STOMP<br>Python · FastAPI</p>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px">Cloud · Infra</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">AWS Lambda<br>API Gateway<br>S3<br>EC2 · RDS<br>CloudFront<br>Terraform</p>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px">Database</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">MySQL<br>MariaDB<br>PostgreSQL · PostGIS<br>DynamoDB<br>Flyway</p>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px">AI</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">LLM API · Tool use<br>Spring AI<br>CLIP · ONNX Runtime<br>MediaPipe<br>TFLite</p>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px">DevOps · Tools</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">GitHub Actions<br>Testcontainers<br>Docker<br>Claude Code · Codex<br>ORCA</p>
+</div>
+</div>
+</section>
+
+<section id="paper" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 40px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">논문</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">03 / paper</p>
+</div>
+<article style="max-width: 860px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: 'DotGothic16', monospace; font-size: 16px"><span>KAICTS 학술대회</span><span>2026.11</span></div>
+<h3 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.4">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</h3>
+<p style="margin: 0; font-size: 16px; color: #3A3A36"><strong style="color: #111111; font-weight: 600">김찬희</strong>, 이경환, 맹한수, 강우준, 안해리 · 신구대학교 IT소프트웨어과 · 컴퓨터소프트웨어과</p>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0; font-size: 17px; line-height: 1.8">
+<p style="margin: 0">청년 고립 문제에 필요한 접촉의 계기를 만들기 위해, 관계 맞춤형 AI 미션으로 가벼운 소통을 유도하는 모바일 앱 HA`WE를 설계하고 구현했다.</p>
+<p style="margin: 0">미션 틀은 톰슨 샘플링 기반 멀티 암드 밴딧으로 고르고, LLM은 서버가 정한 문장 구조의 빈칸만 채운다.</p>
+<p style="margin: 0">사진-주제 적합도 평가(CLIP, ROC-AUC 0.958)와 온디바이스 그림 인식(158KB CNN, top-1 93.1%)으로 참여에 놀이 요소를 더했고, 얼굴은 기기 안에서 가린 뒤에만 업로드한다.</p>
+</div>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px; line-height: 1.8">멀티 암드 밴딧 · LLM 미션 생성 · CLIP 적합도 · 온디바이스 CNN · 얼굴 모자이크 · 다국어 의미 검색</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 17px">
+<a href="papers/hawe-kaicts-2026.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">PDF 보기</a>
+<a href="papers/hawe-kaicts-2026.pdf" download="hawe-kaicts-2026.pdf" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">다운로드</a>
+</div>
+</article>
+</section>
+
+<section id="workflow" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 32px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">개발 워크플로</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">04 / workflow</p>
+</div>
+<p style="margin: 0 0 48px; font-size: 18px; max-width: 860px">ORCA 터미널로 Claude Code와 Codex의 역할을 나눠, 계획 → 구현 → 리뷰 → 재검증을 문서로 주고받아 협업하는 AI Agent Workflow를 설계하였습니다.</p>
+<ol style="list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 20px">
+<li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DotGothic16', monospace; font-size: 26px">개발자</span><small style="font-size: 14px; color: #4A4A46">요구사항 · 승인</small></li>
+<li aria-hidden="true" style="flex: 0 0 auto; font-family: 'DotGothic16', monospace; font-size: 26px">→</li>
+<li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DotGothic16', monospace; font-size: 26px">Claude Code</span><small style="font-size: 14px; color: #4A4A46">설계 · 리뷰</small></li>
+<li aria-hidden="true" style="flex: 0 0 auto; font-family: 'DotGothic16', monospace; font-size: 26px">→</li>
+<li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DotGothic16', monospace; font-size: 26px">.agent/</span><small style="font-size: 14px; color: #4A4A46">plan · report · review</small></li>
+<li aria-hidden="true" style="flex: 0 0 auto; font-family: 'DotGothic16', monospace; font-size: 26px">→</li>
+<li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DotGothic16', monospace; font-size: 26px">Codex</span><small style="font-size: 14px; color: #4A4A46">구현 · 테스트</small></li>
+</ol>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8">
+<div style="display: flex; gap: 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #BEBEB8"><span style="flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 16px">01</span><span style="font-size: 17px"><code style="font-family: 'DotGothic16', monospace">.agent/*.md</code> 파일을 세션 간 작업 계약으로 사용</span></div>
+<div style="display: flex; gap: 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #BEBEB8"><span style="flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 16px">02</span><span style="font-size: 17px">완료 기준은 AI의 말이 아니라 git diff와 테스트 결과</span></div>
+<div style="display: flex; gap: 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #BEBEB8"><span style="flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 16px">03</span><span style="font-size: 17px">리뷰는 P0 / P1 / P2로 분류하고, 병합은 사람이 결정</span></div>
+</div>
+<a href="workflow.html" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-family: 'DotGothic16', monospace; font-size: 16px; text-underline-offset: 6px">자세히 보기 →</a>
+</section>
+
+<section id="certs" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">자격증</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">05 / certifications</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 100px; font-family: 'DotGothic16', monospace; font-size: 16px">취득</p>
+<div style="flex: 1 1 360px; min-width: 0"><p style="margin: 0; font-size: 20px; font-weight: 500">AWS Certified AI Practitioner (AIF-C01)</p><p style="margin: 0; font-size: 15px; color: #4A4A46">Amazon Web Services</p></div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2026.07</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 100px; font-family: 'DotGothic16', monospace; font-size: 16px">1차 합격</p>
+<div style="flex: 1 1 360px; min-width: 0"><p style="margin: 0; font-size: 20px; font-weight: 500">리눅스마스터 2급</p><p style="margin: 0; font-size: 15px; color: #4A4A46">KAIT</p></div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2차 2027.01 예정</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 100px; font-family: 'DotGothic16', monospace; font-size: 16px">준비 중</p>
+<div style="flex: 1 1 360px; min-width: 0"><p style="margin: 0; font-size: 20px; font-weight: 500">SQLD</p><p style="margin: 0; font-size: 15px; color: #4A4A46">K-DATA</p></div>
+<p style="margin: 0; flex: 0 0 180px; font-family: 'DotGothic16', monospace; font-size: 16px; text-align: right">2027.02 예정</p>
+</div>
+</div>
+</section>
+
+<section id="timeline" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">활동</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">06 / timeline</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 18px">2026.11</p>
+<div style="flex: 1 1 400px; min-width: 0"><p style="margin: 0; font-size: 19px; font-weight: 500">KAICTS 학술대회 논문 · 발표</p><p style="margin: 0; font-size: 15px; color: #4A4A46">HA`WE를 주제로 논문 제출, 발표 대본 작성</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 18px">2026.10</p>
+<div style="flex: 1 1 400px; min-width: 0"><p style="margin: 0; font-size: 19px; font-weight: 500">Pik-Cha! 학교 EXPO 운영</p><p style="margin: 0; font-size: 15px; color: #4A4A46">10.21 ~ 10.23 · DSLR 포토부스 + 웨이팅 시스템 현장 운영</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 18px">2026.09</p>
+<div style="flex: 1 1 400px; min-width: 0"><p style="margin: 0; font-size: 19px; font-weight: 500">HA`WE 개발 시작</p><p style="margin: 0; font-size: 15px; color: #4A4A46">팀 Sapphire Developers (4인)</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 18px">2026.07</p>
+<div style="flex: 1 1 400px; min-width: 0"><p style="margin: 0; font-size: 19px; font-weight: 500">Ridely — 2026 관광데이터 활용 공모전</p><p style="margin: 0; font-size: 15px; color: #4A4A46">본선 진출</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 18px">2026.05</p>
+<div style="flex: 1 1 400px; min-width: 0"><p style="margin: 0; font-size: 19px; font-weight: 500">Watchman 개발 시작</p><p style="margin: 0; font-size: 15px; color: #4A4A46">팀 Smokers (3인) · 캡스톤</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 18px">2024.03</p>
+<div style="flex: 1 1 400px; min-width: 0"><p style="margin: 0; font-size: 19px; font-weight: 500">신구대학교 컴퓨터소프트웨어과 입학</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: flex-end; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 56px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">07 / contact</p>
+</div>
+<h2 style="margin: 0 0 32px; font-size: 48px; font-weight: 600; line-height: 1.3">함께 만들 것이 있다면 연락주세요.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 18px">
+<a href="mailto:andy051127@gmail.com" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">andy051127@gmail.com</a>
+<a href="https://github.com/andy051127" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">GitHub</a>
+</div>
+</section>
+
+<footer style="border-top: 1.5px solid #111111">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; font-family: 'DotGothic16', monospace; font-size: 14px">
+<span>© 2026 chanhee · deployed on github.io</span>
+</div>
+</footer>
+
+</div>
 </body>
 </html>
