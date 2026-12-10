@@ -1,16 +1,32 @@
-/* 3. intro: 메인 소개. 두 열의 윗선과 아랫선을 맞춘다 */
+/* 3. intro: 메인 첫 화면. 흐린 이름 위의 렌즈 + 아래 이름, 직무, 제목 */
 .intro {
   padding-top: var(--layout-intro-top);
   padding-bottom: var(--layout-section);
-  align-items: stretch;
 }
-.intro__photo {
-  width: var(--size-photo);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  filter: url(#duotone);
+
+/* 렌즈: 같은 이름을 두 겹으로 겹치고, 위 겹은 동그라미 안만 보인다 */
+.intro__lens {
+  position: relative;
+  font-weight: 800;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  user-select: none;
+  cursor: none;
+  --lens-x: 38%;
+  --lens-y: 50%;
 }
-.intro__who { margin-top: var(--space-3); }
+.intro__lens-row { white-space: nowrap; overflow: hidden; }
+.intro__lens-blur { filter: blur(var(--lens-blur)); color: var(--color-ink-2); opacity: var(--lens-dim); }
+.intro__lens-sharp {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  clip-path: circle(var(--lens-r) at var(--lens-x) var(--lens-y));
+}
+
+/* 아래: 왼쪽 열에 이름과 직무, 오른쪽 열에 제목과 링크. 아랫선을 맞춘다 */
+.intro__foot { margin-top: var(--space-7); align-items: end; }
 .intro__name { display: block; font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-snug); }
 .intro__roles { list-style: none; padding: 0; }
 .intro__roles li {
@@ -19,26 +35,14 @@
   line-height: var(--lh-body);
   color: var(--color-ink-2);
 }
-.intro__main { display: flex; flex-direction: column; gap: var(--space-4); }
+.intro__main { display: flex; flex-direction: column; gap: var(--space-3); }
 .intro__title {
-  font-size: var(--fs-display);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--ls-display);
-  /* 줄 간격의 윗여백을 빼서 글자 윗선을 사진 윗선에 맞춘다 */
-  margin-top: calc((1 - var(--lh-tight)) * 0.5em);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-h3);
 }
-.intro__lead { font-size: var(--fs-lead); line-height: var(--lh-body); color: var(--color-ink-2); }
-.intro__links {
-  margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-}
+.intro__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 
 @media (max-width: 1024px) {
-  .intro__side { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
-  .intro__photo { width: var(--size-photo-sm); }
-  .intro__who { margin-top: 0; }
-  .intro__title { margin-top: 0; }
-  .intro__links { margin-top: var(--space-2); }
+  .intro__who { margin-bottom: var(--space-4); }
 }

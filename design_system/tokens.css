@@ -12,6 +12,7 @@
   --font-label: 'DM Mono', 'SUIT Variable', ui-monospace, monospace;
 
   /* 글자 크기 (4장) */
+  --fs-hero: clamp(56px, 17vw, 160px); /* 첫 화면 이름 (화면 폭에 비례) */
   --fs-display: 56px;
   --fs-h2: 36px;
   --fs-h3: 26px;
@@ -24,12 +25,14 @@
   --fs-label-sm: 14px;
 
   /* 줄 간격 */
+  --lh-hero: 0.92;
   --lh-tight: 1.25;
   --lh-snug: 1.4;
   --lh-body: 1.7;
   --lh-long: 1.85;
 
   /* 자간 */
+  --ls-hero: -0.04em;
   --ls-display: -0.02em;
   --ls-h2: -0.01em;
   --ls-h3: -0.005em;
@@ -72,9 +75,12 @@
   --size-touch: 24px;
   --size-touch-lg: 44px;
 
+  /* 첫 화면 렌즈 (9장 intro) */
+  --lens-r: clamp(80px, 13vw, 190px);
+  --lens-blur: clamp(6px, 1vw, 14px);
+  --lens-dim: 0.55;
+
   /* 부품 크기 (7장, 9장) */
-  --size-photo: 200px;
-  --size-photo-sm: 96px;
   --size-key-s: 64px;
   --size-key-m: 96px;
   --size-key-l: 140px;
