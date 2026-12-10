@@ -1,0 +1,27 @@
+/* 8. flow: 실제 순서가 있는 흐름. 화살표는 읽지 않는다 */
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: baseline;
+}
+.flow > li { display: flex; align-items: baseline; gap: var(--space-4); margin: 0; }
+.flow > li + li::before {
+  content: "→" / "";
+  /* DM Mono와 SUIT의 →는 꺾쇠처럼 보여, 화살표만 시스템 고정폭 글꼴로 그린다 */
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: var(--fs-title);
+  color: var(--color-ink-2);
+}
+.flow__name { display: block; font-family: var(--font-label); font-size: var(--fs-title); line-height: var(--lh-snug); }
+.flow__desc { display: block; margin-top: var(--space-1); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
+
+/* 640px 이하: 세로로 쌓고 화살표를 아래 방향으로 */
+@media (max-width: 640px) {
+  .flow { flex-direction: column; gap: var(--space-2); }
+  .flow > li { display: block; }
+  .flow > li + li::before { content: "↓" / ""; display: block; margin-bottom: var(--space-2); }
+}

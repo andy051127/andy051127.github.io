@@ -1,0 +1,28 @@
+/* 1. site-header: 상단 메뉴. 아래 굵은 선은 화면 전체 폭 */
+.site-header { border-bottom: var(--line-thick); }
+.site-header__inner { padding-block: var(--space-4); align-items: baseline; }
+.site-header__logo {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  text-decoration: none;
+  justify-self: start;
+}
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-meta);
+}
+.site-header__logo, .site-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+}
+.site-header__nav a { text-decoration: none; }
+.site-header__logo:hover, .site-header__nav a:hover { color: var(--color-ink); text-decoration: underline; }
+
+@media (max-width: 1024px) {
+  .site-header__inner { row-gap: 0; }
+  .site-header__nav { column-gap: var(--space-4); row-gap: 0; }
+  .site-header__nav a { min-height: var(--size-touch-lg); }
+}

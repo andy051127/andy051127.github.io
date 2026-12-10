@@ -1,0 +1,24 @@
+/* 2. section: 메인 (왼쪽 열 제목), 상세 (내용 위 제목), compact (짧은 아래 여백) */
+.section { padding-bottom: var(--layout-section); }
+.section--compact { padding-bottom: var(--layout-section-compact); }
+
+.section__title {
+  margin: 0;
+  font-weight: 600;
+}
+.section--main .section__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h2);
+}
+.section--detail .section__title {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-h3);
+  margin-bottom: var(--space-4);
+}
+.section--detail .section__body > * + * { margin-top: var(--space-5); }
+
+@media (max-width: 1024px) {
+  .section--main .section__title { margin-bottom: var(--space-5); }
+}

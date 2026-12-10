@@ -1,0 +1,22 @@
+/* 5. line-item: 이름 | 한 줄 소개 | 기간 */
+.line-item {
+  display: grid;
+  grid-template-columns: var(--size-item-name) minmax(0, 1fr) auto;
+  column-gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-3);
+}
+.line-item__name { font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-snug); }
+.line-item__summary { font-size: var(--fs-body); line-height: var(--lh-body); }
+.line-item__date {
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  .line-item { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+  .line-item__date { text-align: left; }
+}

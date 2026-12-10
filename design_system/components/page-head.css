@@ -1,0 +1,15 @@
+/* 14. page-head: 상세 페이지 머리 */
+.page-head { padding-block: var(--space-8); }
+.page-head__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-size: var(--fs-meta);
+}
+.page-head__title {
+  margin-top: var(--space-5);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+}
+.page-head__summary { margin-top: var(--space-4); font-size: var(--fs-lead); line-height: var(--lh-body); }

@@ -3,7 +3,7 @@
 찬희 포트폴리오(andy051127.github.io)의 디자인 규칙 문서.
 값은 대화로 하나씩 정해 채운다. 순서: 컨셉 → 색 → 글꼴 → 간격 → 레이아웃 → 섹션별 구성 → 선 → 컴포넌트 → 접근성 → 인터랙션 (사이트 적용 후). 아직 안 정한 칸은 `—`로 둔다.
 
-- 상태: 작성 중
+- 상태: 정적 디자인 확정, CSS 구현 완료 (사이트 적용 전). 인터랙션(11장)은 사이트 적용 후
 - 적용 방식: 시스템을 모두 완성한 뒤 사이트 전체에 한 번에 적용한다.
 - 품질 기준: [DESIGN.md](DESIGN.md)의 안티 패턴 규칙을 따른다. 이 문서의 결정과 DESIGN.md가 부딪히면 DESIGN.md를 우선하고, 이 문서를 고친다.
 - 문구: DESIGN.md에 맞추기 위해 기존 사이트의 문구와 구조를 바꿀 수 있다. 단, 사용자가 제공하지 않은 사실과 수치는 새로 만들지 않는다.
@@ -49,7 +49,8 @@
 design_system/
 ├─ README.md            이 문서: 토큰 값과 컴포넌트 규칙, 결정 기록
 ├─ DESIGN.md            품질 기준: 쓰지 않는 디자인 패턴 (README보다 우선)
-├─ index.html           확인용 페이지: 토큰과 컴포넌트를 전부 그려서 보여줌
+├─ index.html           확인용 페이지: 메인 페이지 전체 + 토큰 견본
+├─ detail.html          확인용 페이지: 상세 페이지 (HA`WE) 전체
 ├─ ds.css               진입 파일: 아래 파일들을 순서대로 @import
 ├─ tokens.css           :root 변수만 둠 (그려지는 것 없음)
 ├─ base.css             초기화 + 태그 기본값
@@ -83,7 +84,10 @@ design_system/
 ### 이름 규칙
 
 - 토큰: `--{분류}-{이름}`. 분류는 `color`, `font`, `fs`(글자 크기), `lh`(줄 간격), `ls`(자간), `space`, `layout`, `line`.
-- 클래스 (가안): 컴포넌트는 `.이름`, 안쪽 부분은 `.이름__부분`, 변형은 `.이름--변형`. 예: `.kv`, `.kv__key`, `.kv--label-key`.
+- 클래스: 컴포넌트는 `.이름`, 안쪽 부분은 `.이름__부분`, 변형은 `.이름--변형`. 예: `.kv`, `.kv__key`, `.kv--label-key`.
+- 레이아웃 클래스: `.container`(최대 폭과 좌우 여백), `.grid`(2단), `.grid__rail`(왼쪽 열), `.grid__main`(오른쪽 열).
+- 글자 역할 클래스 (base.css): 컴포넌트로 만들 만큼은 아닌 글 한 줄에 붙인다. `.t-lead`, `.t-meta`, `.t-label`, `.t-micro`, `.t-h3`, `.t-strong`(저자 중 본인 이름).
+- 숫자 상태: `.is-num` (표의 숫자 칸).
 - 파일 이름은 컴포넌트 이름과 같다.
 
 ---
@@ -103,7 +107,6 @@ design_system/
 - 굵은 구분선은 따로 색을 두지 않고 `--color-ink`를 쓴다. (잉크는 하나)
 - 이 5색 외의 색은 쓰지 않는다.
 - 명도 대비 기준: 글씨는 종이 대비 4.5 이상 (WCAG AA). 얇은 구분선은 글씨가 아니므로 예외.
-- 토큰 이름은 2장 이름 규칙이 정해지면 확정한다.
 
 ---
 
@@ -350,6 +353,7 @@ DESIGN.md에 따라 모든 섹션을 같은 틀로 만들지 않는다. 섹션�
 |---|---|---|
 | `--line-thick` | `1.5px solid var(--color-ink)` | 상단 메뉴 아래 (화면 전체 폭), 표 바깥선, 표 머리 아래 |
 | `--line-thin` | `1px solid var(--color-rule)` | 표 안쪽 칸 사이 |
+| `--line-edge` | `1px solid var(--color-ink)` | 표 위아래 바깥선 |
 
 ### 쓰는 자리
 
@@ -405,6 +409,24 @@ DESIGN.md의 "단순 텍스트로 표현 가능한 정보를 별도 컴포넌트
 | 12 | `figure` | ERD | — |
 | 13 | `toc` | 상세 페이지 | — |
 | 14 | `page-head` | 상세 페이지 | — |
+
+### 구현에서 더한 토큰
+
+README의 숫자를 컴포넌트에 직접 쓰지 않도록 tokens.css에 둔 것들이다.
+
+| 토큰 | 값 | 쓰임 |
+|---|---|---|
+| `--layout-section` | `--space-9` (640px 이하 `--space-7`) | 섹션 아래 여백 |
+| `--layout-section-compact` | `--space-8` (640px 이하 `--space-6`) | compact 섹션 아래 여백 |
+| `--layout-intro-top` | `--space-8` (640px 이하 `--space-6`) | 소개 위 |
+| `--layout-feature-bottom` | `--space-7` (640px 이하 `--space-5`) | 대표작 아래 |
+| `--size-photo`, `--size-photo-sm` | 200px, 96px | 소개 사진 |
+| `--size-key-s` / `-m` / `-l` / `-xl` | 64 / 96 / 140 / 160px | kv 키 폭 (`.kv--key-s` 등) |
+| `--size-item-name` | 160px | line-item 이름 폭 |
+| `--size-stat` | 220px | stat 설명 최대 폭 |
+| `--size-touch`, `--size-touch-lg` | 24px, 44px | 터치 영역 (10장) |
+| `--focus-ring` | 3px | 포커스 반전의 둘레 |
+| `--link-underline`, `--link-underline-offset` | 1px, 5px | 링크 밑줄 |
 
 ### 1. site-header
 
@@ -463,6 +485,9 @@ DESIGN.md의 "단순 텍스트로 표현 가능한 정보를 별도 컴포넌트
 - 단계 이름(`--font-label` `--fs-title`) + 설명(`--fs-meta` `--color-ink-2`), 단계 사이 화살표 `→`(`--font-label` `--color-ink-2`, `aria-hidden`).
 - 단계 사이 `--space-4`. 좁은 화면에서는 줄바꿈된다.
 - 화살표는 실제 순서를 나타낼 때만 쓴다.
+- 화살표 글꼴: DM Mono와 SUIT의 `→`는 꺾쇠(>)처럼 보여서, 화살표만 시스템 고정폭 글꼴(`ui-monospace`, Consolas 등)로 그린다. 글꼴 역할 고정 원칙의 예외.
+- 화살표는 CSS(`content: "→" / ""`)로 넣어 화면 읽기 프로그램이 읽지 않게 한다.
+- 640px 이하: 세로로 쌓고 화살표를 `↓`로 바꾼다.
 
 ### 9. titled-list
 
@@ -577,3 +602,4 @@ DESIGN.md의 "단순 텍스트로 표현 가능한 정보를 별도 컴포넌트
 | 2026-12-10 | line-item 기준점 | 900px에서 1024px로 | 레이아웃 기준점(1024 / 640)과 통일 |
 | 2026-12-10 | 인터랙션 장 추가 | 11장 틀만 만들고 값은 비움 | 정적 디자인과 사이트 적용 후에 정한다 |
 | 2026-12-10 | 640px 이하 크기 | B안 (중간): display 36, h2 28, h3 22, lead 19, 섹션 아래 64 / compact 48 | 소개 제목이 2줄에 들어가고, 섹션 제목과 항목 이름의 계층이 유지됨 |
+| 2026-12-10 | CSS 구현 | tokens, base, layout, 컴포넌트 14개, 확인 페이지 2개 (index, detail) | README 값을 그대로 옮김. 숫자는 토큰으로 모으고, 흐름도 화살표만 시스템 고정폭 글꼴 예외 |

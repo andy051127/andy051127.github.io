@@ -1,0 +1,26 @@
+/* 13. toc: 상세 페이지 고정 목차 */
+.toc { position: sticky; top: var(--space-5); }
+.toc__label {
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  line-height: var(--lh-body);
+  color: var(--color-ink-2);
+  margin-bottom: var(--space-1);
+}
+.toc__list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.toc__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-size: var(--fs-meta);
+  color: var(--color-ink-2);
+  text-decoration: none;
+}
+.toc__list a:hover { color: var(--color-ink); text-decoration: underline; }
+.toc__list a:focus-visible { color: var(--color-paper); }
+
+@media (max-width: 1024px) {
+  .toc { position: static; margin-bottom: var(--space-7); }
+  .toc__list { flex-direction: row; flex-wrap: wrap; gap: 0 var(--space-4); }
+  .toc__list a { min-height: var(--size-touch-lg); }
+}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 시스템 확인: 메인 페이지</title>
+<link rel="stylesheet" href="ds.css">
+<style>
+  /* 확인용 페이지에서만 쓰는 견본 표시. 사이트에는 넣지 않는다 */
+  .demo-swatches { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-4); }
+  .demo-swatch { height: var(--space-8); border: var(--line-thin); }
+  .demo-scale > * + * { margin-top: var(--space-4); }
+  .demo-space { display: grid; grid-template-columns: var(--size-key-l) minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; }
+  .demo-space i { display: block; height: var(--space-3); background: var(--color-ink); }
+  .demo-line { height: var(--space-5); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope="1.2" intercept="-0.1"/><feFuncG type="linear" slope="1.2" intercept="-0.1"/><feFuncB type="linear" slope="1.2" intercept="-0.1"/></feComponentTransfer>
+    <feComponentTransfer><feFuncR type="discrete" tableValues="0.102 0.376 0.651 0.925"/><feFuncG type="discrete" tableValues="0.102 0.376 0.651 0.925"/><feFuncB type="discrete" tableValues="0.102 0.370 0.638 0.906"/></feComponentTransfer>
+  </filter>
+</defs></svg>
+
+<header class="site-header">
+  <div class="site-header__inner container grid">
+    <a class="site-header__logo grid__rail" href="#">chanhee.dev</a>
+    <nav class="site-header__nav grid__main" aria-label="주요 메뉴">
+      <a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#paper">Paper</a><a href="#workflow">Workflow</a><a href="#certifications">Certifications</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro grid" aria-label="소개">
+    <div class="intro__side grid__rail">
+      <img class="intro__photo" src="../images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
+      <div class="intro__who">
+        <span class="intro__name">김찬희</span>
+        <ul class="intro__roles"><li>Backend Developer</li><li>Cloud Engineer</li><li>AI/AX Engineer</li></ul>
+      </div>
+    </div>
+    <div class="intro__main grid__main">
+      <h1 class="intro__title">설계부터 배포까지,<br>서버 제작과 운영까지.</h1>
+      <p class="intro__lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
+      <div class="intro__links"><a href="#projects">프로젝트 보기</a><a href="https://github.com/andy051127">GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="section section--main grid" id="projects" aria-labelledby="projects-title">
+    <h2 class="section__title grid__rail" id="projects-title">프로젝트</h2>
+    <div class="section__body grid__main">
+      <article class="feature">
+        <h3 class="feature__name"><a href="../projects/hawe.html">HA`WE</a></h3>
+        <p class="feature__summary">먼저 답해야 그룹원의 답이 열리는 매일 미션 그룹 앱</p>
+        <dl class="kv kv--key-s">
+          <dt class="kv__key">역할</dt><dd class="kv__value">백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계</dd>
+          <dt class="kv__key">기술</dt><dd class="kv__value">Spring Boot, Java 25, MyBatis, Flyway, MySQL(RDS), Python FastAPI, ONNX</dd>
+          <dt class="kv__key">맥락</dt><dd class="kv__value">팀 Sapphire Developers (4인), KAICTS 학술대회 논문</dd>
+          <dt class="kv__key">기간</dt><dd class="kv__value"><span class="t-label">2026.09 ~</span></dd>
+        </dl>
+      </article>
+      <div class="line-item"><h3 class="line-item__name"><a href="../projects/pikcha.html">Pik-Cha!</a></h3><p class="line-item__summary">촬영부터 인화, QR, 웨이팅까지 무인으로 도는 DIY 포토부스</p><span class="line-item__date">2026.08 ~ 2026.11</span></div>
+      <div class="line-item"><h3 class="line-item__name"><a href="../projects/ridely.html">Ridely</a></h3><p class="line-item__summary">자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱</p><span class="line-item__date">2026.07</span></div>
+      <div class="line-item"><h3 class="line-item__name"><a href="../projects/watchman.html">Watchman</a></h3><p class="line-item__summary">얼굴 방향으로 집중도를 재는 실시간 스터디 서비스</p><span class="line-item__date">2026.05 ~</span></div>
+    </div>
+  </section>
+
+  <section class="section section--main section--compact grid" id="stack" aria-labelledby="stack-title">
+    <h2 class="section__title grid__rail" id="stack-title">기술 스택</h2>
+    <div class="section__body grid__main">
+      <dl class="kv kv--label-key kv--key-l kv--wide">
+        <dt class="kv__key">Backend</dt><dd class="kv__value">Java, Spring Boot, Spring Security, JWT, MyBatis, JdbcTemplate, WebSocket/STOMP, Python, FastAPI</dd>
+        <dt class="kv__key">Cloud, Infra</dt><dd class="kv__value">AWS Lambda, API Gateway, S3, EC2, RDS, CloudFront, Terraform</dd>
+        <dt class="kv__key">Database</dt><dd class="kv__value">MySQL, MariaDB, PostgreSQL, PostGIS, DynamoDB, Flyway</dd>
+        <dt class="kv__key">AI</dt><dd class="kv__value">LLM API, Tool use, Spring AI, CLIP, ONNX Runtime, MediaPipe, TFLite</dd>
+        <dt class="kv__key">DevOps, Tools</dt><dd class="kv__value">GitHub Actions, Testcontainers, Docker, Claude Code, Codex, ORCA</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--main grid" id="paper" aria-labelledby="paper-title">
+    <h2 class="section__title grid__rail" id="paper-title">논문</h2>
+    <div class="section__body grid__main">
+      <p class="t-label">KAICTS 학술대회, 2026.11</p>
+      <h3 class="t-h3" style="margin-top: var(--space-2); max-width: var(--layout-measure)">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</h3>
+      <p class="t-meta" style="margin-top: var(--space-3)"><span class="t-strong">김찬희</span>, 이경환, 맹한수, 강우준, 안해리. 신구대학교 IT소프트웨어과, 컴퓨터소프트웨어과</p>
+      <p style="margin-top: var(--space-4)">청년 고립 문제에 필요한 접촉의 계기를 만들기 위해, 관계 맞춤형 AI 미션으로 가벼운 소통을 유도하는 모바일 앱 HA`WE를 설계하고 구현했다.</p>
+      <p style="margin-top: var(--space-4)"><a href="../papers/hawe-kaicts-2026.pdf">PDF (논문 전문)</a></p>
+    </div>
+  </section>
+
+  <section class="section section--main grid" id="workflow" aria-labelledby="workflow-title">
+    <h2 class="section__title grid__rail" id="workflow-title">개발 워크플로</h2>
+    <div class="section__body grid__main">
+      <p class="t-lead">ORCA 터미널로 Claude Code와 Codex의 역할을 나눠, 계획, 구현, 리뷰, 재검증을 차례로 문서로 주고받으며 협업하는 AI Agent Workflow를 설계했습니다.</p>
+      <ol class="flow" style="margin-top: var(--space-6)" aria-label="작업 흐름">
+        <li><div><span class="flow__name">Developer</span><span class="flow__desc">요구사항, 승인</span></div></li>
+        <li><div><span class="flow__name">Claude Code</span><span class="flow__desc">설계, 리뷰</span></div></li>
+        <li><div><span class="flow__name">.agent/</span><span class="flow__desc">plan, report, review</span></div></li>
+        <li><div><span class="flow__name">Codex</span><span class="flow__desc">구현, 테스트</span></div></li>
+      </ol>
+      <ol style="margin-top: var(--space-6)">
+        <li><code>.agent/*.md</code> 파일을 세션 간 작업 계약으로 사용</li>
+        <li>완료 기준은 AI의 말이 아니라 git diff와 테스트 결과</li>
+        <li>리뷰는 P0, P1, P2로 분류하고, 병합은 사람이 결정</li>
+      </ol>
+      <p style="margin-top: var(--space-5)"><a href="../workflow.html">워크플로 자세히 보기</a></p>
+    </div>
+  </section>
+
+  <section class="section section--main section--compact grid" id="certifications" aria-labelledby="cert-title">
+    <h2 class="section__title grid__rail" id="cert-title">자격증</h2>
+    <div class="section__body grid__main">
+      <ul class="dated-list dated-list--date-end">
+        <li class="dated-list__item"><div><span class="dated-list__title">AWS Certified AI Practitioner (AIF&#8209;C01)</span><span class="dated-list__desc">Amazon Web Services</span></div><span class="dated-list__date"><span>취득</span><span>2026.07</span></span></li>
+        <li class="dated-list__item"><div><span class="dated-list__title">리눅스마스터 2급</span><span class="dated-list__desc">KAIT</span></div><span class="dated-list__date"><span>1차 합격</span><span>2차 2027.01 예정</span></span></li>
+        <li class="dated-list__item"><div><span class="dated-list__title">SQLD</span><span class="dated-list__desc">K-DATA</span></div><span class="dated-list__date"><span>준비 중</span><span>2027.02 예정</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--main section--compact grid" id="timeline" aria-labelledby="timeline-title">
+    <h2 class="section__title grid__rail" id="timeline-title">활동</h2>
+    <div class="section__body grid__main">
+      <div class="dated-list dated-list--by-year">
+        <div class="dated-list__group"><h3 class="dated-list__year">2026</h3>
+          <ul class="dated-list">
+            <li class="dated-list__item"><span class="dated-list__date">11월</span><div><span class="dated-list__title">KAICTS 학술대회 논문, 발표</span><span class="dated-list__desc">HA`WE를 주제로 논문 제출, 발표 대본 작성</span></div></li>
+            <li class="dated-list__item"><span class="dated-list__date">10월</span><div><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></div></li>
+            <li class="dated-list__item"><span class="dated-list__date">9월</span><div><span class="dated-list__title">HA`WE 개발 시작</span><span class="dated-list__desc">팀 Sapphire Developers (4인)</span></div></li>
+            <li class="dated-list__item"><span class="dated-list__date">7월</span><div><span class="dated-list__title">Ridely, 2026 관광데이터 활용 공모전</span><span class="dated-list__desc">본선 진출</span></div></li>
+            <li class="dated-list__item"><span class="dated-list__date">5월</span><div><span class="dated-list__title">Watchman 개발 시작</span><span class="dated-list__desc">팀 Smokers (3인), 캡스톤</span></div></li>
+          </ul>
+        </div>
+        <div class="dated-list__group"><h3 class="dated-list__year">2024</h3>
+          <ul class="dated-list">
+            <li class="dated-list__item"><span class="dated-list__date">3월</span><div><span class="dated-list__title">신구대학교 컴퓨터소프트웨어과 입학</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--main grid" id="contact" aria-labelledby="contact-title">
+    <h2 class="section__title grid__rail" id="contact-title">연락처</h2>
+    <div class="section__body grid__main">
+      <dl class="kv kv--label-key kv--lead">
+        <dt class="kv__key">Email</dt><dd class="kv__value"><a href="mailto:andy051127@gmail.com">andy051127@gmail.com</a></dd>
+        <dt class="kv__key">GitHub</dt><dd class="kv__value"><a href="https://github.com/andy051127">github.com/andy051127</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 여기부터 확인용: 토큰 견본. 사이트에는 넣지 않는다 -->
+  <section class="section section--main grid" aria-labelledby="t-color">
+    <h2 class="section__title grid__rail" id="t-color">색</h2>
+    <div class="section__body grid__main">
+      <ul class="demo-swatches">
+        <li><div class="demo-swatch" style="background: var(--color-paper)"></div><p class="t-label">--color-paper #ECECE7</p></li>
+        <li><div class="demo-swatch" style="background: var(--color-ink)"></div><p class="t-label">--color-ink #1A1A1A</p></li>
+        <li><div class="demo-swatch" style="background: var(--color-ink-2)"></div><p class="t-label">--color-ink-2 #4D4D49</p></li>
+        <li><div class="demo-swatch" style="background: var(--color-rule)"></div><p class="t-label">--color-rule #B7B7B1</p></li>
+        <li><div class="demo-swatch" style="background: var(--color-hover)"></div><p class="t-label">--color-hover #60605B</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--main grid" aria-labelledby="t-type">
+    <h2 class="section__title grid__rail" id="t-type">글자 크기</h2>
+    <div class="section__body grid__main demo-scale">
+      <div><p class="t-label">--fs-display</p><p style="font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--ls-display); font-weight: 600">설계부터 배포까지</p></div>
+      <div><p class="t-label">--fs-h2</p><p style="font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: var(--ls-h2); font-weight: 600">프로젝트</p></div>
+      <div><p class="t-label">--fs-h3</p><p class="t-h3" style="font-weight: 600">관계 맞춤형 AI 미션</p></div>
+      <div><p class="t-label">--fs-lead</p><p class="t-lead">먼저 답해야 그룹원의 답이 열리는 매일 미션 그룹 앱</p></div>
+      <div><p class="t-label">--fs-title</p><p style="font-size: var(--fs-title); font-weight: 500; line-height: var(--lh-snug)">리눅스마스터 2급</p></div>
+      <div><p class="t-label">--fs-body</p><p>청년 고립 문제에 필요한 접촉의 계기를 만들기 위해, 가벼운 소통을 유도하는 모바일 앱을 설계하고 구현했다.</p></div>
+      <div><p class="t-label">--fs-meta</p><p class="t-meta">Amazon Web Services</p></div>
+      <div><p class="t-label">--fs-micro</p><p class="t-micro">사진 월 3,000건 가정. 공통 비용 제외.</p></div>
+      <div><p class="t-label">--fs-label</p><p style="font-family: var(--font-label); font-size: var(--fs-label)">chanhee.dev 2026</p></div>
+      <div><p class="t-label">--fs-label-sm</p><p class="t-label">2026.08 ~ 2026.11 취득</p></div>
+    </div>
+  </section>
+
+  <section class="section section--main grid" aria-labelledby="t-space">
+    <h2 class="section__title grid__rail" id="t-space">간격과 선</h2>
+    <div class="section__body grid__main">
+      <div class="demo-space">
+        <span class="t-label">--space-1</span><i style="width: var(--space-1)"></i>
+        <span class="t-label">--space-2</span><i style="width: var(--space-2)"></i>
+        <span class="t-label">--space-3</span><i style="width: var(--space-3)"></i>
+        <span class="t-label">--space-4</span><i style="width: var(--space-4)"></i>
+        <span class="t-label">--space-5</span><i style="width: var(--space-5)"></i>
+        <span class="t-label">--space-6</span><i style="width: var(--space-6)"></i>
+        <span class="t-label">--space-7</span><i style="width: var(--space-7)"></i>
+        <span class="t-label">--space-8</span><i style="width: var(--space-8)"></i>
+        <span class="t-label">--space-9</span><i style="width: var(--space-9)"></i>
+        <span class="t-label">--line-thick</span><div class="demo-line" style="border-bottom: var(--line-thick)"></div>
+        <span class="t-label">--line-thin</span><div class="demo-line" style="border-bottom: var(--line-thin)"></div>
+      </div>
+      <p class="t-meta" style="margin-top: var(--space-5)">상세 페이지 부품(page-head, toc, titled-list, data-table, stat, figure)은 <a href="detail.html">detail.html</a>에서 확인한다.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

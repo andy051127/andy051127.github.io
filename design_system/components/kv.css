@@ -1,0 +1,25 @@
+/* 6. kv: 키 | 값 */
+.kv {
+  --key-w: var(--size-key-m);
+  display: grid;
+  grid-template-columns: var(--key-w) minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  align-items: baseline;
+  max-width: var(--layout-measure);
+}
+.kv--wide { max-width: none; }
+.kv--key-s { --key-w: var(--size-key-s); }
+.kv--key-m { --key-w: var(--size-key-m); }
+.kv--key-l { --key-w: var(--size-key-l); }
+.kv--key-xl { --key-w: var(--size-key-xl); }
+
+.kv__key { font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
+.kv__value { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); }
+
+.kv--label-key .kv__key { font-family: var(--font-label); font-size: var(--fs-label-sm); }
+.kv--lead .kv__value { font-size: var(--fs-lead); }
+
+@media (max-width: 640px) {
+  .kv { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .kv__value + .kv__key { margin-top: var(--space-3); }
+}

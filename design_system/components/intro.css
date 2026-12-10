@@ -1,0 +1,44 @@
+/* 3. intro: 메인 소개. 두 열의 윗선과 아랫선을 맞춘다 */
+.intro {
+  padding-top: var(--layout-intro-top);
+  padding-bottom: var(--layout-section);
+  align-items: stretch;
+}
+.intro__photo {
+  width: var(--size-photo);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: url(#duotone);
+}
+.intro__who { margin-top: var(--space-3); }
+.intro__name { display: block; font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-snug); }
+.intro__roles { list-style: none; padding: 0; margin: 0; }
+.intro__roles li {
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  line-height: var(--lh-body);
+  color: var(--color-ink-2);
+}
+.intro__main { display: flex; flex-direction: column; gap: var(--space-4); }
+.intro__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  /* 줄 간격의 윗여백을 빼서 글자 윗선을 사진 윗선에 맞춘다 */
+  margin-top: calc((1 - var(--lh-tight)) * 0.5em);
+}
+.intro__lead { font-size: var(--fs-lead); line-height: var(--lh-body); color: var(--color-ink-2); }
+.intro__links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+@media (max-width: 1024px) {
+  .intro__side { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .intro__photo { width: var(--size-photo-sm); }
+  .intro__who { margin-top: 0; }
+  .intro__title { margin-top: 0; }
+  .intro__links { margin-top: var(--space-2); }
+}

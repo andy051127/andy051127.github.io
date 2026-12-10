@@ -1,0 +1,99 @@
+/* tokens.css: 값만 둔다. 그려지는 것 없음. 값의 근거는 README 3~8장, 10장. */
+:root {
+  /* 색 (3장) */
+  --color-paper: #ECECE7;
+  --color-ink: #1A1A1A;
+  --color-ink-2: #4D4D49;
+  --color-rule: #B7B7B1;
+  --color-hover: #60605B;
+
+  /* 글꼴 (4장) */
+  --font-body: 'SUIT Variable', system-ui, sans-serif;
+  --font-label: 'DM Mono', 'SUIT Variable', ui-monospace, monospace;
+
+  /* 글자 크기 (4장) */
+  --fs-display: 56px;
+  --fs-h2: 36px;
+  --fs-h3: 26px;
+  --fs-lead: 21px;
+  --fs-title: 19px;
+  --fs-body: 18px;
+  --fs-meta: 15px;
+  --fs-micro: 13px;
+  --fs-label: 15px;
+  --fs-label-sm: 14px;
+
+  /* 줄 간격 */
+  --lh-tight: 1.25;
+  --lh-snug: 1.4;
+  --lh-body: 1.7;
+  --lh-long: 1.85;
+
+  /* 자간 */
+  --ls-display: -0.02em;
+  --ls-h2: -0.01em;
+  --ls-h3: -0.005em;
+
+  /* 간격 (5장) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  /* 레이아웃 (6장) */
+  --layout-max: 1200px;
+  --layout-pad: 40px;
+  --layout-rail: 240px;
+  --layout-gap: var(--space-4);
+  --layout-measure: 680px;
+  /* 화면 폭에 따라 바뀌는 큰 여백 (6장 반응형) */
+  --layout-section: var(--space-9);
+  --layout-section-compact: var(--space-8);
+  --layout-intro-top: var(--space-8);
+  --layout-feature-bottom: var(--space-7);
+
+  /* 선 (8장) */
+  --line-thick-w: 1.5px;
+  --line-thick: var(--line-thick-w) solid var(--color-ink);
+  --line-thin: 1px solid var(--color-rule);
+  --line-edge: 1px solid var(--color-ink);
+
+  /* 링크 밑줄 (9장 base) */
+  --link-underline: 1px;
+  --link-underline-offset: 5px;
+
+  /* 포커스와 터치 영역 (10장) */
+  --focus-ring: 3px;
+  --size-touch: 24px;
+  --size-touch-lg: 44px;
+
+  /* 부품 크기 (7장, 9장) */
+  --size-photo: 200px;
+  --size-photo-sm: 96px;
+  --size-key-s: 64px;
+  --size-key-m: 96px;
+  --size-key-l: 140px;
+  --size-key-xl: 160px;
+  --size-item-name: 160px;
+  --size-stat: 220px;
+}
+
+/* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
+@media (max-width: 640px) {
+  :root {
+    --fs-display: 36px;
+    --fs-h2: 28px;
+    --fs-h3: 22px;
+    --fs-lead: 19px;
+    --layout-pad: 20px;
+    --layout-section: var(--space-7);
+    --layout-section-compact: var(--space-6);
+    --layout-intro-top: var(--space-6);
+    --layout-feature-bottom: var(--space-5);
+  }
+}

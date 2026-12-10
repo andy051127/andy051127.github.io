@@ -1,0 +1,22 @@
+/* ds.css: 진입 파일. 페이지는 이 파일 하나만 링크한다 (README 2장) */
+@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap");
+
+@import url("tokens.css");
+@import url("base.css");
+@import url("layout.css");
+
+@import url("components/site-header.css");
+@import url("components/section.css");
+@import url("components/intro.css");
+@import url("components/feature.css");
+@import url("components/line-item.css");
+@import url("components/kv.css");
+@import url("components/dated-list.css");
+@import url("components/flow.css");
+@import url("components/titled-list.css");
+@import url("components/data-table.css");
+@import url("components/stat.css");
+@import url("components/figure.css");
+@import url("components/toc.css");
+@import url("components/page-head.css");

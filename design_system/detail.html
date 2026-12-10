@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 시스템 확인: 상세 페이지 (HA`WE)</title>
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner container grid">
+    <a class="site-header__logo grid__rail" href="index.html">chanhee.dev</a>
+    <nav class="site-header__nav grid__main" aria-label="주요 메뉴">
+      <a href="index.html#projects">Projects</a><a href="index.html#stack">Stack</a><a href="index.html#paper">Paper</a><a href="index.html#workflow">Workflow</a><a href="index.html#certifications">Certifications</a><a href="index.html#timeline">Timeline</a><a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head grid">
+    <div class="grid__main">
+      <a class="page-head__back" href="index.html#projects">프로젝트 목록</a>
+      <h1 class="page-head__title">HA`WE</h1>
+      <p class="page-head__summary">그룹마다 매일 미션이 열리고, 내가 먼저 답해야 그룹원의 답이 보이는 모바일 그룹 앱</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <nav class="toc grid__rail" aria-label="목차">
+      <p class="toc__label">목차</p>
+      <ul class="toc__list">
+        <li><a href="#overview">개요</a></li><li><a href="#problem">문제와 해결</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#lambda">Lambda 분리</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#results">측정 결과</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#notes">한계</a></li><li><a href="#links">링크</a></li>
+      </ul>
+    </nav>
+
+    <div class="grid__main">
+      <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
+        <h2 class="section__title" id="h-overview">개요</h2>
+        <div class="section__body">
+          <dl class="kv">
+            <dt class="kv__key">기간</dt><dd class="kv__value">2026.09 ~ (커밋 170개)</dd>
+            <dt class="kv__key">팀</dt><dd class="kv__value">Sapphire Developers (4인), KAICTS 학술대회 논문</dd>
+            <dt class="kv__key">역할</dt><dd class="kv__value">백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계</dd>
+            <dt class="kv__key">기술</dt><dd class="kv__value">Spring Boot, Java 25, MyBatis, Flyway, MySQL(RDS), Python FastAPI, ONNX, SwiftUI, Jetpack Compose</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="problem" aria-labelledby="h-problem">
+        <h2 class="section__title" id="h-problem">문제와 해결</h2>
+        <div class="section__body">
+          <p>청년 고립 문제에서 출발했다. 혼자 지내는 청년이 늘면서 가까운 사람과도 연락이 뜸해지고, 일상을 먼저 꺼내기가 부담스러워진다.</p>
+          <p>작은 그룹에 매일 정해진 시각 가벼운 미션을 열고, 내가 먼저 답해야 그룹원의 답이 보이게 해 부담 없이 일상을 나누도록 했다.</p>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-arch">
+        <h2 class="section__title" id="h-arch">아키텍처</h2>
+        <div class="section__body">
+          <div>
+            <div class="titled-list-group"><p class="titled-list-group__label">Client</p><ul class="titled-list">
+              <li><span class="titled-list__title">모바일 앱</span><span class="titled-list__desc">iOS (SwiftUI), Android (Kotlin, Compose)</span></li>
+              <li><span class="titled-list__title">그림 인식</span><span class="titled-list__desc">온디바이스 소형 CNN, LiteRT, Core ML</span></li>
+              <li><span class="titled-list__title">얼굴 검출</span><span class="titled-list__desc">온디바이스에서 모자이크한 뒤 업로드. ML Kit, Vision</span></li></ul></div>
+            <div class="titled-list-group"><p class="titled-list-group__label">VPC, public</p><ul class="titled-list">
+              <li><span class="titled-list__title">EC2, Docker, Spring Boot</span><span class="titled-list__desc">Java 25, Spring Security, JWT, MyBatis, Flyway</span></li>
+              <li><span class="titled-list__title">미션 스케줄러, 비동기 처리</span><span class="titled-list__desc">룸 선택(편성), 결과 재검증, 커밋 후 비동기</span></li></ul></div>
+            <div class="titled-list-group"><p class="titled-list-group__label">VPC, private</p><ul class="titled-list">
+              <li><span class="titled-list__title">비전 서비스 (Lambda)</span><span class="titled-list__desc">ECR 컨테이너, ONNX Runtime, CLIP 사진-주제 적합도, 다국어 문장 임베딩</span></li>
+              <li><span class="titled-list__title">RDS, MySQL</span><span class="titled-list__desc">JDBC. 그룹, 미션, 제출, 댓글</span></li></ul></div>
+            <div class="titled-list-group"><p class="titled-list-group__label">Outside VPC</p><ul class="titled-list">
+              <li><span class="titled-list__title">S3</span><span class="titled-list__desc">사진, 그림 파일 업로드</span></li>
+              <li><span class="titled-list__title">LLM 게이트웨이</span><span class="titled-list__desc">Amazon Bedrock (Claude). 톤과 주제로 미션 문장 생성</span></li></ul></div>
+          </div>
+          <ol class="flow" aria-label="일일 미션 파이프라인">
+            <li><div><span class="flow__name">미션 생성</span><span class="flow__desc">LLM</span></div></li>
+            <li><div><span class="flow__name">제출</span><span class="flow__desc">사진, 그림</span></div></li>
+            <li><div><span class="flow__name">적합도 판정</span><span class="flow__desc">Lambda</span></div></li>
+            <li><div><span class="flow__name">열람 해제</span></div></li>
+          </ol>
+          <p class="t-meta">앱과 EC2는 HTTPS, REST, JWT와 푸시로 통신한다. EC2는 커밋 후 Lambda를 비동기로 호출하고, RDS와는 JDBC로 연결한다.</p>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="lambda" aria-labelledby="h-lambda">
+        <h2 class="section__title" id="h-lambda">Lambda 분리</h2>
+        <div class="section__body">
+          <p>430MB 판정 모델을 EC2에 상주시키면 t3.small 메모리가 85%까지 찬다. 서버를 키우는 대신, 사진이 제출될 때만 판정을 Lambda에서 실행하도록 떼어냈다.</p>
+          <ol class="titled-list">
+            <li><span class="titled-list__title">온프레미스</span><span class="titled-list__desc">개발자 PC에서만 실행돼, 앱이 상시 접속할 수 없고 데이터가 흩어져 있던 출발점</span></li>
+            <li><span class="titled-list__title">클라우드 이전</span><span class="titled-list__desc">EC2, RDS, S3로 옮겨 고정 주소로 언제든 접속하고, 기기 간 데이터를 공유</span></li>
+            <li><span class="titled-list__title">컨테이너화</span><span class="titled-list__desc">Docker, GHCR, GitHub Actions로 빌드와 배포를 자동화</span></li>
+            <li><span class="titled-list__title">판정 Lambda 분리</span><span class="titled-list__desc">430MB 판정 모델을 사진 제출 때만 실행해 EC2 상주 메모리를 없앰</span></li>
+          </ol>
+          <div class="data-table"><div class="data-table__scroll"><table>
+            <caption>EC2 메모리 사용량 (t3.small, 가용 약 1.9GB)</caption>
+            <thead><tr><th scope="col">시점</th><th scope="col">구성</th><th scope="col" class="is-num">사용량</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">전환 전</th><td>OS 320MB, API 610MB, 판정 서버 690MB</td><td class="is-num">1.62GB (85%)</td></tr>
+              <tr><th scope="row">전환 후</th><td>OS 320MB, API 650MB</td><td class="is-num">0.97GB (51%)</td></tr>
+            </tbody></table></div></div>
+          <div class="data-table"><div class="data-table__scroll"><table>
+            <caption>사진 판정 서버 월 비용 (서울 리전 온디맨드)</caption>
+            <thead><tr><th scope="col">방식</th><th scope="col">구성</th><th scope="col" class="is-num">월 비용</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">EC2 증설</th><td>t3.medium 4GB 1대에 함께 실행</td><td class="is-num">$38</td></tr>
+              <tr><th scope="row">판정 전용 EC2</th><td>t3.small 2GB 2대 (API, 판정)</td><td class="is-num">$38</td></tr>
+              <tr><th scope="row">Lambda 분리</th><td>t3.small 1대 + Lambda + ECR</td><td class="is-num">$19</td></tr>
+            </tbody></table></div></div>
+          <div class="stat">
+            <ul class="stat__list">
+              <li><span class="stat__value">-51%</span><span class="stat__desc">월 약 $19 절감, 1년이면 약 $228 (앞의 두 안 대비)</span></li>
+              <li><span class="stat__value">약 15%</span><span class="stat__desc">Lambda 월 무료 한도 사용률 (5.9만 / 40만 GB-초)</span></li>
+              <li><span class="stat__value">약 $1</span><span class="stat__desc">무료 한도가 없어도 드는 Lambda 월 실행 비용</span></li>
+            </ul>
+            <p class="stat__note">사진 월 3,000건 가정. t3.small $0.026/h, t3.medium $0.052/h, Lambda $0.0000166667/GB-초, ECR 약 $0.1 기준. 공통 비용(RDS, S3, 퍼블릭 IPv4) 제외. 예상값이며 실측 후 갱신 예정.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
+        <h2 class="section__title" id="h-design">핵심 설계</h2>
+        <div class="section__body">
+          <ul class="titled-list">
+            <li><span class="titled-list__title">LLM은 문장만 채운다</span><span class="titled-list__desc">틀과 시각은 서버가 정하고 LLM은 문장만 채움. 길이, 형식, 유사도를 재검증하고 실패하면 고정 문장으로 대체</span></li>
+            <li><span class="titled-list__title">제출해야 열람</span><span class="titled-list__desc">"제출해야 열람"을 앱의 블러가 아니라 서버 <code>423 Locked</code>로 강제</span></li>
+            <li><span class="titled-list__title">AI 작업 비동기 분리</span><span class="titled-list__desc">AI 작업은 커밋 이후 별도 스레드로 분리해, 제출 응답이 AI를 기다리지 않음</span></li>
+            <li><span class="titled-list__title">개인정보</span><span class="titled-list__desc">LLM에는 닉네임과 제출 내용을 보내지 않음</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="results" aria-labelledby="h-results">
+        <h2 class="section__title" id="h-results">측정 결과</h2>
+        <div class="section__body">
+          <dl class="kv kv--key-xl">
+            <dt class="kv__key">그림 모델</dt><dd class="kv__value">Quick, Draw! 테스트셋 top&#8209;1 93.1%, int8 모델 158KB</dd>
+            <dt class="kv__key">사진-주제 적합도</dt><dd class="kv__value">ROC-AUC 0.958 (사진 177장 기준)</dd>
+            <dt class="kv__key">ONNX fp16 전환</dt><dd class="kv__value">설치 2.3GB에서 0.7GB, 시작 36초에서 2초, 판정 변화 0</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="database" aria-labelledby="h-db">
+        <h2 class="section__title" id="h-db">데이터베이스</h2>
+        <div class="section__body">
+          <dl class="kv">
+            <dt class="kv__key">DBMS</dt><dd class="kv__value">MariaDB</dd>
+            <dt class="kv__key">접근</dt><dd class="kv__value">MyBatis (Controller, Service, DAO)</dd>
+            <dt class="kv__key">스키마</dt><dd class="kv__value">Flyway</dd>
+            <dt class="kv__key">규모</dt><dd class="kv__value">테이블 14개. 사용자, 그룹, 미션, 제출, 소통, AI 영역</dd>
+          </dl>
+          <figure class="figure">
+            <img src="../images/erd/hawe.png" alt="HA`WE 데이터베이스 ERD. 사용자, 그룹, 미션, 제출, 소통, AI 영역의 테이블 14개" width="2064" height="1045" loading="lazy">
+            <figcaption><a href="../images/erd/hawe.png">ERD 원본 크기로 보기</a> (2064 × 1045)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="troubleshooting" aria-labelledby="h-trouble">
+        <h2 class="section__title" id="h-trouble">트러블슈팅</h2>
+        <div class="section__body">
+          <h3 class="titled-list__title">비전 서비스 호출 실패 (HTTP 400)</h3>
+          <dl class="kv kv--key-s">
+            <dt class="kv__key">원인</dt><dd class="kv__value">Java HTTP 클라이언트의 h2c 업그레이드 요청을 uvicorn이 거절</dd>
+            <dt class="kv__key">해결</dt><dd class="kv__value">HTTP/1.1로 고정하고, 실제 클라이언트로 재현하는 회귀 테스트 추가</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section--detail section--compact" id="notes" aria-labelledby="h-notes">
+        <h2 class="section__title" id="h-notes">한계</h2>
+        <div class="section__body"><p>실사용자 데이터가 없어 참여율 향상은 주장하지 않는다.</p></div>
+      </section>
+
+      <section class="section section--detail" id="links" aria-labelledby="h-links">
+        <h2 class="section__title" id="h-links">링크</h2>
+        <div class="section__body"><p><a href="https://github.com/Maenghansoo1/Sapphire">GitHub</a>&emsp;<a href="../papers/hawe-kaicts-2026.pdf">논문 PDF</a></p></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
