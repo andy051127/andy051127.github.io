@@ -33,6 +33,9 @@ a:focus-visible {
   outline-offset: 0;
 }
 
+/* 글자 선택: 포커스와 같은 반전 (10장) */
+::selection { background: var(--color-ink); color: var(--color-paper); }
+
 ol { padding-left: 1.6em; }
 ol > li::marker { font-family: var(--font-label); font-size: var(--fs-label-sm); color: var(--color-ink-2); }
 ol > li + li { margin-top: var(--space-2); }
