@@ -3,7 +3,6 @@
 .section--compact { padding-bottom: var(--layout-section-compact); }
 
 .section__title {
-  margin: 0;
   font-weight: 600;
 }
 .section--main .section__title {

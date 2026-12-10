@@ -1,5 +1,5 @@
 /* 7. dated-list: 자격증 (날짜 오른쪽), 활동 (연도 묶음, 월이 앞) */
-.dated-list { list-style: none; padding: 0; margin: 0; }
+.dated-list { list-style: none; padding: 0; }
 .dated-list__item { padding-block: var(--space-3); }
 .dated-list__title { display: block; font-size: var(--fs-title); font-weight: 500; line-height: var(--lh-snug); }
 .dated-list__desc { display: block; margin-top: var(--space-1); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }

@@ -49,7 +49,7 @@ img { display: block; max-width: 100%; height: auto; }
 .t-meta { font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
 .t-label { font-family: var(--font-label); font-size: var(--fs-label-sm); line-height: var(--lh-body); color: var(--color-ink-2); }
 .t-micro { font-size: var(--fs-micro); line-height: var(--lh-body); color: var(--color-ink-2); }
-.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-h3); }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-h3); max-width: var(--layout-measure); }
 .t-strong { color: var(--color-ink); font-weight: 600; }
 
 /* 움직임 줄이기 (10장) */

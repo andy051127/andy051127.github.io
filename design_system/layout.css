@@ -18,3 +18,8 @@
   .grid { grid-template-columns: minmax(0, 1fr); }
   .grid__rail, .grid__main { grid-column: 1; }
 }
+
+/* 세로 쌓기: 블록 사이 간격 (컴포넌트가 아닌 글 묶음용) */
+.stack > * + * { margin-top: var(--space-4); }
+.stack--loose > * + * { margin-top: var(--space-6); }
+.stack--tight > * + * { margin-top: var(--space-2); }

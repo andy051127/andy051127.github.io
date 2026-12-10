@@ -1,5 +1,5 @@
 /* 11. stat: 근거와 가정이 같은 페이지에 있을 때만 쓰는 핵심 수치 */
-.stat__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-6); }
+.stat__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-6); }
 .stat__value { display: block; font-family: var(--font-label); font-size: var(--fs-h3); line-height: var(--lh-snug); }
 .stat__desc { display: block; max-width: var(--size-stat); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
 .stat__note { margin-top: var(--space-3); font-size: var(--fs-micro); line-height: var(--lh-body); color: var(--color-ink-2); }
