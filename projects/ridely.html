@@ -4,185 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ridely | 찬희</title>
-<meta name="description" content="흩어진 자전거 인프라와 관광 데이터를 엮어 코스를 설계하는 AI 트레이너 &quot;Coach Ridely&quot;">
+<meta name="description" content="Ridely: 자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F4F4F1}
-a{color:#111111}a:hover{color:#555550}
-</style>
+<link rel="stylesheet" href="../design_system/ds.css">
 </head>
 <body>
-<div style="min-height: 100vh; background: #F4F4F1; color: #111111; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
-
-<header style="border-bottom: 1.5px solid #111111">
-<div style="max-width: 1200px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<a href="../index.html#top" style="font-family: 'DotGothic16', monospace; font-size: 22px; text-decoration: none">chanhee.dev</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px">
-<a href="../index.html#projects" style="text-decoration: none">Projects</a>
-<a href="../index.html#stack" style="text-decoration: none">Stack</a>
-<a href="../index.html#paper" style="text-decoration: none">Paper</a>
-<a href="../index.html#workflow" style="text-decoration: none">Workflow</a>
-<a href="../index.html#certs" style="text-decoration: none">Certifications</a>
-<a href="../index.html#timeline" style="text-decoration: none">Timeline</a>
-<a href="../index.html#contact" style="text-decoration: none">Contact</a>
-</nav>
-</div>
+<header class="site-header">
+  <div class="site-header__inner container grid">
+    <a class="site-header__logo grid__rail" href="../index.html">chanhee.dev</a>
+    <nav class="site-header__nav grid__main" aria-label="주요 메뉴"><a href="../index.html#projects">Projects</a><a href="../index.html#stack">Stack</a><a href="../index.html#paper">Paper</a><a href="../index.html#workflow">Workflow</a><a href="../index.html#certifications">Certifications</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<a href="../index.html#projects" style="font-family: 'DotGothic16', monospace; font-size: 16px; text-underline-offset: 5px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px">← 프로젝트 목록</a>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 16px">03 / project</p>
-<h1 style="margin: 0; font-size: 64px; font-weight: 600; line-height: 1.2; letter-spacing: -1px">Ridely</h1>
-<p style="margin: 0; font-size: 21px; font-weight: 500; max-width: 860px">흩어진 자전거 인프라와 관광 데이터를 엮어 코스를 설계하는 AI 트레이너 &quot;Coach Ridely&quot;</p>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px; color: #4A4A46; overflow-wrap: anywhere">$ ridely --from &lt;출발&gt; --to &lt;도착&gt; --distance 12km --priority scenery</p>
-</section>
+<main class="container">
+  <div class="page-head grid">
+    <div class="grid__main">
+      <a class="page-head__back" href="../index.html#projects">프로젝트 목록</a>
+      <h1 class="page-head__title">Ridely</h1>
+      <p class="page-head__summary">흩어진 자전거 인프라와 관광 데이터를 엮어 코스를 설계하는 AI 트레이너 "Coach Ridely"</p>
+    </div>
+  </div>
 
-<section id="overview" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">개요</h2>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">01 / overview</p>
-</div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">출품</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">2026 관광데이터 활용 공모전 (한국관광공사) · 웹·앱 부문</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">기간</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">2026.07 · 결과: 본선 진출</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">팀</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">git push --force · 역할: 프론트엔드, 백엔드 일부 리팩터링</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">스택</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">Spring Boot · Spring AI · PostgreSQL + PostGIS · MyBatis · Flyway · Cordova · Terraform · GitHub Actions</div>
-</div></div>
-</section>
-
-<section id="problem" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 40px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">문제 → 해결</h2>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">02 / problem</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px; font-size: 18px; line-height: 1.8"><p style="margin: 0;">급수대·수리소·따릉이·사고다발지·관광지 정보가 기관별로 흩어져 있다.</p><p style="margin: 0;">공공데이터 5종 이상을 통합하고, &quot;12km, 풍경 위주, 물 마실 곳 있게&quot; 같은 목적 기반 코스를 만든다.</p></div>
-</section>
-
-<section id="architecture" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">아키텍처</h2>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">03 / architecture</p>
-</div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">CLIENT</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">Android</p><p style="margin: 0; font-size: 15px; color: #4A4A46">Cordova</p></div></div></div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">EDGE</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">CloudFront</p></div></div></div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">SERVER</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">Spring Boot</p><p style="margin: 0; font-size: 15px; color: #4A4A46">EC2 · 코스 파이프라인</p></div></div></div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">DATA</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">PostgreSQL</p><p style="margin: 0; font-size: 15px; color: #4A4A46">PostGIS</p></div><div><p style="margin: 0; font-size: 18px; font-weight: 500">LLM</p><p style="margin: 0; font-size: 15px; color: #4A4A46">Bedrock · Gemini · LiteLLM</p></div><div><p style="margin: 0; font-size: 18px; font-weight: 500">공공 API</p><p style="margin: 0; font-size: 15px; color: #4A4A46">ORS · Kakao · TourAPI · TAAS</p></div></div></div>
-</div></div><div style="display: flex; flex-direction: column; gap: 16px; margin-top: 48px">
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 16px">PIPELINE</p>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 16px; font-family: 'DotGothic16', monospace; font-size: 20px"><li>검증</li><li aria-hidden="true">→</li><li>멱등성</li><li aria-hidden="true">→</li><li>PostGIS 후보 수집</li><li aria-hidden="true">→</li><li>LLM 경유지 선택</li><li aria-hidden="true">→</li><li>경로 생성</li><li aria-hidden="true">→</li><li>거리 보정</li><li aria-hidden="true">→</li><li>코치 코멘트</li></ol>
-
-</div>
-</section>
-
-<section id="design" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">핵심 설계</h2>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">04 / design</p>
-</div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--distrust-llm</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">후보에 없는 ID(환각)는 재시도 후 규칙 기반 폴백, 폴백 결과는 &quot;FALLBACK&quot;으로 정직하게 표시</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--no-location-upload</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">주변 인프라는 전체 목록을 받아 폰에서 필터링, 계약 테스트로 고정</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--llm-provider</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">환경변수 하나로 LLM 공급자 전환 → 운영 중 권한 회수 일정에 코드 변경 없이 대응</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--iac</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">Terraform으로 AWS 정의, PR마다 Testcontainers 통합 테스트, main 병합 시 자동 배포</div>
-</div></div>
-</section>
-
-<section id="database" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">데이터베이스</h2>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">05 / database</p>
-</div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">DBMS</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">PostgreSQL 16 + PostGIS (공간) · pgvector (RAG 벡터 검색)</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">접근</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">MyBatis(단순 CRUD) + JdbcClient 원시 SQL(공간·벡터 연산)</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">스키마</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">Flyway V1~V4 · 좌표계 SRID 4326</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">규모</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">테이블 17개 (공공데이터 9 + 서비스 8) · 공공데이터 7종 — 관광지 710 · 따릉이 3,239 · 보관소 2,698 · 사고다발지 202 · 편의시설 1,024 등</div>
-</div></div>
-<figure style="margin: 48px 0">
-<a href="../images/erd/ridely.png" target="_blank" rel="noopener"><img src="../images/erd/ridely.png" alt="Ridely ERD" width="1245" height="1627" loading="lazy" style="display: block; width: 100%; max-width: 1245px; height: auto; filter: grayscale(1)"></a>
-<figcaption style="margin-top: 12px; font-family: 'DotGothic16', monospace; font-size: 15px"><a href="../images/erd/ridely.png" target="_blank" rel="noopener" style="text-underline-offset: 5px">ERD 원본 크기로 보기 (1245 × 1627)</a></figcaption>
-</figure>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-size: 18px; font-weight: 500">공공데이터와 서비스 분리</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">두 영역 사이에 FK가 없어요. 추천은 ST_DWithin으로 근처 장소를 읽고, 결과는 waypoints_json(JSONB)에 스냅샷으로 남겨요.</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-size: 18px; font-weight: 500">다시 넣어도 안전한 적재</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">고유키가 있는 소스는 UPSERT, 고유키를 믿을 수 없는 소스는 (이름, 좌표) 자연키 + ON CONFLICT DO NOTHING.</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-size: 18px; font-weight: 500">위험 구간 회피</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">사고다발지 폴리곤(MultiPolygon)을 경로 API의 avoid_polygons로 넘기고, 통과 여부는 ST_Intersects로 판정해요.</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-size: 18px; font-weight: 500">멱등성 저장소</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">recommendation_cache는 Idempotency-Key 해시로 같은 요청의 재전송을 한 번만 처리해요.</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 240px; font-size: 18px; font-weight: 500">취향 기반 추천 (RAG)</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">라이딩 기록을 768차원 벡터로 저장하고 HNSW 코사인 유사도로 비슷한 코스를 찾아 추천에 반영해요.</div>
-</div></div>
-</section>
-
-<section id="troubleshooting" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">트러블슈팅</h2>
-<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">06 / troubleshooting</p>
-</div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 140px; font-family: 'DotGothic16', monospace; font-size: 16px">DIST-01</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><p style="margin: 0 0 10px; font-size: 19px; font-weight: 500">목표 12km인데 코스가 6~7km</p>
-<p style="margin: 0; font-size: 16px"><span style="font-family: 'DotGothic16', monospace">원인</span>&nbsp;&nbsp;후보 정렬·상한 해제 등 4번 시도가 실패, 데이터로 원인을 다시 정의</p>
-<p style="margin: 0; font-size: 16px"><span style="font-family: 'DotGothic16', monospace">해결</span>&nbsp;&nbsp;거리 책임을 LLM에서 서비스 단계로 옮겨 PostGIS로 연장점 삽입 → 4건 중 3건 오차 +3~7%</p></div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
-<p style="margin: 0; flex: 0 0 140px; font-family: 'DotGothic16', monospace; font-size: 16px">ELEV-01</p>
-<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><p style="margin: 0 0 10px; font-size: 19px; font-weight: 500">고도 보정은 하지 않기로 결정</p>
-<p style="margin: 0; font-size: 16px"><span style="font-family: 'DotGothic16', monospace">원인</span>&nbsp;&nbsp;6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상</p>
-<p style="margin: 0; font-size: 16px"><span style="font-family: 'DotGothic16', monospace">해결</span>&nbsp;&nbsp;보정 대신 강도 판정에서 고도를 제외</p></div>
-</div></div>
-</section>
-
-<nav aria-label="다른 프로젝트" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1.5px solid #111111; padding-top: 24px; font-size: 18px">
-<span><a href="pikcha.html" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">← Pik-Cha!</a></span>
-<a href="../index.html#projects" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'DotGothic16', monospace; font-size: 16px; text-underline-offset: 6px">프로젝트 목록</a>
-<span><a href="watchman.html" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px">Watchman →</a></span>
-</div>
-</nav>
-
-<footer style="border-top: 1.5px solid #111111">
-<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; font-family: 'DotGothic16', monospace; font-size: 14px">
-<span>© 2026 chanhee · deployed on github.io</span>
-</div>
-</footer>
-
-</div>
+  <div class="grid">
+    <nav class="toc grid__rail" aria-label="목차">
+      <p class="toc__label">목차</p>
+      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">문제와 해결</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#links">링크</a></li></ul>
+    </nav>
+    <div class="grid__main">
+      <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
+        <h2 class="section__title" id="h-overview">개요</h2>
+        <div class="section__body"><dl class="kv "><dt class="kv__key">출품</dt><dd class="kv__value">2026 관광데이터 활용 공모전 (한국관광공사), 웹, 앱 부문</dd><dt class="kv__key">기간</dt><dd class="kv__value">2026.07</dd><dt class="kv__key">결과</dt><dd class="kv__value">본선 진출</dd><dt class="kv__key">팀</dt><dd class="kv__value"><code>git push --force</code></dd><dt class="kv__key">역할</dt><dd class="kv__value">프론트엔드, 백엔드 일부 리팩터링</dd><dt class="kv__key">기술</dt><dd class="kv__value">Spring Boot, Spring AI, PostgreSQL + PostGIS, MyBatis, Flyway, Cordova, Terraform, GitHub Actions</dd></dl></div>
+      </section>
+      <section class="section section--detail section--compact" id="problem" aria-labelledby="h-problem">
+        <h2 class="section__title" id="h-problem">문제와 해결</h2>
+        <div class="section__body"><p>급수대, 수리소, 따릉이, 사고다발지, 관광지 정보가 기관별로 흩어져 있다.</p><p>공공데이터 5종 이상을 통합하고, "12km, 풍경 위주, 물 마실 곳 있게" 같은 목적 기반 코스를 만든다.</p></div>
+      </section>
+      <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
+        <h2 class="section__title" id="h-architecture">아키텍처</h2>
+        <div class="section__body"><div><div class="titled-list-group"><p class="titled-list-group__label">Client</p><ul class="titled-list"><li><span class="titled-list__title">Android</span><span class="titled-list__desc">Cordova</span></li></ul></div><div class="titled-list-group"><p class="titled-list-group__label">Edge</p><ul class="titled-list"><li><span class="titled-list__title">CloudFront</span></li></ul></div><div class="titled-list-group"><p class="titled-list-group__label">Server</p><ul class="titled-list"><li><span class="titled-list__title">Spring Boot</span><span class="titled-list__desc">EC2, 코스 파이프라인</span></li></ul></div><div class="titled-list-group"><p class="titled-list-group__label">Data</p><ul class="titled-list"><li><span class="titled-list__title">PostgreSQL</span><span class="titled-list__desc">PostGIS</span></li></ul></div><div class="titled-list-group"><ul class="titled-list"><li><span class="titled-list__title">LLM</span><span class="titled-list__desc">Bedrock, Gemini, LiteLLM</span></li><li><span class="titled-list__title">공공 API</span><span class="titled-list__desc">ORS, Kakao, TourAPI, TAAS</span></li></ul></div></div><div class="stack--tight stack"><p class="t-label">코스 파이프라인</p><ol class="flow" aria-label="코스 파이프라인"><li><div><span class="flow__name">검증</span></div></li><li><div><span class="flow__name">멱등성</span></div></li><li><div><span class="flow__name">PostGIS 후보 수집</span></div></li><li><div><span class="flow__name">LLM 경유지 선택</span></div></li><li><div><span class="flow__name">경로 생성</span></div></li><li><div><span class="flow__name">거리 보정</span></div></li><li><div><span class="flow__name">코치 코멘트</span></div></li></ol></div></div>
+      </section>
+      <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
+        <h2 class="section__title" id="h-design">핵심 설계</h2>
+        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">LLM을 그대로 믿지 않음</span><span class="titled-list__desc">후보에 없는 ID(환각)는 재시도 후 규칙 기반 폴백, 폴백 결과는 "FALLBACK"으로 정직하게 표시</span></li><li><span class="titled-list__title">위치를 올리지 않음</span><span class="titled-list__desc">주변 인프라는 전체 목록을 받아 폰에서 필터링, 계약 테스트로 고정</span></li><li><span class="titled-list__title">LLM 공급자 전환</span><span class="titled-list__desc">환경변수 하나로 LLM 공급자를 전환해, 운영 중 권한 회수 일정에 코드 변경 없이 대응</span></li><li><span class="titled-list__title">인프라 코드화와 자동 배포</span><span class="titled-list__desc">Terraform으로 AWS 정의, PR마다 Testcontainers 통합 테스트, main 병합 시 자동 배포</span></li></ul></div>
+      </section>
+      <section class="section section--detail section--compact" id="database" aria-labelledby="h-database">
+        <h2 class="section__title" id="h-database">데이터베이스</h2>
+        <div class="section__body"><dl class="kv "><dt class="kv__key">DBMS</dt><dd class="kv__value">PostgreSQL 16 + PostGIS (공간), pgvector (RAG 벡터 검색)</dd><dt class="kv__key">접근</dt><dd class="kv__value">MyBatis(단순 CRUD) + JdbcClient 원시 SQL(공간, 벡터 연산)</dd><dt class="kv__key">스키마</dt><dd class="kv__value">Flyway V1~V4, 좌표계 SRID 4326</dd><dt class="kv__key">규모</dt><dd class="kv__value">테이블 17개 (공공데이터 9 + 서비스 8). 공공데이터 7종: 관광지 710, 따릉이 3,239, 보관소 2,698, 사고다발지 202, 편의시설 1,024 등</dd></dl><figure class="figure"><img src="../images/erd/ridely.png" alt="Ridely 데이터베이스 ERD. 공공데이터 9개와 서비스 8개, 테이블 17개" width="1245" height="1627" loading="lazy"><figcaption><a href="../images/erd/ridely.png">ERD 원본 크기로 보기</a> (1245 × 1627)</figcaption></figure><ul class="titled-list"><li><span class="titled-list__title">공공데이터와 서비스 분리</span><span class="titled-list__desc">두 영역 사이에 FK가 없어요. 추천은 <code>ST_DWithin</code>으로 근처 장소를 읽고, 결과는 <code>waypoints_json</code>(JSONB)에 스냅샷으로 남겨요.</span></li><li><span class="titled-list__title">다시 넣어도 안전한 적재</span><span class="titled-list__desc">고유키가 있는 소스는 UPSERT, 고유키를 믿을 수 없는 소스는 (이름, 좌표) 자연키 + <code>ON CONFLICT DO NOTHING</code>.</span></li><li><span class="titled-list__title">위험 구간 회피</span><span class="titled-list__desc">사고다발지 폴리곤(MultiPolygon)을 경로 API의 <code>avoid_polygons</code>로 넘기고, 통과 여부는 <code>ST_Intersects</code>로 판정해요.</span></li><li><span class="titled-list__title">멱등성 저장소</span><span class="titled-list__desc"><code>recommendation_cache</code>는 Idempotency-Key 해시로 같은 요청의 재전송을 한 번만 처리해요.</span></li><li><span class="titled-list__title">취향 기반 추천 (RAG)</span><span class="titled-list__desc">라이딩 기록을 768차원 벡터로 저장하고 HNSW 코사인 유사도로 비슷한 코스를 찾아 추천에 반영해요.</span></li></ul></div>
+      </section>
+      <section class="section section--detail section--compact" id="troubleshooting" aria-labelledby="h-troubleshooting">
+        <h2 class="section__title" id="h-troubleshooting">트러블슈팅</h2>
+        <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">목표 12km인데 코스가 6~7km</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">후보 정렬, 상한 해제 등 4번 시도가 실패, 데이터로 원인을 다시 정의</dd><dt class="kv__key">해결</dt><dd class="kv__value">거리 책임을 LLM에서 서비스 단계로 옮겨 PostGIS로 연장점을 삽입. 4건 중 3건 오차 +3~7%</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">고도 보정은 하지 않기로 결정</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상</dd><dt class="kv__key">해결</dt><dd class="kv__value">보정 대신 강도 판정에서 고도를 제외</dd></dl></div></div></div>
+      </section>
+      <section class="section section--detail" id="links" aria-labelledby="h-links">
+        <h2 class="section__title" id="h-links">링크</h2>
+        <div class="section__body"><dl class="kv kv--key-m"><dt class="kv__key">이전 프로젝트</dt><dd class="kv__value"><a href="pikcha.html">Pik-Cha!</a></dd><dt class="kv__key">다음 프로젝트</dt><dd class="kv__value"><a href="watchman.html">Watchman</a></dd></dl></div>
+      </section>
+    </div>
+  </div>
+</main>
 </body>
 </html>
