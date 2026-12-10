@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="design_system/ds.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope="1.2" intercept="-0.1"/><feFuncG type="linear" slope="1.2" intercept="-0.1"/><feFuncB type="linear" slope="1.2" intercept="-0.1"/></feComponentTransfer>
+    <feComponentTransfer><feFuncR type="discrete" tableValues="0.102 0.376 0.651 0.925"/><feFuncG type="discrete" tableValues="0.102 0.376 0.651 0.925"/><feFuncB type="discrete" tableValues="0.102 0.370 0.638 0.906"/></feComponentTransfer>
+  </filter>
+</defs></svg>
 <header class="site-header">
   <div class="site-header__inner container grid">
     <a class="site-header__logo grid__rail" href="./">chanhee.dev</a>
@@ -20,17 +27,20 @@
 
 <main class="container">
   <section class="intro" aria-label="소개">
-    <div class="intro__fill" aria-hidden="true">
-      <div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div>
-    </div>
-    <div class="intro__foot grid">
-      <div class="intro__who grid__rail">
-        <span class="intro__name">김찬희</span>
-        <ul class="intro__roles"><li>Backend Developer</li><li>Cloud Engineer</li><li>AI/AX Engineer</li></ul>
+    <div class="intro__top">
+      <div class="intro__fill" aria-hidden="true">
+        <div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div>
       </div>
-      <div class="intro__main grid__main">
-        <h1 class="intro__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-        <div class="intro__links"><a href="#projects">프로젝트 보기</a><a href="https://github.com/andy051127">GitHub</a></div>
+      <div class="intro__side">
+        <img class="intro__photo" src="images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
+        <div class="intro__who">
+          <span class="intro__name">김찬희</span>
+          <ul class="intro__roles"><li>Backend Developer</li><li>Cloud Engineer</li><li>AI/AX Engineer</li></ul>
+        </div>
+        <div class="intro__main">
+          <h1 class="intro__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
+          <div class="intro__links"><a href="#projects">프로젝트 보기</a><a href="https://github.com/andy051127">GitHub</a></div>
+        </div>
       </div>
     </div>
   </section>

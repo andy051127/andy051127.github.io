@@ -20,8 +20,26 @@
   .intro__fill-row .is-ink { color: var(--color-ink); }
 }
 
-/* 아래: 왼쪽 열에 이름과 직무, 오른쪽 열에 제목과 링크. 아랫선을 맞춘다 */
-.intro__foot { margin-top: var(--space-7); align-items: end; }
+/* 큰 이름(왼쪽)과 오른쪽 열을 나란히. 오른쪽 열은 이름 4줄과 높이가 같다 */
+.intro__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
+
+/* 오른쪽 열: 위에 사진(이름 2줄 높이)과 이름, 직무. 아래에 제목과 링크를 마지막 줄 바닥에 맞춘다 */
+.intro__side {
+  flex: 0 1 var(--size-intro-side);
+  min-width: calc(var(--hero-row) * 1.6);
+  height: calc(var(--hero-row) * 4);
+  display: flex;
+  flex-direction: column;
+}
+.intro__photo {
+  align-self: flex-start;
+  height: calc(var(--hero-row) * 2);
+  width: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: url(#duotone);
+}
+.intro__who { margin-top: var(--space-3); }
 .intro__name { display: block; font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-snug); }
 .intro__roles { list-style: none; padding: 0; }
 .intro__roles li {
@@ -30,14 +48,14 @@
   line-height: var(--lh-body);
   color: var(--color-ink-2);
 }
-.intro__main { display: flex; flex-direction: column; gap: var(--space-3); }
-.intro__title {
-  font-size: var(--fs-h3);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--ls-h3);
-}
+.intro__main { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-3); }
+.intro__title { font-size: var(--fs-title); line-height: var(--lh-snug); }
 .intro__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 
+/* 1024px 이하: 오른쪽 열이 큰 이름 아래로 내려간다 */
 @media (max-width: 1024px) {
-  .intro__who { margin-bottom: var(--space-4); }
+  .intro__top { flex-direction: column; gap: var(--space-6); }
+  .intro__side { flex: none; min-width: 0; height: auto; }
+  .intro__photo { height: auto; width: var(--size-photo-sm); }
+  .intro__main { margin-top: var(--space-5); }
 }

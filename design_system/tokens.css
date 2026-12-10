@@ -77,8 +77,12 @@
 
   /* 첫 화면 채움 반경: 큰 이름 글자 크기의 배수 (9장 intro) */
   --fill-r: 1.5;
+  /* 첫 화면 큰 이름 한 줄의 높이. 사진 높이와 오른쪽 열 높이의 기준 */
+  --hero-row: calc(var(--fs-hero) * var(--lh-hero));
 
   /* 부품 크기 (7장, 9장) */
+  --size-intro-side: 360px; /* 첫 화면 오른쪽 열 (좁으면 사진 폭까지 줄어듦) */
+  --size-photo-sm: 160px;   /* 1024px 이하 첫 화면 사진 폭 */
   --size-key-s: 64px;
   --size-key-m: 96px;
   --size-key-l: 140px;
