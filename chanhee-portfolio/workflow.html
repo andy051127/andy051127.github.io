@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Workflow (ORCA) | 찬희</title>
+<meta name="description" content="Claude Code와 Codex를 역할별로 나눠 운영하는 멀티 에이전트 AI 개발환경">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:auto}
+body{margin:0;background:#F4F4F1}
+a{color:#111111}a:hover{color:#555550}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F4F4F1; color: #111111; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1.5px solid #111111">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="index.html#top" style="font-family: 'DotGothic16', monospace; font-size: 22px; text-decoration: none">chanhee.dev</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px">
+<a href="index.html#projects" style="text-decoration: none">Projects</a>
+<a href="index.html#stack" style="text-decoration: none">Stack</a>
+<a href="index.html#paper" style="text-decoration: none">Paper</a>
+<a href="index.html#workflow" style="text-decoration: none">Workflow</a>
+<a href="index.html#certs" style="text-decoration: none">Certifications</a>
+<a href="index.html#timeline" style="text-decoration: none">Timeline</a>
+<a href="index.html#contact" style="text-decoration: none">Contact</a>
+</nav>
+</div>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<a href="index.html#workflow" style="font-family: 'DotGothic16', monospace; font-size: 16px; text-underline-offset: 5px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px">← 메인으로</a>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 16px">workflow</p>
+<h1 style="margin: 0; font-size: 64px; font-weight: 600; line-height: 1.2; letter-spacing: -1px">Engineering Workflow (ORCA)</h1>
+<p style="margin: 0; font-size: 21px; font-weight: 500; max-width: 860px">Claude Code와 Codex를 역할별로 나눠 운영하는 멀티 에이전트 AI 개발환경</p>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 15px; color: #4A4A46; overflow-wrap: anywhere">$ orca terminal send --terminal &lt;codex&gt; --text &quot;Read .agent/plan.md&quot;</p>
+</section>
+
+<section id="overview" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">개요</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">01 / overview</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">형태</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">에이전트 지침 2종(CLAUDE.md · AGENTS.md) + Quick Command 6종</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">역할</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">설계 · 구성</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 120px; font-family: 'DotGothic16', monospace; font-size: 16px">도구</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">ORCA CLI · Claude Code · OpenAI Codex · Git worktree</div>
+</div></div>
+</section>
+
+<section id="problem" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 40px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">왜 만들었나</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">02 / problem</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px; font-size: 18px; line-height: 1.8"><p style="margin: 0;">AI 하나에 탐색·구현·자기 리뷰를 다 맡기면 단계 경계가 흐려지고, 검증 없이 &quot;완료&quot;가 나온다.</p><p style="margin: 0;">역할을 나누고, 대화 대신 문서로 일을 넘기고, 실제 diff와 테스트 결과로만 완료를 판단하게 했다.</p></div>
+</section>
+
+<section id="architecture" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">아키텍처</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">03 / architecture</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">HUMAN</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">개발자</p><p style="margin: 0; font-size: 15px; color: #4A4A46">요구사항 · 최종 승인</p></div></div></div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">PLAN</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">Claude Code</p><p style="margin: 0; font-size: 15px; color: #4A4A46">탐색 · 설계 · 리뷰</p></div></div></div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">HANDOFF</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">.agent/</p><p style="margin: 0; font-size: 15px; color: #4A4A46">plan · report · review</p></div></div></div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 160px; font-family: 'DotGothic16', monospace; font-size: 16px">BUILD</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px"><div style="display: flex; flex-direction: column; gap: 10px"><div><p style="margin: 0; font-size: 18px; font-weight: 500">Codex</p><p style="margin: 0; font-size: 15px; color: #4A4A46">구현 · 테스트 · 검증</p></div></div></div>
+</div></div><div style="display: flex; flex-direction: column; gap: 16px; margin-top: 48px">
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 16px">LOOP</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 16px; font-family: 'DotGothic16', monospace; font-size: 20px"><li>plan.md</li><li aria-hidden="true">→</li><li>구현</li><li aria-hidden="true">→</li><li>report.md</li><li aria-hidden="true">→</li><li>리뷰</li><li aria-hidden="true">→</li><li>review.md</li><li aria-hidden="true">→</li><li>재검증</li></ol>
+<p style="margin: 0; font-size: 15px; color: #4A4A46">기능별 Git worktree 안에서 1:1로 협업</p>
+</div>
+</section>
+
+<section id="design" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">핵심 설계</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">04 / design</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--file-handoff</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">세션끼리 대화 기록이 공유되지 않으므로 .agent/*.md 파일을 작업 계약으로 사용</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--one-line-signal</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">ORCA 메시지는 &quot;plan.md를 읽어라&quot; 같은 한 줄 신호만, 상세 내용은 파일에</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--diff-is-truth</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">완료 기준은 AI의 말이 아니라 실제 git diff와 테스트·빌드 결과</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--review-p0-p2</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">리뷰는 P0/P1/P2로 분류, Codex는 리뷰를 그대로 따르지 않고 코드로 재검증</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 240px; font-family: 'DotGothic16', monospace; font-size: 16px">--human-merge</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">무단 reset · force push · 임의 commit 금지, 병합은 사람이 결정</div>
+</div></div>
+</section>
+
+<section id="notes" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 120px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1.5px solid #111111; padding-bottom: 16px; margin-bottom: 0px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2">한계</h2>
+<p style="margin: 0; font-family: 'DotGothic16', monospace; font-size: 18px">05 / notes</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEBEB8"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 16px">01</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">프롬프트 기반 운영 규칙이라 CI·브랜치 보호 같은 기술적 강제는 아님</div>
+</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid #BEBEB8">
+<p style="margin: 0; flex: 0 0 48px; font-family: 'DotGothic16', monospace; font-size: 16px">02</p>
+<div style="flex: 1 1 400px; min-width: 0; font-size: 17px">생산성 향상 수치는 측정하지 않아 주장하지 않음</div>
+</div></div>
+</section>
+
+<footer style="border-top: 1.5px solid #111111">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; font-family: 'DotGothic16', monospace; font-size: 14px">
+<span>© 2026 chanhee · deployed on github.io</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
