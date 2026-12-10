@@ -24,13 +24,40 @@ a {
   text-decoration-thickness: var(--link-underline);
   text-underline-offset: var(--link-underline-offset);
 }
-a:hover { color: var(--color-hover); }
+/* hover: 글자색이 바뀌고 밑줄이 바로 굵어진다 (전환 없음, 11장) */
+a:hover { color: var(--color-hover); text-decoration-thickness: var(--line-thick-w); }
 a:focus-visible {
   background: var(--color-ink);
   color: var(--color-paper);
   text-decoration: none;
   outline: var(--focus-ring) solid var(--color-ink);
   outline-offset: 0;
+}
+
+/* 복사 버튼과 결과 (site.js가 [data-copy] 뒤에 붙인다, 11장) */
+.copy {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  margin-left: var(--space-2);
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-decoration-thickness: var(--link-underline);
+  text-underline-offset: var(--link-underline-offset);
+}
+.copy:hover { color: var(--color-ink); text-decoration-thickness: var(--line-thick-w); }
+.copy:focus-visible { background: var(--color-ink); color: var(--color-paper); outline: var(--focus-ring) solid var(--color-ink); }
+.copy__status:not(:empty) {
+  margin-left: var(--space-2);
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: var(--focus-ring) solid var(--color-ink);
 }
 
 /* 글자 선택: 포커스와 같은 반전 (10장) */

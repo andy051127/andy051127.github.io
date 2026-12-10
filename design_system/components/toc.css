@@ -18,6 +18,13 @@
 }
 .toc__list a:hover { color: var(--color-ink); text-decoration: underline; }
 .toc__list a:focus-visible { color: var(--color-paper); }
+/* 지금 읽는 섹션: 포커스와 같은 반전 (site.js, 11장) */
+.toc__list a[aria-current] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: var(--focus-ring) solid var(--color-ink);
+}
+.toc__list a[aria-current]:hover { text-decoration: none; }
 
 @media (max-width: 1024px) {
   .toc { position: static; margin-bottom: var(--space-7); }
