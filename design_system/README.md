@@ -99,13 +99,20 @@ design_system/
 
 ## 4. 글꼴
 
-| 토큰 | 글꼴 | 굵기 | 쓰임 |
+| 토큰 (가안) | 글꼴 | 굵기 | 쓰임 |
 |---|---|---|---|
-| — | — | — | 제목, 본문 |
-| — | — | — | 숫자, 날짜, 라벨, 섹션 번호 |
+| `--font-body` | SUIT Variable | 100–900 (가변) | 제목, 본문 |
+| `--font-label` | DM Mono | 400, 500 | 숫자, 날짜, 라벨, 섹션 번호 |
 
-- 불러오는 방법: —
-- 대체 글꼴: —
+- 라이선스: 둘 다 SIL Open Font License. 웹 사용과 공개 저장소 모두 허용.
+- 불러오는 방법:
+  - SUIT: jsDelivr CDN `https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css`
+  - DM Mono: Google Fonts `family=DM+Mono:wght@400;500`
+- 대체 글꼴:
+  - `--font-body`: `'SUIT Variable', system-ui, sans-serif`
+  - `--font-label`: `'DM Mono', ui-monospace, monospace`
+- 한글 라벨: DM Mono에는 한글이 없다. "취득", "준비 중" 같은 한글 라벨은 SUIT로 표시되며, 이것을 의도된 동작으로 둔다.
+- 사용하지 않는 글꼴: Pixelbuddha 프리미엄 글꼴. Plus(Commercial License)는 웹폰트 사용 불가, Extended도 공개 저장소 업로드 불가.
 
 ### 글자 크기
 
@@ -210,5 +217,5 @@ design_system/
 | 2026-12-10 | 파일 구조 | 2장의 구조 사용 | 빌드 도구 없이 층별로 나눠 관리 |
 | 2026-12-10 | 적용 방식 | 시스템 완성 후 한 번에 적용 | — |
 | 2026-12-10 | 컨셉 | 전자잉크 기기의 화면 성질 + 깔끔한 문서 조판 | 기기 느낌은 살리되 글꼴·UI는 가독성 우선 |
-| 2026-12-10 | 글꼴 | 사용자가 직접 고름 (미정) | — |
+| 2026-12-10 | 글꼴 | 본문 SUIT, 라벨 DM Mono | SUIT의 반듯한 기하학 형태와 같은 계열의 고정폭. 깔끔함 우선 |
 | 2026-12-10 | 컬러 팔레트 | B2안: 종이 `#ECECE7`, 잉크 `#1A1A1A` | 리더기 화면의 회색빛 종이 느낌. 원래 B안(`#E6E6E1`)보다 두 단계 밝게 (B1에서 변경) |
