@@ -1,28 +1,23 @@
-/* 3. intro: 메인 첫 화면. 흐린 이름 위의 렌즈 + 아래 이름, 직무, 제목 */
+/* 3. intro: 메인 첫 화면. 외곽선 이름 위의 채움 + 아래 이름, 직무, 제목 */
 .intro {
   padding-top: var(--layout-intro-top);
   padding-bottom: var(--layout-section);
 }
 
-/* 렌즈: 같은 이름을 두 겹으로 겹치고, 위 겹은 동그라미 안만 보인다 */
-.intro__lens {
-  position: relative;
+/* 채움: 같은 이름 4줄. 글자는 외곽선만 있고, 마우스 근처 글자만 잉크로 찬다 */
+.intro__fill {
   font-weight: 800;
   font-size: var(--fs-hero);
   line-height: var(--lh-hero);
   letter-spacing: var(--ls-hero);
   user-select: none;
-  cursor: none;
-  --lens-x: 38%;
-  --lens-y: 50%;
 }
-.intro__lens-row { white-space: nowrap; overflow: hidden; }
-.intro__lens-blur { filter: blur(var(--lens-blur)); color: var(--color-ink-2); opacity: var(--lens-dim); }
-.intro__lens-sharp {
-  position: absolute;
-  inset: 0;
-  background: var(--color-paper);
-  clip-path: circle(var(--lens-r) at var(--lens-x) var(--lens-y));
+.intro__fill-row { white-space: nowrap; overflow: hidden; }
+.intro__fill-row span { display: inline-block; }
+/* 외곽선을 못 그리는 환경에서는 채운 글자로 보인다 */
+@supports (-webkit-text-stroke: 1px black) {
+  .intro__fill-row { color: transparent; -webkit-text-stroke: var(--line-thick-w) var(--color-ink); }
+  .intro__fill-row .is-ink { color: var(--color-ink); }
 }
 
 /* 아래: 왼쪽 열에 이름과 직무, 오른쪽 열에 제목과 링크. 아랫선을 맞춘다 */

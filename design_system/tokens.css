@@ -75,10 +75,8 @@
   --size-touch: 24px;
   --size-touch-lg: 44px;
 
-  /* 첫 화면 렌즈 (9장 intro) */
-  --lens-r: clamp(80px, 13vw, 190px);
-  --lens-blur: clamp(6px, 1vw, 14px);
-  --lens-dim: 0.55;
+  /* 첫 화면 채움 반경: 큰 이름 글자 크기의 배수 (9장 intro) */
+  --fill-r: 1.5;
 
   /* 부품 크기 (7장, 9장) */
   --size-key-s: 64px;
