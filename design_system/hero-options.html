@@ -40,7 +40,7 @@
   .ghost { position: relative; }
   .ghost__bg { position: absolute; inset: var(--space-5) 0 auto 0; font-family: var(--font-label); font-size: clamp(40px, 7.4vw, 104px); line-height: 1.1; color: var(--color-rule); opacity: .4; letter-spacing: -0.03em; pointer-events: none; user-select: none; white-space: nowrap; overflow: hidden; }
   .ghost .intro { position: relative; }
-  .ghost .intro__title { font-size: clamp(44px, 6vw, 84px); }
+  .ghost .intro__title { font-size: clamp(40px, 4.6vw, 66px); }
 
   /* D. 디더 */
   .dither canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
@@ -50,14 +50,13 @@
   .glass { position: relative; user-select: none; }
   .glass__base { visibility: hidden; }
   .glass__tile { position: absolute; inset: 0; }
-  .glass--e { font-weight: 700; font-size: clamp(48px, 8.2vw, 124px); line-height: 1.08; letter-spacing: -0.035em; }
-  .glass--e .glass__base div:nth-child(3) { padding-left: 38%; }
-  .glass--f { font-weight: 800; font-size: clamp(120px, 21vh, 240px); line-height: 0.98; text-align: center; flex: 0 0 44%; }
+  .glass--e { font-weight: 700; font-size: clamp(44px, 9vw, 136px); line-height: 1.08; letter-spacing: -0.035em; }
+  .glass--f { font-weight: 800; font-size: clamp(72px, 15vh, 170px); line-height: 0.98; letter-spacing: -0.03em; text-align: center; flex: 0 0 44%; }
 
   /* G: 반전 띠 */
   .hero--side { flex-direction: row; align-items: stretch; }
   .hero--side .foot { grid-template-columns: 1fr; align-self: end; }
-  .inv { position: relative; font-weight: 800; font-size: clamp(110px, 20vh, 220px); line-height: 0.96; user-select: none; flex: none; }
+  .inv { position: relative; font-weight: 800; font-size: clamp(80px, 17vh, 190px); line-height: 0.92; letter-spacing: -0.03em; user-select: none; flex: none; align-self: flex-start; }
   .inv > div { padding-block: var(--space-3); }
   .inv__top { position: absolute; inset: 0; background: var(--color-ink); color: var(--color-paper); clip-path: inset(0 10% 0 34%); }
   @media (max-width: 640px) { .hero--side { flex-direction: column; } }
@@ -67,16 +66,16 @@
 
 <!-- ───────── A ───────── -->
 <div data-o="a"><div class="note"><b>A. 어긋난 띠</b>첫 번째 참고 이미지 방식. 큰 이름 "chanhee" 가운데 띠를 좌우로 한 칸씩 밀어서, 전자잉크 화면이 부분 갱신될 때 줄이 어긋나는 모습으로 씀. 글꼴은 SUIT 800, 새 글꼴 없음. 나중에 모션을 넣으면 hover 때 띠가 제자리로 맞춰지는 "갱신"으로 연결 가능.</div>
-<section class="opt">
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="hero container">
     <div class="wm" aria-hidden="true"><span class="p1">chanhee</span><span class="p2">chanhee</span><span class="p3">chanhee</span><span class="p4">chanhee</span></div>
     <div class="foot">
-      <p class="foot__who"><strong>김찬희</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
+      <p class="foot__who"><strong>Chanhee Kim</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
       <div class="foot__main">
-        <h1 class="foot__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-        <p class="t-lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-        <div class="foot__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <h1 class="foot__title">From design to deployment, from building servers to running them.</h1>
+        <p class="t-lead">I&rsquo;m Chanhee Kim. I design databases and servers with a range of tools and run them on cloud services.</p>
+        <div class="foot__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -85,7 +84,7 @@
 </div>
 <!-- ───────── B ───────── -->
 <div data-o="b"><div class="note"><b>B. 렌즈</b>두 번째 참고 이미지 방식. 흐린 "chanhee" 여러 줄 위에서 마우스 위치만 선명하게 보임 (마우스를 올려 보세요). 아래는 포스터처럼 왼쪽 이름과 직무, 오른쪽 소개 문구. DESIGN.md가 막는 "흐린 장식"이라 예외 근거가 필요: 초점이 맞는 곳만 읽힌다는 의미 + 사용자 요청. 터치 화면에서는 렌즈가 가운데 고정.</div>
-<section class="opt">
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="hero container">
     <div class="lens" id="lens" aria-hidden="true">
@@ -93,10 +92,10 @@
       <div class="lens__sharp"><div>chanhee</div><div>chanhee</div><div>chanhee</div><div>chanhee</div></div>
     </div>
     <div class="foot">
-      <p class="foot__who"><strong>김찬희</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
+      <p class="foot__who"><strong>Chanhee Kim</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
       <div class="foot__main">
-        <h1 class="foot__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-        <div class="foot__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <h1 class="foot__title">From design to deployment, from building servers to running them.</h1>
+        <div class="foot__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -105,19 +104,19 @@
 </div>
 <!-- ───────── C ───────── -->
 <div data-o="c"><div class="note"><b>C. 잔상</b>전자잉크의 잔상(이전 화면이 옅게 남는 현상). 지금 소개 구성(사진 + 제목)은 그대로 두고, 뒤에 직무 3개를 아주 옅은 큰 글자로 깔음. 바뀌는 양이 가장 적고 읽기를 방해하지 않음. 색은 팔레트의 얇은 선 색.</div>
-<section class="opt">
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="container ghost" style="flex:1;display:flex;flex-direction:column;justify-content:center">
     <div class="ghost__bg" aria-hidden="true">Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</div>
     <section class="intro grid">
       <div class="intro__side grid__rail">
         <img class="intro__photo" src="../images/profile-gray.jpg" alt="" width="596" height="745">
-        <div class="intro__who"><span class="intro__name">김찬희</span></div>
+        <div class="intro__who"><span class="intro__name">Chanhee Kim</span></div>
       </div>
       <div class="intro__main grid__main">
-        <h1 class="intro__title">설계부터 배포까지,<br>서버 제작과 운영까지.</h1>
-        <p class="intro__lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-        <div class="intro__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <h1 class="intro__title">From design to deployment,<br>from building servers to running them.</h1>
+        <p class="intro__lead">I&rsquo;m Chanhee Kim. I design databases and servers with a range of tools and run them on cloud services.</p>
+        <div class="intro__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </section>
   </div>
@@ -125,17 +124,17 @@
 
 </div>
 <!-- ───────── D ───────── -->
-<div data-o="d"><div class="note"><b>D. 저해상도 이름</b>"김찬희"를 큰 픽셀 칸으로 다시 그림 (프로필 사진의 4단계 회색 필터와 같은 방식). 저해상도 전자잉크 화면 느낌. 한글이 들어가는 유일한 안. 새 글꼴 없이 SUIT를 칸으로 나눠 그림.</div>
-<section class="opt">
+<div data-o="d"><div class="note"><b>D. 저해상도 이름</b>"chanhee"를 큰 픽셀 칸으로 다시 그림 (프로필 사진의 4단계 회색 필터와 같은 방식). 저해상도 전자잉크 화면 느낌. 새 글꼴 없이 SUIT를 칸으로 나눠 그림.</div>
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="hero container">
     <div class="dither" aria-hidden="true"><canvas id="dither"></canvas></div>
     <div class="foot">
-      <p class="foot__who"><strong>김찬희</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
+      <p class="foot__who"><strong>Chanhee Kim</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
       <div class="foot__main">
-        <h1 class="foot__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-        <p class="t-lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-        <div class="foot__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <h1 class="foot__title">From design to deployment, from building servers to running them.</h1>
+        <p class="t-lead">I&rsquo;m Chanhee Kim. I design databases and servers with a range of tools and run them on cloud services.</p>
+        <div class="foot__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -143,16 +142,16 @@
 
 </div>
 <!-- ───────── E ───────── -->
-<div data-o="e"><div class="note"><b>E. 유리 칸</b>세 번째 이미지 (In the blur of life). 제목 문장을 칸으로 나눠 칸마다 흐림과 위치를 다르게 함. 마우스가 지나가는 칸만 초점이 맞음 (마우스를 올려 보세요). 제목이 곧 그림이라 따로 반복하지 않음 (h1은 숨은 글자로 그대로 둠). 색은 잉크 하나, 참고 이미지의 색 번짐과 유리 경계선은 팔레트와 DESIGN.md 때문에 뺌.</div>
-<section class="opt">
+<div data-o="e"><div class="note"><b>E. 유리 칸</b>세 번째 이미지 (In the blur of life). 제목 문장(짧게 줄인 3줄, 화면 낭독용 h1은 전체 문장)을 칸으로 나눠 칸마다 흐림과 위치를 다르게 함. 마우스가 지나가는 칸만 초점이 맞음 (마우스를 올려 보세요). 제목이 곧 그림이라 따로 반복하지 않음 (h1은 숨은 글자로 그대로 둠). 색은 잉크 하나, 참고 이미지의 색 번짐과 유리 경계선은 팔레트와 DESIGN.md 때문에 뺌.</div>
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="hero container">
-    <h1 class="glass glass--e" id="glassE"><div class="glass__base" aria-hidden="true"><div>설계부터 배포까지,</div><div>서버 제작과</div><div>운영까지.</div></div><span class="t-sr">설계부터 배포까지, 서버 제작과 운영까지.</span></h1>
+    <h1 class="glass glass--e" id="glassE"><div class="glass__base" aria-hidden="true"><div>From design</div><div>to deployment,</div><div>build and run.</div></div><span class="t-sr">From design to deployment, from building servers to running them.</span></h1>
     <div class="foot">
-      <p class="foot__who"><strong>김찬희</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
+      <p class="foot__who"><strong>Chanhee Kim</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
       <div class="foot__main">
-        <p class="t-lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-        <div class="foot__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <p class="t-lead">I&rsquo;m Chanhee Kim. I design databases and servers with a range of tools and run them on cloud services.</p>
+        <div class="foot__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -160,17 +159,17 @@
 </div>
 
 <!-- ───────── F ───────── -->
-<div data-o="f"><div class="note"><b>F. 골유리</b>네 번째 이미지 (FOCUS). 세로로 쌓은 "김찬희"를 세로 골이 진 유리 너머로 보는 모습. 가운데 칸은 선명하고 바깥 칸으로 갈수록 흐리고 옆으로 밀림. 한글 이름이 크게 들어감. 색 번짐(주황, 파랑)은 팔레트 밖이라 뺌.</div>
-<section class="opt">
+<div data-o="f"><div class="note"><b>F. 골유리</b>네 번째 이미지 (FOCUS). 세로로 쌓은 "KIM CHAN HEE"를 세로 골이 진 유리 너머로 보는 모습. 가운데 칸은 선명하고 바깥 칸으로 갈수록 흐리고 옆으로 밀림. 색 번짐(주황, 파랑)은 팔레트 밖이라 뺌.</div>
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="hero hero--side container">
-    <div class="glass glass--f" id="glassF" aria-hidden="true"><div class="glass__base"><div>김</div><div>찬</div><div>희</div></div></div>
+    <div class="glass glass--f" id="glassF" aria-hidden="true"><div class="glass__base"><div>KIM</div><div>CHAN</div><div>HEE</div></div></div>
     <div class="foot">
-      <p class="foot__who"><strong>김찬희</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
+      <p class="foot__who"><strong>Chanhee Kim</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
       <div class="foot__main">
-        <h1 class="foot__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-        <p class="t-lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-        <div class="foot__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <h1 class="foot__title">From design to deployment, from building servers to running them.</h1>
+        <p class="t-lead">I&rsquo;m Chanhee Kim. I design databases and servers with a range of tools and run them on cloud services.</p>
+        <div class="foot__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -178,17 +177,17 @@
 </div>
 
 <!-- ───────── G ───────── -->
-<div data-o="g"><div class="note"><b>G. 반전 띠</b>다섯 번째 이미지 (DESIGNERS). 세로로 쌓은 "김찬희" 위에 잉크 띠를 겹치고, 띠 안의 글자는 종이색으로 뒤집음. 포커스 표시, 글자 선택과 같은 "반전" 규칙이라 시스템과 가장 잘 맞음. 흐림이 없어 DESIGN.md에 걸리지 않음.</div>
-<section class="opt">
+<div data-o="g"><div class="note"><b>G. 반전 띠</b>다섯 번째 이미지 (DESIGNERS). 세로로 쌓은 "KIM CHAN HEE" 위에 잉크 띠를 겹치고, 띠 안의 글자는 종이색으로 뒤집음. 포커스 표시, 글자 선택과 같은 "반전" 규칙이라 시스템과 가장 잘 맞음. 흐림이 없어 DESIGN.md에 걸리지 않음.</div>
+<section class="opt" lang="en">
   <header class="site-header"><div class="site-header__inner container grid"><a class="site-header__logo grid__rail" href="#">chanhee.dev</a><nav class="site-header__nav grid__main"><a href="#">Projects</a><a href="#">Stack</a><a href="#">Paper</a><a href="#">Workflow</a><a href="#">Certifications</a><a href="#">Timeline</a><a href="#">Contact</a></nav></div></header>
   <div class="hero hero--side container">
-    <div class="inv" aria-hidden="true"><div><div>김</div><div>찬</div><div>희</div></div><div class="inv__top"><div>김</div><div>찬</div><div>희</div></div></div>
+    <div class="inv" aria-hidden="true"><div><div>KIM</div><div>CHAN</div><div>HEE</div></div><div class="inv__top"><div>KIM</div><div>CHAN</div><div>HEE</div></div></div>
     <div class="foot">
-      <p class="foot__who"><strong>김찬희</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
+      <p class="foot__who"><strong>Chanhee Kim</strong>Backend Developer<br>Cloud Engineer<br>AI/AX Engineer</p>
       <div class="foot__main">
-        <h1 class="foot__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-        <p class="t-lead">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
-        <div class="foot__links"><a href="#">프로젝트 보기</a><a href="#">GitHub</a></div>
+        <h1 class="foot__title">From design to deployment, from building servers to running them.</h1>
+        <p class="t-lead">I&rsquo;m Chanhee Kim. I design databases and servers with a range of tools and run them on cloud services.</p>
+        <div class="foot__links"><a href="#">View projects</a><a href="#">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -271,13 +270,14 @@ async function drawDither() {
   await Promise.race([document.fonts.load('800 200px "SUIT Variable"'), new Promise(r=>setTimeout(r,1500))]);
   const c = document.getElementById('dither');
   const W = c.parentElement.clientWidth, cell = Math.max(8, Math.round(W / 90));
-  const cols = Math.floor(W / cell), rows = Math.round(cols * 0.34);
+  const cols = Math.floor(W / cell), rows = Math.round(cols * 0.28);
   const off = document.createElement('canvas'); off.width = cols * 8; off.height = rows * 8;
   const o = off.getContext('2d');
   o.fillStyle = '#fff'; o.fillRect(0, 0, off.width, off.height);
   o.fillStyle = '#000'; o.textBaseline = 'middle';
-  o.font = `800 ${off.height * 0.95}px "SUIT Variable"`;
-  o.fillText('김찬희', -off.height * 0.04, off.height * 0.52);
+  let fs = off.height * 0.95; o.font = `800 ${fs}px "SUIT Variable"`;
+  const tw = o.measureText('chanhee').width; if (tw > off.width * 0.98) { fs *= off.width * 0.98 / tw; o.font = `800 ${fs}px "SUIT Variable"`; }
+  o.fillText('chanhee', 0, off.height * 0.52);
   const src = o.getImageData(0, 0, off.width, off.height).data;
   c.width = cols * cell; c.height = rows * cell;
   const g = c.getContext('2d');
