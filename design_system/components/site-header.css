@@ -10,6 +10,7 @@
 .site-header__nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--space-2) var(--space-4);
   font-size: var(--fs-meta);
 }
@@ -23,6 +24,6 @@
 
 @media (max-width: 1024px) {
   .site-header__inner { row-gap: 0; }
-  .site-header__nav { column-gap: var(--space-4); row-gap: 0; }
+  .site-header__nav { justify-content: flex-start; column-gap: var(--space-4); row-gap: 0; }
   .site-header__nav a { min-height: var(--size-touch-lg); }
 }
