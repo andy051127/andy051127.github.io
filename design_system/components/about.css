@@ -22,7 +22,7 @@
 }
 .about__text { margin-top: var(--space-4); }
 .about__text p + p { margin-top: var(--space-3); }
-/* 하이라이트: 글자 아래쪽에 옅은 회색 띠. 문단마다 하나만 */
+/* 하이라이트: 글자 아래쪽에 옅은 회색 띠. 이름과 문단마다 핵심 구절 하나 */
 .about__text mark {
   color: inherit;
   font-weight: 600;
