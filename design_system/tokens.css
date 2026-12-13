@@ -14,7 +14,7 @@
 
   /* 글자 크기 (4장) */
   --fs-display: 56px;
-  --fs-greeting: 44px; /* 소개 인사 */
+  --fs-greeting: 44px; /* 소개 표어 */
   --fs-h2: 36px;
   --fs-h3: 26px;
   --fs-lead: 21px;
@@ -95,7 +95,7 @@
   --size-stat: 220px;
 }
 
-/* 1024px 이하: 소개 인사 */
+/* 1024px 이하: 소개 표어 */
 @media (max-width: 1024px) {
   :root { --fs-greeting: 36px; }
 }

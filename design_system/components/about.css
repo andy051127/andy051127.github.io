@@ -1,4 +1,4 @@
-/* 15. about: 소개. 왼쪽에 사진, 이름, 직무, 링크. 오른쪽에 인사와 소개글 */
+/* 15. about: 소개. 왼쪽에 사진, 이름, 직무, 링크. 오른쪽에 표어와 소개글 */
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -21,6 +21,7 @@
   letter-spacing: var(--ls-display);
 }
 .about__text { margin-top: var(--space-4); }
+.about__text p + p { margin-top: var(--space-3); }
 
 @media (max-width: 1024px) {
   .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
