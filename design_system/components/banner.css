@@ -7,8 +7,8 @@
   overflow: hidden;
   background-position-y: calc(-1 * var(--size-header)); /* 메뉴의 결과 이어지게 */
 }
-/* 도면지: 첫 화면, 그 위의 메뉴, 맨 아래 연락처가 같이 쓴다 */
-.banner, .site-header::before, .site-footer {
+/* 도면지: 첫 화면, 그 위의 메뉴, 프로젝트 배너, 맨 아래 연락처가 같이 쓴다 */
+.banner, .site-header::before, .section-banner, .site-footer {
   background-color: var(--color-draft);
   background-image: url("../../images/drafting-paper.webp");
   background-size: var(--size-draft-tile);

@@ -1,0 +1,8 @@
+/* 19. section-banner: 소개와 프로젝트를 나누는 배너. section-banner.js가 "Projects"를 그린다 (바탕은 banner.css) */
+.section-banner {
+  position: relative;
+  height: var(--size-section-banner);
+  margin-bottom: var(--layout-section-compact);
+  overflow: hidden;
+}
+.section-banner__art { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -86,18 +86,18 @@
   --size-header: 72px;        /* 상단 메뉴 높이. 첫 화면이 나머지를 채운다 */
   --size-header-stuck: 72px;  /* 스크롤해도 화면에 남는 높이 */
   --size-banner-min: 480px;
+  --size-section-banner: 340px; /* 프로젝트 배너 높이 */
   --size-draft-tile: 640px;   /* 도면지 질감 한 장 */
   --size-key-s: 64px;
   --size-key-m: 96px;
   --size-key-l: 140px;
   --size-key-xl: 160px;
-  --size-item-name: 160px;
   --size-stat: 220px;
 }
 
 /* 1024px 이하: 소개 표어 */
 @media (max-width: 1024px) {
-  :root { --fs-greeting: 36px; --size-photo: 200px; }
+  :root { --fs-greeting: 36px; --size-photo: 200px; --size-section-banner: 260px; }
 }
 
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
@@ -113,6 +113,7 @@
     --layout-section-compact: var(--space-6);
     --layout-feature-bottom: var(--space-5);
     --size-photo: 140px;
+    --size-section-banner: 190px;
     --size-history-year: 72px;
     --size-header: 96px; /* 로고 줄 + 메뉴 줄 */
     --size-header-stuck: 56px;

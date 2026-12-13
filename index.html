@@ -30,7 +30,8 @@
   <div class="banner__text"><h1>김찬희</h1><p>Backend Developer, Cloud Engineer, AI/AX Engineer</p></div>
 </section>
 
-<main class="container">
+<main>
+<div class="container">
   <section class="section about" id="about" aria-labelledby="about-title">
     <div class="about__profile">
       <img class="about__photo" src="images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
@@ -106,8 +107,8 @@
               <li class="dated-list__item"><span class="dated-list__date">10월</span><div><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></div></li>
               <li class="dated-list__item"><span class="dated-list__date">9월</span><div><span class="dated-list__title">HA`WE 개발</span><span class="dated-list__desc">팀 Sapphire Developers (4인)</span></div></li>
               <li class="dated-list__item"><span class="dated-list__date">7월</span><div><span class="dated-list__title">2026 관광데이터 활용 공모전 본선 진출</span><span class="dated-list__desc">Ridely</span></div></li>
-              <li class="dated-list__item"><span class="dated-list__date">5월</span><div><span class="dated-list__title">Watchman 개발</span><span class="dated-list__desc">팀 Smokers (3인), 캡스톤</span></div></li>
               <li class="dated-list__item"><span class="dated-list__date">4월</span><div><span class="dated-list__title">컴퓨터소프트웨어과 학생회</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">3월</span><div><span class="dated-list__title">Watchman 개발</span><span class="dated-list__desc">팀 Smokers (3인), 캡스톤</span></div></li>
             </ul>
           </div>
           <div class="history__group">
@@ -136,27 +137,34 @@
       </ul>
     </section>
   </div>
+</div>
 
-  <section class="section section--main grid" id="projects" aria-labelledby="projects-title">
-    <h2 class="section__title grid__rail" id="projects-title">프로젝트</h2>
-    <div class="section__body grid__main">
-      <article class="feature">
-        <h3 class="feature__name"><a href="projects/hawe.html">HA`WE</a></h3>
+<section id="projects" aria-labelledby="projects-title">
+  <div class="section-banner">
+    <canvas class="section-banner__art" aria-hidden="true"></canvas>
+    <h2 class="banner__text" id="projects-title">프로젝트</h2>
+  </div>
+  <div class="section container">
+    <article class="feature">
+      <h3 class="feature__name"><a href="projects/hawe.html">HA`WE</a></h3>
+      <div>
         <p class="feature__summary">먼저 답해야 그룹원의 답이 열리는 매일 미션 그룹 앱</p>
         <dl class="kv kv--key-s">
           <dt class="kv__key">역할</dt><dd class="kv__value">백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계</dd>
           <dt class="kv__key">기술</dt><dd class="kv__value">Spring Boot, Java 25, MyBatis, Flyway, MySQL(RDS), Python FastAPI, ONNX</dd>
           <dt class="kv__key">맥락</dt><dd class="kv__value">팀 Sapphire Developers (4인), KAICTS 학술대회 논문</dd>
-          <dt class="kv__key">기간</dt><dd class="kv__value"><span class="t-label">2026.09 ~</span></dd>
+          <dt class="kv__key">기간</dt><dd class="kv__value"><span class="t-label">2026.09 ~ 2026.12</span></dd>
         </dl>
-      </article>
-      <div class="line-item"><h3 class="line-item__name"><a href="projects/pikcha.html">Pik-Cha!</a></h3><p class="line-item__summary">촬영부터 인화, QR, 웨이팅까지 무인으로 도는 DIY 포토부스</p><span class="line-item__date">2026.08 ~ 2026.11</span></div>
-      <div class="line-item"><h3 class="line-item__name"><a href="projects/ridely.html">Ridely</a></h3><p class="line-item__summary">자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱</p><span class="line-item__date">2026.07</span></div>
-      <div class="line-item"><h3 class="line-item__name"><a href="projects/watchman.html">Watchman</a></h3><p class="line-item__summary">얼굴 방향으로 집중도를 재는 실시간 스터디 서비스</p><span class="line-item__date">2026.05 ~</span></div>
-      <div class="line-item line-item--note"><h3 class="line-item__name">논문</h3><p class="line-item__summary"><a href="papers/hawe-kaicts-2026.pdf">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</a></p><span class="line-item__date">KAICTS 학술대회, 2026.11</span></div>
-    </div>
-  </section>
+      </div>
+    </article>
+    <div class="line-item"><h3 class="line-item__name"><a href="projects/pikcha.html">Pik-Cha!</a></h3><p class="line-item__summary">촬영부터 인화, QR, 웨이팅까지 무인으로 도는 DIY 포토부스</p><span class="line-item__date">2026.08 ~ 2026.11</span></div>
+    <div class="line-item"><h3 class="line-item__name"><a href="projects/ridely.html">Ridely</a></h3><p class="line-item__summary">자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱</p><span class="line-item__date">2026.07</span></div>
+    <div class="line-item"><h3 class="line-item__name"><a href="projects/watchman.html">Watchman</a></h3><p class="line-item__summary">얼굴 방향으로 집중도를 재는 실시간 스터디 서비스</p><span class="line-item__date">2026.03 ~ 2026.07</span></div>
+    <div class="line-item line-item--note"><h3 class="line-item__name">논문</h3><p class="line-item__summary"><a href="papers/hawe-kaicts-2026.pdf">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</a></p><span class="line-item__date">KAICTS 학술대회, 2026.11</span></div>
+  </div>
+</section>
 
+<div class="container">
   <section class="section section--main grid" id="workflow" aria-labelledby="workflow-title">
     <h2 class="section__title grid__rail" id="workflow-title">개발 워크플로</h2>
     <div class="section__body grid__main stack--loose stack">
@@ -175,6 +183,7 @@
       <p><a href="workflow.html">워크플로 자세히 보기</a></p>
     </div>
   </section>
+</div>
 </main>
 
 <footer class="site-footer" id="contact" aria-labelledby="contact-title">
@@ -187,6 +196,7 @@
   </div>
 </footer>
 <script src="design_system/banner.js" defer></script>
+<script src="design_system/section-banner.js" defer></script>
 <script src="design_system/site.js" defer></script>
 </body>
 </html>

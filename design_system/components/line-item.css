@@ -1,8 +1,8 @@
 /* 5. line-item: 이름 | 한 줄 소개 | 기간 */
 .line-item {
   display: grid;
-  grid-template-columns: var(--size-item-name) minmax(0, 1fr) auto;
-  column-gap: var(--space-4);
+  grid-template-columns: var(--layout-rail) minmax(0, 1fr) auto;
+  column-gap: var(--layout-gap);
   align-items: baseline;
   padding-block: var(--space-3);
 }
