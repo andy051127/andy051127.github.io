@@ -1,17 +1,17 @@
 /* 15. about: 소개. 왼쪽에 사진, 이름, 직무, 링크. 오른쪽에 표어와 소개글 */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-6);
-  align-items: start;
 }
 .about__profile { display: flex; gap: var(--space-4); }
-.about__photo { flex: none; width: var(--size-photo); filter: url(#duotone); }
+/* 사진 높이는 오른쪽 글 높이를 따라간다. 넘치는 가장자리는 잘린다 */
+.about__photo { flex: none; width: var(--size-photo); height: 0; min-height: 100%; object-fit: cover; filter: url(#duotone); }
 /* 이름은 사진 윗선, 링크는 사진 아랫선에 맞춘다 */
 .about__who { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); }
-.about__name { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-h3); }
-.about__roles { list-style: none; padding: 0; margin-top: var(--space-1); font-size: var(--fs-meta); color: var(--color-ink-2); }
-.about__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); font-size: var(--fs-meta); }
+.about__name { font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: var(--ls-h2); }
+.about__roles { list-style: none; padding: 0; margin-top: var(--space-3); color: var(--color-ink-2); }
+.about__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
 .about__links a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
 .about__greeting {
   max-width: none;
@@ -31,4 +31,9 @@
 
 @media (max-width: 1024px) {
   .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .about__photo { height: auto; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .about__roles { margin-top: var(--space-1); }
+  .about__roles, .about__links { font-size: var(--fs-meta); }
 }

@@ -78,7 +78,7 @@
   --motion-fade: 0.3s ease;
 
   /* 부품 크기 (7장, 9장) */
-  --size-photo: 200px;        /* 소개 사진 폭 */
+  --size-photo: 264px;        /* 소개 사진 폭 */
   --size-logo: 26px;          /* 기술 로고 */
   --size-history: 360px;      /* 활동 내역 칸 높이 */
   --size-history-year: 120px;
@@ -97,7 +97,7 @@
 
 /* 1024px 이하: 소개 표어 */
 @media (max-width: 1024px) {
-  :root { --fs-greeting: 36px; }
+  :root { --fs-greeting: 36px; --size-photo: 200px; }
 }
 
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
