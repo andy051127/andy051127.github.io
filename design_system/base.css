@@ -1,7 +1,7 @@
 /* base.css: 초기화와 태그 기본값 (9장 기본 스타일, 10장 접근성) */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { scroll-padding-top: calc(var(--size-header-stuck) + var(--space-4)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;

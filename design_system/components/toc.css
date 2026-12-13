@@ -1,5 +1,5 @@
 /* 13. toc: 상세 페이지 고정 목차 */
-.toc { position: sticky; top: var(--space-5); }
+.toc { position: sticky; top: calc(var(--size-header-stuck) + var(--space-5)); }
 .toc__label {
   font-family: var(--font-label);
   font-size: var(--fs-label-sm);

@@ -43,7 +43,7 @@
     for (const y of [0, 50, x * .42, x - 50, x, h]) line(0, px(Y(y)), W, px(Y(y)));
     for (const y of new Set(info.map(t => t.y))) for (const v of [0, size * .72]) line(0, px(y - v), W, px(y - v));
     q.setLineDash([10, 4, 2, 4]);
-    NAME.forEach((c, i) => { for (const v of [0, L]) line(px(X(i * (L + GAP) + v)), 0, px(X(i * (L + GAP) + v)), px(Y(0) + off * 1.5)); });
+    NAME.forEach((c, i) => { for (const v of [0, L]) line(px(X(i * (L + GAP) + v)), px(Y(h) - off * 1.6), px(X(i * (L + GAP) + v)), px(Y(0) + off * 1.5)); });
     for (const t of info) for (const v of small ? [] : [t.x, t.x + t.w]) line(px(v), px(t.y - size * 1.25), px(v), px(t.y + size * .7));
     q.setLineDash([]);
     NAME.forEach((c, i) => { for (const y of [(c === 'C' ? h : x) - 50, ...('Cae'.includes(c) ? [50] : [])]) for (const rad of [50, 50 - T]) { q.beginPath(); q.arc(X(i * (L + GAP) + 50), Y(y), rad * k, 0, 2 * A); q.stroke(); } });

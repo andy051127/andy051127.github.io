@@ -73,9 +73,13 @@
   --size-touch: 24px;
   --size-touch-lg: 44px;
 
+  /* 움직임 (11장) */
+  --motion-fade: 0.3s ease;
+
   /* 부품 크기 (7장, 9장) */
   --size-photo: 160px;        /* 소개 사진 폭 */
-  --size-header: 75px;        /* 상단 메뉴 높이. 첫 화면이 나머지를 채운다 */
+  --size-header: 72px;        /* 상단 메뉴 높이. 첫 화면이 나머지를 채운다 */
+  --size-header-stuck: 72px;  /* 스크롤해도 화면에 남는 높이 */
   --size-banner-min: 480px;
   --size-draft-tile: 640px;   /* 도면지 질감 한 장 */
   --size-key-s: 64px;
@@ -84,11 +88,6 @@
   --size-key-xl: 160px;
   --size-item-name: 160px;
   --size-stat: 220px;
-}
-
-/* 1024px 이하: 메뉴가 로고 아래로 내려가 두 줄이 된다 */
-@media (max-width: 1024px) {
-  :root { --size-header: 119px; }
 }
 
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
@@ -102,5 +101,7 @@
     --layout-section: var(--space-7);
     --layout-section-compact: var(--space-6);
     --layout-feature-bottom: var(--space-5);
+    --size-header: 96px; /* 로고 줄 + 메뉴 줄 */
+    --size-header-stuck: 56px;
   }
 }

@@ -28,6 +28,15 @@ document.querySelectorAll('.toc').forEach(toc => {
   update();
 });
 
+// 상단 메뉴: 첫 화면이 메뉴 뒤에 있는 동안은 도면지, 지나가면 종이색.
+const header = document.querySelector('.site-header'), banner = document.querySelector('.banner');
+if (header && banner) {
+  const update = () => header.classList.toggle('is-draft', banner.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
 // 복사: data-copy가 있는 요소 뒤에 "복사" 버튼을 붙인다. 누르면 값을 복사하고
 // 버튼 옆에 결과("복사됨")를 1.5초 동안 반전으로 보여 준다.
 document.querySelectorAll('[data-copy]').forEach(el => {

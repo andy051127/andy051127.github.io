@@ -1,17 +1,37 @@
-/* 1. site-header: 상단 메뉴. 아래 굵은 선은 화면 전체 폭 */
-.site-header { border-bottom: var(--line-thick); }
-.site-header__inner { padding-block: var(--space-4); align-items: baseline; }
+/* 1. site-header: 상단 메뉴. 화면 위에 붙어 있고, 첫 화면 위에서는 도면지, 본문에서는 종이색 */
+.site-header {
+  position: sticky;
+  top: calc(var(--size-header-stuck) - var(--size-header));
+  z-index: 1;
+  height: var(--size-header);
+  background: var(--color-paper);
+}
+/* 도면지 층 (바탕은 banner.css). is-draft는 첫 화면이 메뉴 뒤에 있는 동안만 붙는다 (site.js) */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--motion-fade);
+}
+.site-header.is-draft::before { opacity: 1; }
+
+.site-header__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
 .site-header__logo {
   font-family: var(--font-label);
   font-size: var(--fs-label);
   text-decoration: none;
-  justify-self: start;
 }
 .site-header__nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-4);
   font-size: var(--fs-meta);
 }
 .site-header__logo, .site-header__nav a {
@@ -23,7 +43,10 @@
 .site-header__logo:hover, .site-header__nav a:hover { color: var(--color-ink); text-decoration: underline; }
 
 @media (max-width: 1024px) {
-  .site-header__inner { row-gap: 0; }
-  .site-header__nav { justify-content: flex-start; column-gap: var(--space-4); row-gap: 0; }
   .site-header__nav a { min-height: var(--size-touch-lg); }
+}
+/* 640px 이하: 두 줄. 스크롤하면 로고 줄은 올라가고 메뉴 줄만 남는다 */
+@media (max-width: 640px) {
+  .site-header__inner { align-content: flex-end; padding-bottom: var(--space-2); }
+  .site-header__nav { width: 100%; }
 }
