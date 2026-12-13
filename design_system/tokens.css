@@ -6,13 +6,13 @@
   --color-ink-2: #4D4D49;
   --color-rule: #B7B7B1;
   --color-hover: #60605B;
+  --color-draft: #DCDDD8; /* 첫 화면 도면지 */
 
   /* 글꼴 (4장) */
   --font-body: 'SUIT Variable', system-ui, sans-serif;
   --font-label: var(--font-body); /* 라벨도 SUIT. 구분은 크기와 색으로 */
 
   /* 글자 크기 (4장) */
-  --fs-hero: clamp(56px, 17vw, 160px); /* 첫 화면 이름 (화면 폭에 비례) */
   --fs-display: 56px;
   --fs-h2: 36px;
   --fs-h3: 26px;
@@ -25,14 +25,12 @@
   --fs-label-sm: 14px;
 
   /* 줄 간격 */
-  --lh-hero: 0.92;
   --lh-tight: 1.25;
   --lh-snug: 1.4;
   --lh-body: 1.7;
   --lh-long: 1.85;
 
   /* 자간 */
-  --ls-hero: -0.04em;
   --ls-display: -0.02em;
   --ls-h2: -0.01em;
   --ls-h3: -0.005em;
@@ -58,7 +56,6 @@
   /* 화면 폭에 따라 바뀌는 큰 여백 (6장 반응형) */
   --layout-section: var(--space-9);
   --layout-section-compact: var(--space-8);
-  --layout-intro-top: var(--space-8);
   --layout-feature-bottom: var(--space-7);
 
   /* 선 (8장) */
@@ -76,20 +73,22 @@
   --size-touch: 24px;
   --size-touch-lg: 44px;
 
-  /* 첫 화면 채움 반경: 큰 이름 글자 크기의 배수 (9장 intro) */
-  --fill-r: 1.5;
-  /* 첫 화면 큰 이름 한 줄의 높이. 사진 높이와 오른쪽 열 높이의 기준 */
-  --hero-row: calc(var(--fs-hero) * var(--lh-hero));
-
   /* 부품 크기 (7장, 9장) */
-  --size-intro-side: 360px; /* 첫 화면 오른쪽 열 (좁으면 사진 폭까지 줄어듦) */
-  --size-photo-sm: 160px;   /* 1024px 이하 첫 화면 사진 폭 */
+  --size-photo: 160px;        /* 소개 사진 폭 */
+  --size-header: 75px;        /* 상단 메뉴 높이. 첫 화면이 나머지를 채운다 */
+  --size-banner-min: 480px;
+  --size-draft-tile: 640px;   /* 도면지 질감 한 장 */
   --size-key-s: 64px;
   --size-key-m: 96px;
   --size-key-l: 140px;
   --size-key-xl: 160px;
   --size-item-name: 160px;
   --size-stat: 220px;
+}
+
+/* 1024px 이하: 메뉴가 로고 아래로 내려가 두 줄이 된다 */
+@media (max-width: 1024px) {
+  :root { --size-header: 119px; }
 }
 
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
@@ -102,7 +101,6 @@
     --layout-pad: 20px;
     --layout-section: var(--space-7);
     --layout-section-compact: var(--space-6);
-    --layout-intro-top: var(--space-6);
     --layout-feature-bottom: var(--space-5);
   }
 }

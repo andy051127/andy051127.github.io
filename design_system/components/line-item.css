@@ -16,6 +16,10 @@
   text-align: right;
 }
 
+/* 프로젝트 아래에 작게 붙는 줄 (논문) */
+.line-item--note { margin-top: var(--space-5); }
+.line-item--note .line-item__name, .line-item--note .line-item__summary { font-size: var(--fs-meta); }
+
 @media (max-width: 1024px) {
   .line-item { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
   .line-item__date { text-align: left; }

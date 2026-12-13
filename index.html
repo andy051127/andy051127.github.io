@@ -20,26 +20,50 @@
   <div class="site-header__inner container grid">
     <a class="site-header__logo grid__rail" href="./">chanhee.dev</a>
     <nav class="site-header__nav grid__main" aria-label="주요 메뉴">
-      <a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#paper">Paper</a><a href="#workflow">Workflow</a><a href="#certifications">Certifications</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#workflow">Workflow</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
+<section class="banner" aria-label="첫 화면">
+  <canvas class="banner__art" aria-hidden="true"></canvas>
+  <div class="banner__text"><h1>김찬희</h1><p>Backend Developer, Cloud Engineer, AI/AX Engineer</p></div>
+</section>
+
 <main class="container">
-  <section class="intro" aria-label="소개">
-    <div class="intro__top">
-      <div class="intro__fill" aria-hidden="true">
-        <div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div><div class="intro__fill-row">chanhee</div>
+  <section class="section section--main grid" id="about" aria-labelledby="about-title">
+    <div class="grid__rail">
+      <h2 class="section__title" id="about-title">소개</h2>
+      <img class="about__photo" src="images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
+    </div>
+    <div class="section__body grid__main stack--loose stack">
+      <!-- 소개글 자리: <p class="t-lead">...</p> -->
+      <div>
+        <h3 class="about__title">기술 스택</h3>
+        <dl class="kv kv--label-key kv--key-l kv--wide">
+          <dt class="kv__key">Backend</dt><dd class="kv__value">Java, Spring Boot, Spring Security, JWT, MyBatis, JdbcTemplate, WebSocket/STOMP, Python, FastAPI</dd>
+          <dt class="kv__key">Cloud, Infra</dt><dd class="kv__value">AWS Lambda, API Gateway, S3, EC2, RDS, CloudFront, Terraform</dd>
+          <dt class="kv__key">Database</dt><dd class="kv__value">MySQL, MariaDB, PostgreSQL, PostGIS, DynamoDB, Flyway</dd>
+          <dt class="kv__key">AI</dt><dd class="kv__value">LLM API, Tool use, Spring AI, CLIP, ONNX Runtime, MediaPipe, TFLite</dd>
+          <dt class="kv__key">DevOps, Tools</dt><dd class="kv__value">GitHub Actions, Testcontainers, Docker, Claude Code, Codex, ORCA</dd>
+        </dl>
       </div>
-      <div class="intro__side">
-        <img class="intro__photo" src="images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
-        <div class="intro__who">
-          <span class="intro__name">김찬희</span>
-          <ul class="intro__roles"><li>Backend Developer</li><li>Cloud Engineer</li><li>AI/AX Engineer</li></ul>
+      <div class="about__pair">
+        <div>
+          <h3 class="about__title">활동내역</h3>
+          <ul class="dated-list">
+            <li class="dated-list__item"><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">2026.10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></li>
+            <li class="dated-list__item"><span class="dated-list__title">2026 관광데이터 활용 공모전 본선 진출</span><span class="dated-list__desc">2026.07, Ridely</span></li>
+            <li class="dated-list__item"><span class="dated-list__title">신구대학교 컴퓨터소프트웨어과 입학</span><span class="dated-list__desc">2024.03</span></li>
+          </ul>
         </div>
-        <div class="intro__main">
-          <h1 class="intro__title">설계부터 배포까지, 서버 제작과 운영까지.</h1>
-          <div class="intro__links"><a href="#projects">프로젝트 보기</a><a href="https://github.com/andy051127">GitHub</a></div>
+        <div>
+          <h3 class="about__title">자격증</h3>
+          <ul class="dated-list dated-list--date-end">
+            <li class="dated-list__item"><div><span class="dated-list__title">AWS Certified AI Practitioner (AIF&#8209;C01)</span><span class="dated-list__desc">Amazon Web Services</span></div><span class="dated-list__date"><span>취득</span><span>2026.07</span></span></li>
+            <li class="dated-list__item"><div><span class="dated-list__title">리눅스마스터 2급</span><span class="dated-list__desc">KAIT</span></div><span class="dated-list__date"><span>1차 합격</span><span>2차 2027.01 예정</span></span></li>
+            <li class="dated-list__item"><div><span class="dated-list__title">SQLD</span><span class="dated-list__desc">K-DATA</span></div><span class="dated-list__date"><span>준비 중</span><span>2027.02 예정</span></span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -61,30 +85,7 @@
       <div class="line-item"><h3 class="line-item__name"><a href="projects/pikcha.html">Pik-Cha!</a></h3><p class="line-item__summary">촬영부터 인화, QR, 웨이팅까지 무인으로 도는 DIY 포토부스</p><span class="line-item__date">2026.08 ~ 2026.11</span></div>
       <div class="line-item"><h3 class="line-item__name"><a href="projects/ridely.html">Ridely</a></h3><p class="line-item__summary">자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱</p><span class="line-item__date">2026.07</span></div>
       <div class="line-item"><h3 class="line-item__name"><a href="projects/watchman.html">Watchman</a></h3><p class="line-item__summary">얼굴 방향으로 집중도를 재는 실시간 스터디 서비스</p><span class="line-item__date">2026.05 ~</span></div>
-    </div>
-  </section>
-
-  <section class="section section--main section--compact grid" id="stack" aria-labelledby="stack-title">
-    <h2 class="section__title grid__rail" id="stack-title">기술 스택</h2>
-    <div class="section__body grid__main">
-      <dl class="kv kv--label-key kv--key-l kv--wide">
-        <dt class="kv__key">Backend</dt><dd class="kv__value">Java, Spring Boot, Spring Security, JWT, MyBatis, JdbcTemplate, WebSocket/STOMP, Python, FastAPI</dd>
-        <dt class="kv__key">Cloud, Infra</dt><dd class="kv__value">AWS Lambda, API Gateway, S3, EC2, RDS, CloudFront, Terraform</dd>
-        <dt class="kv__key">Database</dt><dd class="kv__value">MySQL, MariaDB, PostgreSQL, PostGIS, DynamoDB, Flyway</dd>
-        <dt class="kv__key">AI</dt><dd class="kv__value">LLM API, Tool use, Spring AI, CLIP, ONNX Runtime, MediaPipe, TFLite</dd>
-        <dt class="kv__key">DevOps, Tools</dt><dd class="kv__value">GitHub Actions, Testcontainers, Docker, Claude Code, Codex, ORCA</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section section--main grid" id="paper" aria-labelledby="paper-title">
-    <h2 class="section__title grid__rail" id="paper-title">논문</h2>
-    <div class="section__body grid__main stack">
-      <div class="stack--tight stack"><p class="t-label">KAICTS 학술대회, 2026.11</p>
-      <h3 class="t-h3">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</h3></div>
-      <p class="t-meta"><span class="t-strong">김찬희</span>, 이경환, 맹한수, 강우준, 안해리. 신구대학교 IT소프트웨어과, 컴퓨터소프트웨어과</p>
-      <p>청년 고립 문제에 필요한 접촉의 계기를 만들기 위해, 관계 맞춤형 AI 미션으로 가벼운 소통을 유도하는 모바일 앱 HA`WE를 설계하고 구현했다.</p>
-      <p><a href="papers/hawe-kaicts-2026.pdf">PDF (논문 전문)</a></p>
+      <div class="line-item line-item--note"><h3 class="line-item__name">논문</h3><p class="line-item__summary"><a href="papers/hawe-kaicts-2026.pdf">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</a></p><span class="line-item__date">KAICTS 학술대회, 2026.11</span></div>
     </div>
   </section>
 
@@ -107,39 +108,6 @@
     </div>
   </section>
 
-  <section class="section section--main section--compact grid" id="certifications" aria-labelledby="cert-title">
-    <h2 class="section__title grid__rail" id="cert-title">자격증</h2>
-    <div class="section__body grid__main">
-      <ul class="dated-list dated-list--date-end">
-        <li class="dated-list__item"><div><span class="dated-list__title">AWS Certified AI Practitioner (AIF&#8209;C01)</span><span class="dated-list__desc">Amazon Web Services</span></div><span class="dated-list__date"><span>취득</span><span>2026.07</span></span></li>
-        <li class="dated-list__item"><div><span class="dated-list__title">리눅스마스터 2급</span><span class="dated-list__desc">KAIT</span></div><span class="dated-list__date"><span>1차 합격</span><span>2차 2027.01 예정</span></span></li>
-        <li class="dated-list__item"><div><span class="dated-list__title">SQLD</span><span class="dated-list__desc">K-DATA</span></div><span class="dated-list__date"><span>준비 중</span><span>2027.02 예정</span></span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--main section--compact grid" id="timeline" aria-labelledby="timeline-title">
-    <h2 class="section__title grid__rail" id="timeline-title">활동</h2>
-    <div class="section__body grid__main">
-      <div class="dated-list dated-list--by-year">
-        <div class="dated-list__group"><h3 class="dated-list__year">2026</h3>
-          <ul class="dated-list">
-            <li class="dated-list__item"><span class="dated-list__date">11월</span><div><span class="dated-list__title">KAICTS 학술대회 논문, 발표</span><span class="dated-list__desc">HA`WE를 주제로 논문 제출, 발표 대본 작성</span></div></li>
-            <li class="dated-list__item"><span class="dated-list__date">10월</span><div><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></div></li>
-            <li class="dated-list__item"><span class="dated-list__date">9월</span><div><span class="dated-list__title">HA`WE 개발 시작</span><span class="dated-list__desc">팀 Sapphire Developers (4인)</span></div></li>
-            <li class="dated-list__item"><span class="dated-list__date">7월</span><div><span class="dated-list__title">Ridely, 2026 관광데이터 활용 공모전</span><span class="dated-list__desc">본선 진출</span></div></li>
-            <li class="dated-list__item"><span class="dated-list__date">5월</span><div><span class="dated-list__title">Watchman 개발 시작</span><span class="dated-list__desc">팀 Smokers (3인), 캡스톤</span></div></li>
-          </ul>
-        </div>
-        <div class="dated-list__group"><h3 class="dated-list__year">2024</h3>
-          <ul class="dated-list">
-            <li class="dated-list__item"><span class="dated-list__date">3월</span><div><span class="dated-list__title">신구대학교 컴퓨터소프트웨어과 입학</span></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--main grid" id="contact" aria-labelledby="contact-title">
     <h2 class="section__title grid__rail" id="contact-title">연락처</h2>
     <div class="section__body grid__main">
@@ -151,7 +119,7 @@
   </section>
 
 </main>
-<script src="design_system/intro.js" defer></script>
+<script src="design_system/banner.js" defer></script>
 <script src="design_system/site.js" defer></script>
 </body>
 </html>

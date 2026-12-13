@@ -1,0 +1,16 @@
+/* 3. banner: 메인 첫 화면. 도면지 위에 banner.js가 이름을 그린다 */
+.banner {
+  position: relative;
+  height: calc(100svh - var(--size-header));
+  min-height: var(--size-banner-min);
+  margin-bottom: var(--layout-section);
+  overflow: hidden;
+  background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
+}
+.banner__art { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+
+/* 같은 내용의 글자: 화면 읽기 프로그램용. 스크립트가 꺼져 있으면 그대로 보인다 */
+.banner__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (scripting: none) {
+  .banner__text { width: auto; height: auto; clip-path: none; padding: var(--layout-pad); }
+}

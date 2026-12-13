@@ -1,0 +1,12 @@
+/* 15. about: 소개. 왼쪽 열에 제목과 사진, 오른쪽 열에 소개글, 기술 스택, 활동내역과 자격증 */
+.about__photo { width: var(--size-photo); margin-top: var(--space-4); filter: url(#duotone); }
+.about__title { font-size: var(--fs-title); line-height: var(--lh-snug); margin-bottom: var(--space-3); }
+.about__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.about__pair .dated-list__item:first-child { padding-top: 0; }
+
+@media (max-width: 1024px) {
+  .about__photo { margin: 0 0 var(--space-6); }
+}
+@media (max-width: 640px) {
+  .about__pair { grid-template-columns: minmax(0, 1fr); }
+}
