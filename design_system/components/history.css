@@ -4,7 +4,6 @@
   grid-template-columns: minmax(0, 1fr) var(--size-records-side);
   gap: var(--space-7) var(--space-8);
 }
-.records .section__title { margin-bottom: var(--space-5); }
 
 .history { position: relative; padding-right: var(--space-5); }
 .history__list { position: relative; max-height: var(--size-history); overflow-y: auto; }

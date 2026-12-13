@@ -1,26 +1,25 @@
-/* 5. line-item: 이름 | 한 줄 소개 | 기간 */
-.line-item {
+/* 5. line-item: 나머지 프로젝트. 이름, 한 줄 소개, 기간을 위에서 아래로, 셋을 나란히 */
+.line-items {
   display: grid;
-  grid-template-columns: var(--layout-rail) minmax(0, 1fr) auto;
-  column-gap: var(--layout-gap);
-  align-items: baseline;
-  padding-block: var(--space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
 }
-.line-item__name { font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-snug); }
-.line-item__summary { font-size: var(--fs-body); line-height: var(--lh-body); }
+.line-item__name { font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-snug); letter-spacing: var(--ls-h3); }
+.line-item__summary { margin-top: var(--space-2); font-size: var(--fs-body); line-height: var(--lh-body); }
 .line-item__date {
+  display: block;
+  margin-top: var(--space-2);
   font-family: var(--font-label);
   font-size: var(--fs-label-sm);
   color: var(--color-ink-2);
-  white-space: nowrap;
-  text-align: right;
 }
 
 /* 프로젝트 아래에 작게 붙는 줄 (논문) */
-.line-item--note { margin-top: var(--space-5); }
-.line-item--note .line-item__name, .line-item--note .line-item__summary { font-size: var(--fs-meta); }
+.line-item--note { margin-top: var(--space-7); }
+.line-item--note .line-item__name { font-size: var(--fs-title); }
+.line-item--note .line-item__summary { max-width: none; font-size: var(--fs-meta); }
 
 @media (max-width: 1024px) {
-  .line-item { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
-  .line-item__date { text-align: left; }
+  .line-items { grid-template-columns: minmax(0, 1fr); }
+  .line-item--note { margin-top: var(--space-6); }
 }
