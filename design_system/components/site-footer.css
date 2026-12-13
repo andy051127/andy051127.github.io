@@ -1,0 +1,10 @@
+/* 18. site-footer: 메인 끝의 연락처. 첫 화면과 같은 도면지 띠 (바탕은 banner.css) */
+.site-footer { padding-block: var(--space-6); }
+.site-footer .container { align-items: baseline; }
+.site-footer__title { font-size: var(--fs-title); line-height: var(--lh-body); }
+.site-footer__links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.site-footer__links a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
+
+@media (max-width: 1024px) {
+  .site-footer__title { margin-bottom: var(--space-3); }
+}
