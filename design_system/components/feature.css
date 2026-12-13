@@ -1,4 +1,4 @@
-/* 4. feature: 대표 프로젝트. 이름, 한 줄 소개, 아래에 정보 3열 */
+/* 4. feature: 대표 프로젝트 */
 .feature { padding-bottom: var(--layout-feature-bottom); }
 .feature__name {
   font-size: var(--fs-h2);
@@ -6,16 +6,5 @@
   letter-spacing: var(--ls-h2);
 }
 .feature__summary { margin-top: var(--space-3); font-size: var(--fs-lead); line-height: var(--lh-body); }
-/* 열은 아래 line-items와 같은 폭이다 */
-.feature__facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3) var(--space-6);
-  margin: var(--space-5) 0 0;
-}
-.feature__facts dd { margin: 0; line-height: var(--lh-body); }
-.feature__facts dd + dt { margin-top: var(--space-3); }
-
-@media (max-width: 1024px) {
-  .feature__facts { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-4); }
-}
+.feature .kv { margin-top: var(--space-4); row-gap: var(--space-2); }
+.feature .kv__value { font-size: var(--fs-meta); }
