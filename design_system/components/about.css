@@ -22,6 +22,12 @@
 }
 .about__text { margin-top: var(--space-4); }
 .about__text p + p { margin-top: var(--space-3); }
+/* 하이라이트: 글자 아래쪽에 옅은 회색 띠. 문단마다 하나만 */
+.about__text mark {
+  color: inherit;
+  font-weight: 600;
+  background: linear-gradient(transparent 60%, var(--color-rule) 60% 90%, transparent 90%);
+}
 
 @media (max-width: 1024px) {
   .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
