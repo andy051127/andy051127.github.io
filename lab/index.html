@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안: 메인 페이지 인터랙션</title>
+<meta name="description" content="설계부터 배포까지, 서버 제작과 운영까지. 백엔드, 클라우드 개발자 김찬희의 포트폴리오">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../design_system/ds.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope="1.2" intercept="-0.1"/><feFuncG type="linear" slope="1.2" intercept="-0.1"/><feFuncB type="linear" slope="1.2" intercept="-0.1"/></feComponentTransfer>
+    <feComponentTransfer><feFuncR type="discrete" tableValues="0.102 0.376 0.651 0.925"/><feFuncG type="discrete" tableValues="0.102 0.376 0.651 0.925"/><feFuncB type="discrete" tableValues="0.102 0.370 0.638 0.906"/></feComponentTransfer>
+  </filter>
+</defs></svg>
+<header class="site-header is-draft">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="../">chanhee.dev</a>
+    <nav class="site-header__nav" aria-label="주요 메뉴">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#workflow">Workflow</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="banner" aria-label="첫 화면">
+  <canvas class="banner__art" aria-hidden="true"></canvas>
+  <div class="banner__text"><h1>김찬희</h1><p>Backend Developer, Cloud Engineer, AI/AX Engineer</p></div>
+</section>
+
+<main>
+<div class="container">
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="about__profile">
+      <img class="about__photo" src="../images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
+      <div class="about__who">
+        <div>
+          <h2 class="about__name" id="about-title">김찬희</h2>
+          <ul class="about__roles"><li>Backend Developer</li><li>Cloud Engineer</li><li>AI/AX Engineer</li></ul>
+        </div>
+        <div class="about__links"><a href="https://github.com/andy051127">GitHub</a><a href="mailto:andy051127@gmail.com">Email</a><a href="https://www.linkedin.com/in/%EC%B0%AC%ED%9D%AC-%EA%B9%80-a69641443/">LinkedIn</a></div>
+      </div>
+    </div>
+    <div>
+      <p class="about__greeting" lang="en">Build. Scale. Transform.</p>
+      <div class="about__text">
+        <p>안녕하세요. 저는 <mark>시스템 설계와 기술을 통한 문제 해결</mark>을 좋아하는 주니어 엔지니어 <mark>김찬희</mark> 입니다.</p>
+        <p>기능 구현에서 멈추지 않고, <mark>백엔드 설계부터 클라우드 인프라 구축, 배포와 운영까지</mark> 서비스의 전반적인 흐름을 이해하고 책임지는 개발자를 지향합니다.</p>
+        <p>또한 <mark>AI를 활용한 업무 자동화와 개발 워크플로 개선</mark>에 관심을 가지고 있으며, 새로운 기술을 단순히 활용하는 것을 넘어 더 효율적인 문제 해결 방식과 실질적인 가치를 만들어 나가고자 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--main" id="stack" aria-labelledby="stack-title">
+    <h2 class="section__title" id="stack-title">기술 스택</h2>
+    <div class="section__body">
+      <div class="tech__group">
+        <h3 class="tech__label">Backend</h3>
+        <div>
+          <ul class="tech__names"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MyBatis</li><li>JdbcTemplate</li><li>WebSocket/STOMP</li><li>Python</li><li>FastAPI</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="../images/logos/openjdk.svg" alt="" width="24" height="24"><img src="../images/logos/springboot.svg" alt="" width="24" height="24"><img src="../images/logos/springsecurity.svg" alt="" width="24" height="24"><img src="../images/logos/jsonwebtokens.svg" alt="" width="24" height="24"><img src="../images/logos/python.svg" alt="" width="24" height="24"><img src="../images/logos/fastapi.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">Cloud, Infra</h3>
+        <div>
+          <ul class="tech__names"><li>AWS Lambda</li><li>API Gateway</li><li>S3</li><li>EC2</li><li>RDS</li><li>CloudFront</li><li>Terraform</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="../images/logos/awslambda.svg" alt="" width="24" height="24"><img src="../images/logos/amazonapigateway.svg" alt="" width="24" height="24"><img src="../images/logos/amazons3.svg" alt="" width="24" height="24"><img src="../images/logos/amazonec2.svg" alt="" width="24" height="24"><img src="../images/logos/amazonrds.svg" alt="" width="24" height="24"><img src="../images/logos/terraform.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">Database</h3>
+        <div>
+          <ul class="tech__names"><li>MySQL</li><li>MariaDB</li><li>PostgreSQL</li><li>PostGIS</li><li>DynamoDB</li><li>Flyway</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="../images/logos/mysql.svg" alt="" width="24" height="24"><img src="../images/logos/mariadb.svg" alt="" width="24" height="24"><img src="../images/logos/postgresql.svg" alt="" width="24" height="24"><img src="../images/logos/amazondynamodb.svg" alt="" width="24" height="24"><img src="../images/logos/flyway.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">AI</h3>
+        <div>
+          <ul class="tech__names"><li>LLM API</li><li>Tool use</li><li>Spring AI</li><li>CLIP</li><li>ONNX Runtime</li><li>MediaPipe</li><li>TFLite</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="../images/logos/spring.svg" alt="" width="24" height="24"><img src="../images/logos/onnx.svg" alt="" width="24" height="24"><img src="../images/logos/mediapipe.svg" alt="" width="24" height="24"><img src="../images/logos/tensorflow.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">DevOps, Tools</h3>
+        <div>
+          <ul class="tech__names"><li>GitHub Actions</li><li>Testcontainers</li><li>Docker</li><li>Claude Code</li><li>Codex</li><li>ORCA</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="../images/logos/githubactions.svg" alt="" width="24" height="24"><img src="../images/logos/docker.svg" alt="" width="24" height="24"><img src="../images/logos/claudecode.svg" alt="" width="24" height="24"><img src="../images/logos/openai.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section records">
+    <section class="section--main" id="history" aria-labelledby="history-title">
+      <h2 class="section__title" id="history-title">활동 내역</h2>
+      <!-- 활동 추가: 연도 묶음(history__group) 안에 최신순으로 li를 넣는다 -->
+      <div class="history">
+        <div class="history__list" tabindex="0" role="region" aria-labelledby="history-title">
+          <div class="history__group">
+            <h3 class="history__year">2026</h3>
+            <ul class="dated-list">
+              <li class="dated-list__item"><span class="dated-list__date">11월</span><div><span class="dated-list__title">KAICTS 학술대회 논문, 발표</span><span class="dated-list__desc">HA`WE를 주제로 논문 제출, 발표 대본 작성</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">10월</span><div><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">9월</span><div><span class="dated-list__title">HA`WE 개발</span><span class="dated-list__desc">팀 Sapphire Developers (4인)</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">7월</span><div><span class="dated-list__title">2026 관광데이터 활용 공모전 본선 진출</span><span class="dated-list__desc">Ridely</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">4월</span><div><span class="dated-list__title">컴퓨터소프트웨어과 학생회</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">3월</span><div><span class="dated-list__title">Watchman 개발</span><span class="dated-list__desc">팀 Smokers (3인), 캡스톤</span></div></li>
+            </ul>
+          </div>
+          <div class="history__group">
+            <h3 class="history__year">2025</h3>
+            <ul class="dated-list">
+              <li class="dated-list__item"><span class="dated-list__date">12월</span><div><span class="dated-list__title">글로벌챌린지(미국), Tripic 필드테스트</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">10월</span><div><span class="dated-list__title">포토부스 Youth 학교 EXPO 운영</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">9월</span><div><span class="dated-list__title">Tripic 개발</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">4월</span><div><span class="dated-list__title">컴퓨터소프트웨어과 학생회</span></div></li>
+            </ul>
+          </div>
+          <div class="history__group">
+            <h3 class="history__year">2024</h3>
+            <ul class="dated-list">
+              <li class="dated-list__item"><span class="dated-list__date">4월</span><div><span class="dated-list__title">컴퓨터소프트웨어과 학생회</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">3월</span><div><span class="dated-list__title">신구대학교 컴퓨터소프트웨어과 입학</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section--main" id="certifications" aria-labelledby="cert-title">
+      <h2 class="section__title" id="cert-title">자격증</h2>
+      <ul class="dated-list">
+        <li class="dated-list__item"><span class="dated-list__title">AWS Certified AI Practitioner (AIF&#8209;C01)</span><span class="dated-list__desc">Amazon Web Services</span><span class="dated-list__date">2026.07 취득</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<section id="projects" aria-labelledby="projects-title">
+  <div class="section-banner">
+    <canvas class="section-banner__art" aria-hidden="true"></canvas>
+    <h2 class="banner__text" id="projects-title">프로젝트</h2>
+  </div>
+  <div class="section container">
+    <article class="feature">
+      <h3 class="feature__name"><a href="../projects/hawe.html">HA`WE</a></h3>
+      <p class="feature__summary">먼저 답해야 그룹원의 답이 열리는 매일 미션 그룹 앱</p>
+      <dl class="kv kv--key-s">
+        <dt class="kv__key">역할</dt><dd class="kv__value">Backend Lead. 백엔드 아키텍처 설계, 데이터 모델링, LLM 기반 미션 생성, 인증과 보안, 비동기 처리, 비전 서비스 Lambda 구조 설계, 블록체인 배지</dd>
+        <dt class="kv__key">기술</dt><dd class="kv__value">Spring Boot, Java 25, MyBatis, Flyway, MySQL(RDS), Amazon Bedrock, Python FastAPI, ONNX</dd>
+        <dt class="kv__key">맥락</dt><dd class="kv__value">팀 Sapphire Developers (4인), KAICTS 학술대회 논문, 신구 EXPO 출품</dd>
+        <dt class="kv__key">기간</dt><dd class="kv__value">2026.09 ~ 2026.12</dd>
+      </dl>
+    </article>
+    <div class="line-item"><h3 class="line-item__name"><a href="../projects/pikcha.html">Pik-Cha!</a></h3><p class="line-item__summary">촬영부터 인화, QR, 웨이팅까지 무인으로 도는 DIY 포토부스</p><span class="line-item__date">2026.08 ~ 2026.11</span></div>
+    <div class="line-item"><h3 class="line-item__name"><a href="../projects/ridely.html">Ridely</a></h3><p class="line-item__summary">자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱</p><span class="line-item__date">2026.07</span></div>
+    <div class="line-item"><h3 class="line-item__name"><a href="../projects/watchman.html">Watchman</a></h3><p class="line-item__summary">얼굴 방향으로 집중도를 재는 실시간 스터디 서비스</p><span class="line-item__date">2026.03 ~ 2026.07</span></div>
+    <div class="line-item"><h3 class="line-item__name"><a href="../projects/tripic.html">Tripic</a></h3><p class="line-item__summary">여행을 계획하고 이동 경로를 기록해 공유하는 앱</p><span class="line-item__date">2025.09 ~ 2025.12</span></div>
+    <div class="line-item line-item--note"><h3 class="line-item__name">논문</h3><p class="line-item__summary"><a href="../papers/hawe-kaicts-2026.pdf">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</a></p><span class="line-item__date">KAICTS 학술대회, 2026.11</span></div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section section--main" id="workflow" aria-labelledby="workflow-title">
+    <h2 class="section__title" id="workflow-title">개발 워크플로</h2>
+    <div class="section__body section__split">
+      <div class="stack--loose stack">
+        <p class="t-lead">ORCA 터미널로 Claude Code와 Codex의 역할을 나눠, 계획, 구현, 리뷰, 재검증을 차례로 문서로 주고받으며 협업하는 AI Agent Workflow를 설계했습니다.</p>
+        <ol class="flow" aria-label="작업 흐름">
+          <li><div><span class="flow__name">Developer</span><span class="flow__desc">요구사항, 승인</span></div></li>
+          <li><div><span class="flow__name">Claude Code</span><span class="flow__desc">설계, 리뷰</span></div></li>
+          <li><div><span class="flow__name">.agent/</span><span class="flow__desc">plan, report, review</span></div></li>
+          <li><div><span class="flow__name">Codex</span><span class="flow__desc">구현, 테스트</span></div></li>
+        </ol>
+      </div>
+      <div class="stack">
+        <ol>
+          <li><code>.agent/*.md</code> 파일을 세션 간 작업 계약으로 사용</li>
+          <li>완료 기준은 AI의 말이 아니라 git diff와 테스트 결과</li>
+          <li>리뷰는 P0, P1, P2로 분류하고, 병합은 사람이 결정</li>
+        </ol>
+        <p><a href="../workflow.html">워크플로 자세히 보기</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer" id="contact" aria-labelledby="contact-title">
+  <div class="container grid">
+    <h2 class="site-footer__title grid__rail" id="contact-title">연락처</h2>
+    <ul class="site-footer__links grid__main">
+      <li><a href="https://github.com/andy051127">github.com/andy051127</a></li>
+      <li><a href="mailto:andy051127@gmail.com" data-copy="andy051127@gmail.com">andy051127@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../design_system/banner.js" defer></script>
+<script src="../design_system/section-banner.js" defer></script>
+<script src="../design_system/site.js" defer></script>
+<script src="lab.js" defer></script>
+</body>
+</html>
