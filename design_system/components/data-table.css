@@ -28,5 +28,5 @@
 .data-table tr > :last-child { border-right: 0; }
 .data-table thead tr:first-child > * { border-top: 0; }
 .data-table tbody tr:last-child > * { border-bottom: 0; }
-.data-table .is-num { font-family: var(--font-label); text-align: right; white-space: nowrap; }
+.data-table .is-num { font-family: var(--font-label); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .data-table__note { margin-top: var(--space-2); font-size: var(--fs-micro); line-height: var(--lh-body); color: var(--color-ink-2); }

@@ -67,7 +67,8 @@ ol { padding-left: 1.6em; }
 ol > li::marker { font-family: var(--font-label); font-size: var(--fs-label-sm); color: var(--color-ink-2); }
 ol > li + li { margin-top: var(--space-2); }
 
-code { font-family: var(--font-label); font-size: 0.92em; }
+/* SUIT는 하이픈끼리 맞닿아 --가 줄표로 보이므로 코드에서만 자간을 벌린다 */
+code { font-family: var(--font-label); font-size: 1em; letter-spacing: var(--ls-code); }
 
 img { display: block; max-width: 100%; height: auto; }
 

@@ -10,7 +10,7 @@
 .flow > li { display: flex; align-items: baseline; gap: var(--space-4); margin: 0; }
 .flow > li + li::before {
   content: "→" / "";
-  /* DM Mono와 SUIT의 →는 꺾쇠처럼 보여, 화살표만 시스템 고정폭 글꼴로 그린다 */
+  /* SUIT의 →는 꺾쇠처럼 보여, 화살표만 시스템 고정폭 글꼴로 그린다 */
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-size: var(--fs-title);
   color: var(--color-ink-2);

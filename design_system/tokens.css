@@ -9,7 +9,7 @@
 
   /* 글꼴 (4장) */
   --font-body: 'SUIT Variable', system-ui, sans-serif;
-  --font-label: 'DM Mono', 'SUIT Variable', ui-monospace, monospace;
+  --font-label: var(--font-body); /* 라벨도 SUIT. 구분은 크기와 색으로 */
 
   /* 글자 크기 (4장) */
   --fs-hero: clamp(56px, 17vw, 160px); /* 첫 화면 이름 (화면 폭에 비례) */
@@ -36,6 +36,7 @@
   --ls-display: -0.02em;
   --ls-h2: -0.01em;
   --ls-h3: -0.005em;
+  --ls-code: 0.08em; /* --가 한 줄로 붙지 않게 */
 
   /* 간격 (5장) */
   --space-1: 4px;
