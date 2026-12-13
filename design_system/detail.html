@@ -38,7 +38,7 @@
         <h2 class="section__title" id="h-overview">개요</h2>
         <div class="section__body">
           <dl class="kv">
-            <dt class="kv__key">기간</dt><dd class="kv__value">2026.09 ~ (커밋 170개)</dd>
+            <dt class="kv__key">기간</dt><dd class="kv__value">2026.09 ~ (커밋 207개)</dd>
             <dt class="kv__key">팀</dt><dd class="kv__value">Sapphire Developers (4인), KAICTS 학술대회 논문</dd>
             <dt class="kv__key">역할</dt><dd class="kv__value">백엔드 아키텍처 설계, ERD 설계, API 구조 설계, 백엔드 API 구현, 비전 서비스 Lambda 구조 설계</dd>
             <dt class="kv__key">기술</dt><dd class="kv__value">Spring Boot, Java 25, MyBatis, Flyway, MySQL(RDS), Python FastAPI, ONNX, SwiftUI, Jetpack Compose</dd>
@@ -70,7 +70,7 @@
               <li><span class="titled-list__title">RDS, MySQL</span><span class="titled-list__desc">JDBC. 그룹, 미션, 제출, 댓글</span></li></ul></div>
             <div class="titled-list-group"><p class="titled-list-group__label">Outside VPC</p><ul class="titled-list">
               <li><span class="titled-list__title">S3</span><span class="titled-list__desc">사진, 그림 파일 업로드</span></li>
-              <li><span class="titled-list__title">LLM 게이트웨이</span><span class="titled-list__desc">Amazon Bedrock (Claude). 톤과 주제로 미션 문장 생성</span></li></ul></div>
+              <li><span class="titled-list__title">LLM API</span><span class="titled-list__desc">Anthropic Messages API (Claude). 톤과 주제로 미션 문장 생성</span></li></ul></div>
           </div>
           <ol class="flow" aria-label="일일 미션 파이프라인">
             <li><div><span class="flow__name">미션 생성</span><span class="flow__desc">LLM</span></div></li>
@@ -148,11 +148,11 @@
             <dt class="kv__key">DBMS</dt><dd class="kv__value">MariaDB</dd>
             <dt class="kv__key">접근</dt><dd class="kv__value">MyBatis (Controller, Service, DAO)</dd>
             <dt class="kv__key">스키마</dt><dd class="kv__value">Flyway</dd>
-            <dt class="kv__key">규모</dt><dd class="kv__value">테이블 14개. 사용자, 그룹, 미션, 제출, 소통, AI 영역</dd>
+            <dt class="kv__key">규모</dt><dd class="kv__value">테이블 21개. 사용자, 그룹, 미션, 제출, 소통, AI, 밴딧, 배지 영역</dd>
           </dl>
           <figure class="figure">
-            <img src="../images/erd/hawe.png" alt="HA`WE 데이터베이스 ERD. 사용자, 그룹, 미션, 제출, 소통, AI 영역의 테이블 14개" width="2064" height="1045" loading="lazy">
-            <figcaption><a href="../images/erd/hawe.png">ERD 원본 크기로 보기</a> (2064 × 1045)</figcaption>
+            <img src="../images/erd/hawe.png" alt="HA`WE 데이터베이스 ERD. 사용자, 그룹, 미션, 제출, 소통, AI, 밴딧, 배지 영역의 테이블 21개" width="5797" height="4304" loading="lazy">
+            <figcaption><a href="../images/erd/hawe.png">ERD 원본 크기로 보기</a> (5797 × 4304)</figcaption>
           </figure>
         </div>
       </section>
