@@ -283,7 +283,7 @@ DESIGN.md에 따라 모든 섹션을 같은 틀로 만들지 않는다. 섹션�
 
 ### 섹션 제목
 
-- 내용 위에 두고 `--fs-h2`(36px)를 쓴다. 제목 아래 `--space-5`.
+- 내용 위에 두고 `--fs-h2`(36px)를 쓴다. 제목 아래 `--layout-title`.
 
 ### 프로젝트 배너
 
@@ -446,6 +446,7 @@ README의 숫자를 컴포넌트에 직접 쓰지 않도록 tokens.css에 둔 �
 | 토큰 | 값 | 쓰임 |
 |---|---|---|
 | `--layout-section` | `--space-9` (640px 이하 `--space-7`) | 섹션 아래 여백 |
+| `--layout-title` | `--space-7` (640px 이하 `--space-6`) | 메인 섹션 제목과 내용 사이 |
 | `--layout-section-compact` | `--space-8` (640px 이하 `--space-6`) | compact 섹션 아래 여백 |
 | `--layout-feature-bottom` | `--space-7` (640px 이하 `--space-5`) | 대표작 아래 |
 | `--size-photo` | 264px (1024px 이하 200px, 640px 이하 140px) | 소개 사진 폭 |
@@ -476,7 +477,7 @@ README의 숫자를 컴포넌트에 직접 쓰지 않도록 tokens.css에 둔 �
 
 ### 2. section
 
-- `--main`: 제목(`--fs-h2`, `--lh-tight`, `--ls-h2`)을 내용 위에. 제목 아래 `--space-5`, 섹션 아래 `--space-9`.
+- `--main`: 제목(`--fs-h2`, `--lh-tight`, `--ls-h2`)을 내용 위에. 제목 아래 `--layout-title`, 섹션 아래 `--space-9`.
 - `section__split`: 내용을 3열 중 2열과 1열로 나눈다. 1024px 이하에서는 1단. 워크플로에서 쓴다.
 - `--compact`: 아래 여백 `--space-8`. 상세 페이지 섹션.
 - `--detail`: 제목(`--fs-h3`)을 오른쪽 열 내용 위에 둔다. 제목 아래 `--space-4`, 블록 사이 `--space-5`.

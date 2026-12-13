@@ -56,6 +56,7 @@
   --layout-measure: 680px;
   /* 화면 폭에 따라 바뀌는 큰 여백 (6장 반응형) */
   --layout-section: var(--space-9);
+  --layout-title: var(--space-7); /* 섹션 제목과 내용 사이 */
   --layout-section-compact: var(--space-8);
   --layout-feature-bottom: var(--space-7);
 
@@ -110,6 +111,7 @@
     --fs-lead: 19px;
     --layout-pad: 20px;
     --layout-section: var(--space-7);
+    --layout-title: var(--space-6);
     --layout-section-compact: var(--space-6);
     --layout-feature-bottom: var(--space-5);
     --size-photo: 140px;

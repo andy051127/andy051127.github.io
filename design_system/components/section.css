@@ -9,7 +9,7 @@
   font-size: var(--fs-h2);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-h2);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--layout-title);
 }
 .section--detail .section__title {
   font-size: var(--fs-h3);
