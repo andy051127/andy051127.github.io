@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" class="dg" role="img" aria-label="Ridely 시스템 구성도. Android 앱이 CloudFront를 거쳐 EC2의 Spring Boot에 닿고, Spring Boot가 PostGIS가 있는 PostgreSQL과 LLM, 공공 API를 쓴다" width="960" height="400">
+<style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+.dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
+.dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
+.dg-group--dash { stroke-dasharray: 8 4 2 4; }
+.dg-label { font-size: 14px; fill: #4D4D49; }
+.dg-box { fill: #ECECE7; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-box--alone { stroke-dasharray: 5 3; }
+.dg-rule { fill: none; stroke: #1A1A1A; stroke-width: 1; }
+.dg-name { font-size: 15px; font-weight: 700; }
+.dg-sub, .dg-type { fill: #4D4D49; }
+.dg-type { font-size: 13px; }
+.dg-key { font-size: 12px; font-weight: 700; }
+.dg-edge { fill: none; stroke: #1A1A1A; stroke-width: 1.25; stroke-linejoin: round; }
+.dg-edge--dash { stroke-dasharray: 5 4; }
+.dg-end { fill: none; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-end circle { fill: #DCDDD8; }
+.dg-note { font-size: 13px; fill: #4D4D49; paint-order: stroke; stroke: #DCDDD8; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+<rect width="100%" height="100%" fill="#DCDDD8"/>
+<rect class="dg-group" x="8" y="8" width="168" height="384"/>
+<rect class="dg-group" x="224" y="8" width="440" height="384"/>
+<rect class="dg-group" x="720" y="8" width="232" height="384"/>
+<g class="dg-link" data-from="app" data-to="cf"><path class="dg-edge" d="M160 168L240 168"/><g class="dg-end"><path d="M232 172.5L239 168L232 163.5"/></g></g>
+<g class="dg-link" data-from="cf" data-to="spring"><path class="dg-edge" d="M376 168L440 168"/><g class="dg-end"><path d="M432 172.5L439 168L432 163.5"/></g></g>
+<g class="dg-link" data-from="spring" data-to="db"><path class="dg-edge" d="M544 200L544 296"/><g class="dg-end"><path d="M548.5 208L544 201L539.5 208"/><path d="M539.5 288L544 295L548.5 288"/></g></g>
+<g class="dg-link" data-from="spring" data-to="llm"><path class="dg-edge" d="M648 176L752 176L752 152"/><g class="dg-end"><path d="M656 171.5L649 176L656 180.5"/><path d="M756.5 160L752 153L747.5 160"/></g></g>
+<g class="dg-link" data-from="spring" data-to="api"><path class="dg-edge" d="M632 200L632 240L736 240"/><g class="dg-end"><path d="M636.5 208L632 201L627.5 208"/><path d="M728 244.5L735 240L728 235.5"/></g></g>
+<g class="dg-node" data-id="app"><rect class="dg-box" x="24" y="144" width="136" height="56"/><text class="dg-name" x="36" y="167">Android 앱</text><text class="dg-sub" x="36" y="187">Cordova</text></g>
+<g class="dg-node" data-id="cf"><rect class="dg-box" x="240" y="144" width="136" height="56"/><text class="dg-name" x="252" y="167">CloudFront</text><text class="dg-sub" x="252" y="187">단일 진입점</text></g>
+<g class="dg-node" data-id="spring"><rect class="dg-box" x="440" y="144" width="208" height="56"/><text class="dg-name" x="452" y="167">Spring Boot (EC2)</text><text class="dg-sub" x="452" y="187">코스 파이프라인</text></g>
+<g class="dg-node" data-id="db"><rect class="dg-box" x="440" y="296" width="208" height="56"/><text class="dg-name" x="452" y="319">PostgreSQL (RDS)</text><text class="dg-sub" x="452" y="339">PostGIS</text></g>
+<g class="dg-node" data-id="llm"><rect class="dg-box" x="736" y="72" width="200" height="80"/><text class="dg-name" x="748" y="95">LLM</text><text class="dg-sub" x="748" y="115">Bedrock, Gemini, LiteLLM</text><text class="dg-sub" x="748" y="134">환경변수로 공급자 교체</text></g>
+<g class="dg-node" data-id="api"><rect class="dg-box" x="736" y="224" width="200" height="80"/><text class="dg-name" x="748" y="247">공공 API, 지도</text><text class="dg-sub" x="748" y="267">TourAPI, TAAS</text><text class="dg-sub" x="748" y="286">ORS, Kakao Local</text></g>
+<text class="dg-label" x="20" y="30">클라이언트</text>
+<text class="dg-label" x="236" y="30">AWS</text>
+<text class="dg-label" x="732" y="30">외부</text>
+</svg>

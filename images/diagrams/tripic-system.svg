@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" class="dg" role="img" aria-label="Tripic 시스템 구성도. Flutter 앱이 Firebase의 Authentication, Cloud Firestore, Storage와 Google Maps Platform을 직접 쓴다" width="960" height="432">
+<style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+.dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
+.dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
+.dg-group--dash { stroke-dasharray: 8 4 2 4; }
+.dg-label { font-size: 14px; fill: #4D4D49; }
+.dg-box { fill: #ECECE7; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-box--alone { stroke-dasharray: 5 3; }
+.dg-rule { fill: none; stroke: #1A1A1A; stroke-width: 1; }
+.dg-name { font-size: 15px; font-weight: 700; }
+.dg-sub, .dg-type { fill: #4D4D49; }
+.dg-type { font-size: 13px; }
+.dg-key { font-size: 12px; font-weight: 700; }
+.dg-edge { fill: none; stroke: #1A1A1A; stroke-width: 1.25; stroke-linejoin: round; }
+.dg-edge--dash { stroke-dasharray: 5 4; }
+.dg-end { fill: none; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-end circle { fill: #DCDDD8; }
+.dg-note { font-size: 13px; fill: #4D4D49; paint-order: stroke; stroke: #DCDDD8; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+<rect width="100%" height="100%" fill="#DCDDD8"/>
+<rect class="dg-group" x="8" y="8" width="504" height="416"/>
+<rect class="dg-group" x="608" y="8" width="344" height="264"/>
+<rect class="dg-group" x="608" y="304" width="344" height="120"/>
+<g class="dg-link" data-from="ui" data-to="auth"><path class="dg-edge" d="M176 136L176 88L264 88"/><g class="dg-end"><path d="M256 92.5L263 88L256 83.5"/></g></g>
+<g class="dg-link" data-from="ui" data-to="fs"><path class="dg-edge" d="M192 176L264 176"/><g class="dg-end"><path d="M256 180.5L263 176L256 171.5"/></g></g>
+<g class="dg-link" data-from="ui" data-to="track"><path class="dg-edge" d="M176 216L176 256L264 256"/><g class="dg-end"><path d="M256 260.5L263 256L256 251.5"/></g></g>
+<g class="dg-link" data-from="ui" data-to="map"><path class="dg-edge" d="M160 216L160 360L264 360"/><g class="dg-end"><path d="M256 364.5L263 360L256 355.5"/></g></g>
+<g class="dg-link" data-from="auth" data-to="fauth"><path class="dg-edge" d="M496 80L632 80"/><g class="dg-end"><path d="M624 84.5L631 80L624 75.5"/></g></g>
+<g class="dg-link" data-from="fs" data-to="store"><path class="dg-edge" d="M496 168L632 168"/><g class="dg-end"><path d="M504 163.5L497 168L504 172.5"/><path d="M624 172.5L631 168L624 163.5"/></g></g>
+<g class="dg-link" data-from="fs" data-to="storage"><path class="dg-edge" d="M480 192L480 224L632 224"/><g class="dg-end"><path d="M624 228.5L631 224L624 219.5"/></g></g>
+<g class="dg-link" data-from="track" data-to="store"><path class="dg-edge" d="M496 256L608 256L608 152L632 152"/><g class="dg-end"><path d="M624 156.5L631 152L624 147.5"/></g></g>
+<g class="dg-link" data-from="map" data-to="gmap"><path class="dg-edge" d="M496 368L632 368"/><g class="dg-end"><path d="M504 363.5L497 368L504 372.5"/><path d="M624 372.5L631 368L624 363.5"/></g></g>
+<g class="dg-node" data-id="auth"><rect class="dg-box" x="264" y="48" width="232" height="56"/><text class="dg-name" x="276" y="71">AuthService</text><text class="dg-sub" x="276" y="91">가입, 로그인, 비밀번호 재설정</text></g>
+<g class="dg-node" data-id="fs"><rect class="dg-box" x="264" y="136" width="232" height="56"/><text class="dg-name" x="276" y="159">FirestoreService</text><text class="dg-sub" x="276" y="179">게시물, 팔로우, 채팅, 여행 계획</text></g>
+<g class="dg-node" data-id="track"><rect class="dg-box" x="264" y="240" width="232" height="56"/><text class="dg-name" x="276" y="263">TravelTrackerService</text><text class="dg-sub" x="276" y="283">GPS 경로 기록 (Geolocator)</text></g>
+<g class="dg-node" data-id="map"><rect class="dg-box" x="264" y="344" width="232" height="56"/><text class="dg-name" x="276" y="367">지도, 장소 검색</text><text class="dg-sub" x="276" y="387">google_maps_flutter</text></g>
+<g class="dg-node" data-id="ui"><rect class="dg-box" x="24" y="136" width="168" height="80"/><text class="dg-name" x="36" y="159">화면</text><text class="dg-sub" x="36" y="179">계획, 기록, 커뮤니티</text><text class="dg-sub" x="36" y="198">채팅, 알림, 관리자</text></g>
+<g class="dg-node" data-id="fauth"><rect class="dg-box" x="632" y="48" width="296" height="56"/><text class="dg-name" x="644" y="71">Authentication</text><text class="dg-sub" x="644" y="91">이메일, 비밀번호</text></g>
+<g class="dg-node" data-id="store"><rect class="dg-box" x="632" y="128" width="296" height="56"/><text class="dg-name" x="644" y="151">Cloud Firestore</text><text class="dg-sub" x="644" y="171">실시간 스트림으로 화면 갱신</text></g>
+<g class="dg-node" data-id="storage"><rect class="dg-box" x="632" y="208" width="296" height="40"/><text class="dg-name" x="644" y="231">Storage</text></g>
+<g class="dg-node" data-id="gmap"><rect class="dg-box" x="632" y="344" width="296" height="56"/><text class="dg-name" x="644" y="367">Maps SDK, Places API</text><text class="dg-sub" x="644" y="387">지도 표시, 장소 검색</text></g>
+<text class="dg-label" x="20" y="30">Flutter 앱 (Android, iOS)</text>
+<text class="dg-label" x="620" y="30">Firebase</text>
+<text class="dg-label" x="620" y="326">Google Maps Platform</text>
+<text class="dg-note" x="556" y="217" text-anchor="middle">사진</text>
+</svg>

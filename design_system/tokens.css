@@ -95,6 +95,7 @@
   --size-key-xl: 160px;
   --size-item-name: 160px;
   --size-stat: 220px;
+  --size-diagram-min: 800px;  /* 좁은 화면에서 그림은 이 폭을 지키고 옆으로 민다 */
 }
 
 /* 1024px 이하: 소개 표어 */

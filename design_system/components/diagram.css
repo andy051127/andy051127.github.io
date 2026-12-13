@@ -1,0 +1,25 @@
+/* 20. diagram: 아키텍처와 ERD. 도면지 위에 잉크 선. design_system/diagrams/build.js가 만든 SVG를 페이지에 넣는다 */
+.diagram {
+  overflow-x: auto;
+  padding: var(--space-3);
+  background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
+}
+.diagram svg { display: block; width: 100%; min-width: var(--size-diagram-min); height: auto; }
+/* svg: 아래는 크게 보기용 SVG 파일에도 그대로 들어간다 */
+.dg { font-family: var(--font-body); font-size: 14px; fill: var(--color-ink); }
+.dg-group { fill: none; stroke: var(--color-hover); stroke-width: 1; }
+.dg-group--dash { stroke-dasharray: 8 4 2 4; }
+.dg-label { font-size: 14px; fill: var(--color-ink-2); }
+.dg-box { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.25; }
+.dg-box--alone { stroke-dasharray: 5 3; }
+.dg-rule { fill: none; stroke: var(--color-ink); stroke-width: 1; }
+.dg-name { font-size: 15px; font-weight: 700; }
+.dg-sub, .dg-type { fill: var(--color-ink-2); }
+.dg-type { font-size: 13px; }
+.dg-key { font-size: 12px; font-weight: 700; }
+.dg-edge { fill: none; stroke: var(--color-ink); stroke-width: 1.25; stroke-linejoin: round; }
+.dg-edge--dash { stroke-dasharray: 5 4; }
+.dg-end { fill: none; stroke: var(--color-ink); stroke-width: 1.25; }
+.dg-end circle { fill: var(--color-draft); }
+.dg-note { font-size: 13px; fill: var(--color-ink-2); paint-order: stroke; stroke: var(--color-draft); stroke-width: 5px; stroke-linejoin: round; }
+/* /svg */

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 656" class="dg" role="img" aria-label="Pik-Cha! DynamoDB 구조도. 웨이팅 티켓, 촬영 세션, 예약 키 아이템, 인쇄 작업 아이템" width="960" height="656">
+<style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+.dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
+.dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
+.dg-group--dash { stroke-dasharray: 8 4 2 4; }
+.dg-label { font-size: 14px; fill: #4D4D49; }
+.dg-box { fill: #ECECE7; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-box--alone { stroke-dasharray: 5 3; }
+.dg-rule { fill: none; stroke: #1A1A1A; stroke-width: 1; }
+.dg-name { font-size: 15px; font-weight: 700; }
+.dg-sub, .dg-type { fill: #4D4D49; }
+.dg-type { font-size: 13px; }
+.dg-key { font-size: 12px; font-weight: 700; }
+.dg-edge { fill: none; stroke: #1A1A1A; stroke-width: 1.25; stroke-linejoin: round; }
+.dg-edge--dash { stroke-dasharray: 5 4; }
+.dg-end { fill: none; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-end circle { fill: #DCDDD8; }
+.dg-note { font-size: 13px; fill: #4D4D49; paint-order: stroke; stroke: #DCDDD8; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+<rect width="100%" height="100%" fill="#DCDDD8"/>
+<rect class="dg-group" x="8" y="8" width="344" height="440"/>
+<rect class="dg-group" x="408" y="8" width="544" height="440"/>
+<rect class="dg-group" x="408" y="480" width="544" height="136"/>
+<g class="dg-link" data-from="WAITLIST_COUNTER" data-to="WAITLIST_TICKET"><path class="dg-edge" d="M176 328L176 248"/><g class="dg-end"><path d="M171 322L181 322M171 318L181 318"/><path d="M181 248L176 258L171 248"/><circle cx="176" cy="262" r="3.5"/></g></g>
+<g class="dg-link" data-from="WAITLIST_TICKET" data-to="SESSION"><path class="dg-edge dg-edge--dash" d="M336 144L424 144"/><g class="dg-end"><path d="M342 139L342 149M346 139L346 149"/><path d="M418 149L418 139"/><circle cx="411" cy="144" r="3.5"/></g></g>
+<g class="dg-link" data-from="SESSION" data-to="STATS"><path class="dg-edge dg-edge--dash" d="M696 152L752 152"/><g class="dg-end"><path d="M702 147L702 157M706 147L706 157"/><path d="M746 157L746 147"/><circle cx="739" cy="152" r="3.5"/></g></g>
+<g class="dg-link" data-from="SESSION" data-to="PRINT_JOB"><path class="dg-edge dg-edge--dash" d="M696 248L752 248"/><g class="dg-end"><path d="M702 243L702 253M706 243L706 253"/><path d="M746 253L746 243"/><circle cx="739" cy="248" r="3.5"/></g></g>
+<g class="dg-link" data-from="SESSION" data-to="S3_OBJECT"><path class="dg-edge" d="M560 272L560 520"/><g class="dg-end"><path d="M565 278L555 278M565 282L555 282"/><path d="M555 520L560 510L565 520"/><circle cx="560" cy="506" r="3.5"/></g></g>
+<g class="dg-node" data-id="WAITLIST_TICKET"><rect class="dg-box" x="24" y="48" width="312" height="200"/><text class="dg-name" x="34" y="67">WAITLIST_TICKET</text><path class="dg-rule" d="M24 76H336"/><text class="dg-key" x="34" y="95">PK</text><text x="65.8" y="95">ticket_number</text><text class="dg-type" x="194.1" y="95">1 이상</text><text x="65.8" y="115">status</text><text class="dg-type" x="194.1" y="115">waiting ~ photographed</text><text x="65.8" y="135">name, student_id</text><text class="dg-type" x="194.1" y="135">String</text><text x="65.8" y="155">phone_number</text><text class="dg-type" x="194.1" y="155">String</text><text x="65.8" y="175">session_id</text><text class="dg-type" x="194.1" y="175">세션</text><text x="65.8" y="195">capture_date</text><text class="dg-type" x="194.1" y="195">KST</text><text class="dg-key" x="34" y="215">TTL</text><text x="65.8" y="215">ttl</text><text class="dg-type" x="194.1" y="215">행사 후 자동 삭제</text><text class="dg-key" x="34" y="235">GSI</text><text x="65.8" y="235">status + ticket_number</text></g>
+<g class="dg-node" data-id="WAITLIST_COUNTER"><rect class="dg-box dg-box--alone" x="24" y="328" width="312" height="104"/><text class="dg-name" x="34" y="347">WAITLIST_COUNTER</text><path class="dg-rule" d="M24 356H336"/><text class="dg-key" x="34" y="375">PK</text><text x="57.8" y="375">ticket_number</text><text class="dg-type" x="165.1" y="375">0 (예약 아이템)</text><text x="57.8" y="395">counter</text><text class="dg-type" x="165.1" y="395">원자적 +1</text><text x="57.8" y="415">now_serving</text><text class="dg-type" x="165.1" y="415">Number</text></g>
+<g class="dg-node" data-id="SESSION"><rect class="dg-box" x="424" y="48" width="272" height="224"/><text class="dg-name" x="434" y="67">SESSION</text><path class="dg-rule" d="M424 76H696"/><text class="dg-key" x="434" y="95">PK</text><text x="465.8" y="95">session_id</text><text class="dg-type" x="565.9" y="95">날짜-시각-난수</text><text x="465.8" y="115">ticketNumber</text><text class="dg-type" x="565.9" y="115">티켓</text><text x="465.8" y="135">phoneNumber</text><text class="dg-type" x="565.9" y="135">String</text><text x="465.8" y="155">printQuantity</text><text class="dg-type" x="565.9" y="155">Number</text><text x="465.8" y="175">fourcut_key</text><text class="dg-type" x="565.9" y="175">S3 키</text><text x="465.8" y="195">printStatus</text><text class="dg-type" x="565.9" y="195">인쇄 상태</text><text x="465.8" y="215">sms_sent</text><text class="dg-type" x="565.9" y="215">Boolean</text><text x="465.8" y="235">capture_date</text><text class="dg-type" x="565.9" y="235">KST</text><text class="dg-key" x="434" y="255">TTL</text><text x="465.8" y="255">ttl</text><text class="dg-type" x="565.9" y="255">행사 후 자동 삭제</text></g>
+<g class="dg-node" data-id="STATS"><rect class="dg-box dg-box--alone" x="752" y="48" width="192" height="120"/><text class="dg-name" x="762" y="67">STATS</text><path class="dg-rule" d="M752 76H944"/><text class="dg-key" x="762" y="95">PK</text><text x="785.8" y="95">session_id</text><text class="dg-type" x="908" y="95">예약</text><text x="785.8" y="115">total_sessions</text><text class="dg-type" x="908" y="115">ADD</text><text x="785.8" y="135">by_date</text><text class="dg-type" x="908" y="135">Map</text><text x="785.8" y="155">recent_sessions</text><text class="dg-type" x="908" y="155">50개</text></g>
+<g class="dg-node" data-id="PRINT_JOB"><rect class="dg-box dg-box--alone" x="752" y="232" width="192" height="104"/><text class="dg-name" x="762" y="251">PRINT_JOB</text><path class="dg-rule" d="M752 260H944"/><text class="dg-key" x="762" y="279">PK</text><text x="785.8" y="279">pk</text><text class="dg-type" x="884.9" y="279">예약 키</text><text class="dg-key" x="762" y="299">SK</text><text x="785.8" y="299">session_id</text><text class="dg-type" x="884.9" y="299">정렬 키</text><text x="785.8" y="319">key, quantity</text><text class="dg-type" x="884.9" y="319">매수</text></g>
+<g class="dg-node" data-id="S3_OBJECT"><rect class="dg-box" x="424" y="520" width="272" height="80"/><text class="dg-name" x="434" y="539">S3_OBJECT</text><path class="dg-rule" d="M424 548H696"/><text x="434" y="567">sessions/{id}/fourcut.jpg</text><text class="dg-type" x="624.2" y="567">합성본</text><text x="434" y="587">sessions/{id}/cut_1~4.jpg</text><text class="dg-type" x="624.2" y="587">개별 컷</text></g>
+<text class="dg-label" x="20" y="30">DynamoDB sgu-pikcha-waitinglist</text>
+<text class="dg-label" x="420" y="30">DynamoDB sgu-pikcha-photobooth-sessions</text>
+<text class="dg-label" x="420" y="502">S3 사진 버킷</text>
+<text class="dg-note" x="184" y="292">번호 발급</text>
+<text class="dg-note" x="568" y="400">session_id 접두어</text>
+<text class="dg-label" x="8" y="646">점선 상자는 같은 테이블 안의 예약 키 아이템. 점선 연결은 키 값으로만 이어짐 (DynamoDB는 FK 없음)</text>
+</svg>

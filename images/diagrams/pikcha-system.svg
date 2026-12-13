@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="dg" role="img" aria-label="Pik-Cha! 시스템 구성도. 손님 폰과 부스 PC, 프린트 워커가 API Gateway를 거쳐 Lambda 5개를 부르고, Lambda가 DynamoDB와 S3, SOLAPI를 쓴다" width="960" height="480">
+<style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+.dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
+.dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
+.dg-group--dash { stroke-dasharray: 8 4 2 4; }
+.dg-label { font-size: 14px; fill: #4D4D49; }
+.dg-box { fill: #ECECE7; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-box--alone { stroke-dasharray: 5 3; }
+.dg-rule { fill: none; stroke: #1A1A1A; stroke-width: 1; }
+.dg-name { font-size: 15px; font-weight: 700; }
+.dg-sub, .dg-type { fill: #4D4D49; }
+.dg-type { font-size: 13px; }
+.dg-key { font-size: 12px; font-weight: 700; }
+.dg-edge { fill: none; stroke: #1A1A1A; stroke-width: 1.25; stroke-linejoin: round; }
+.dg-edge--dash { stroke-dasharray: 5 4; }
+.dg-end { fill: none; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-end circle { fill: #DCDDD8; }
+.dg-note { font-size: 13px; fill: #4D4D49; paint-order: stroke; stroke: #DCDDD8; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+<rect width="100%" height="100%" fill="#DCDDD8"/>
+<rect class="dg-group" x="8" y="8" width="232" height="464"/>
+<rect class="dg-group" x="312" y="8" width="448" height="464"/>
+<rect class="dg-group" x="808" y="8" width="144" height="464"/>
+<g class="dg-link" data-from="phone" data-to="gw"><path class="dg-edge" d="M224 88L344 88L344 160"/><g class="dg-end"><path d="M339.5 152L344 159L348.5 152"/></g></g>
+<g class="dg-link" data-from="booth" data-to="gw"><path class="dg-edge" d="M224 384L344 384L344 216"/><g class="dg-end"><path d="M348.5 224L344 217L339.5 224"/></g></g>
+<g class="dg-link" data-from="worker" data-to="gw"><path class="dg-edge" d="M224 176L328 176"/><g class="dg-end"><path d="M232 171.5L225 176L232 180.5"/><path d="M320 180.5L327 176L320 171.5"/></g></g>
+<g class="dg-link" data-from="worker" data-to="printer"><path class="dg-edge" d="M120 208L120 248"/><g class="dg-end"><path d="M115.5 240L120 247L124.5 240"/></g></g>
+<g class="dg-link" data-from="gw" data-to="lambda"><path class="dg-edge" d="M472 184L544 184"/><g class="dg-end"><path d="M536 188.5L543 184L536 179.5"/></g></g>
+<g class="dg-link" data-from="lambda" data-to="dynamo"><path class="dg-edge" d="M648 152L648 104"/><g class="dg-end"><path d="M643.5 144L648 151L652.5 144"/><path d="M652.5 112L648 105L643.5 112"/></g></g>
+<g class="dg-link" data-from="s3" data-to="lambda"><path class="dg-edge" d="M640 336L640 232"/><g class="dg-end"><path d="M644.5 240L640 233L635.5 240"/></g></g>
+<g class="dg-link" data-from="booth" data-to="s3"><path class="dg-edge" d="M224 400L520 400L520 376L544 376"/><g class="dg-end"><path d="M536 380.5L543 376L536 371.5"/></g></g>
+<g class="dg-link" data-from="lambda" data-to="sms"><path class="dg-edge" d="M744 192L824 192"/><g class="dg-end"><path d="M816 196.5L823 192L816 187.5"/></g></g>
+<g class="dg-node" data-id="phone"><rect class="dg-box" x="24" y="48" width="200" height="56"/><text class="dg-name" x="36" y="71">손님 폰</text><text class="dg-sub" x="36" y="91">웨이팅 웹 (S3)</text></g>
+<g class="dg-node" data-id="booth"><rect class="dg-box" x="24" y="368" width="200" height="56"/><text class="dg-name" x="36" y="391">부스 PC</text><text class="dg-sub" x="36" y="411">FastAPI, Canon EDSDK</text></g>
+<g class="dg-node" data-id="worker"><rect class="dg-box" x="24" y="152" width="200" height="56"/><text class="dg-name" x="36" y="175">프린트 워커</text><text class="dg-sub" x="36" y="195">5초마다 인쇄 큐 확인</text></g>
+<g class="dg-node" data-id="printer"><rect class="dg-box" x="24" y="248" width="200" height="56"/><text class="dg-name" x="36" y="271">Canon SELPHY</text><text class="dg-sub" x="36" y="291">인화</text></g>
+<g class="dg-node" data-id="gw"><rect class="dg-box" x="328" y="160" width="144" height="56"/><text class="dg-name" x="340" y="183">API Gateway</text><text class="dg-sub" x="340" y="203">단일 진입점</text></g>
+<g class="dg-node" data-id="lambda"><rect class="dg-box" x="544" y="152" width="200" height="80"/><text class="dg-name" x="556" y="175">Lambda 5개</text><text class="dg-sub" x="556" y="195">presign, session-logger</text><text class="dg-sub" x="556" y="214">print, admin, waitlist</text></g>
+<g class="dg-node" data-id="dynamo"><rect class="dg-box" x="544" y="48" width="200" height="56"/><text class="dg-name" x="556" y="71">DynamoDB</text><text class="dg-sub" x="556" y="91">세션, 인쇄 큐, 웨이팅</text></g>
+<g class="dg-node" data-id="s3"><rect class="dg-box" x="544" y="336" width="200" height="56"/><text class="dg-name" x="556" y="359">S3</text><text class="dg-sub" x="556" y="379">사진 원본, 합성본</text></g>
+<g class="dg-node" data-id="sms"><rect class="dg-box" x="824" y="160" width="112" height="56"/><text class="dg-name" x="836" y="183">SOLAPI</text><text class="dg-sub" x="836" y="203">완료 문자</text></g>
+<text class="dg-label" x="20" y="30">행사장</text>
+<text class="dg-label" x="324" y="30">AWS</text>
+<text class="dg-label" x="820" y="30">외부</text>
+<text class="dg-note" x="648" y="288">업로드 이벤트</text>
+<text class="dg-note" x="352" y="420">presigned URL로 업로드</text>
+</svg>

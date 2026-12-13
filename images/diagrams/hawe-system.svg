@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" class="dg" role="img" aria-label="HA`WE 시스템 구성도. iOS와 Android 앱이 REST API와 Spring Security를 거쳐 Spring Boot 애플리케이션을 부르고, 애플리케이션이 MySQL, S3, 비전 AI 서비스, Amazon Bedrock을 쓴다" width="960" height="592">
+<style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+.dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
+.dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
+.dg-group--dash { stroke-dasharray: 8 4 2 4; }
+.dg-label { font-size: 14px; fill: #4D4D49; }
+.dg-box { fill: #ECECE7; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-box--alone { stroke-dasharray: 5 3; }
+.dg-rule { fill: none; stroke: #1A1A1A; stroke-width: 1; }
+.dg-name { font-size: 15px; font-weight: 700; }
+.dg-sub, .dg-type { fill: #4D4D49; }
+.dg-type { font-size: 13px; }
+.dg-key { font-size: 12px; font-weight: 700; }
+.dg-edge { fill: none; stroke: #1A1A1A; stroke-width: 1.25; stroke-linejoin: round; }
+.dg-edge--dash { stroke-dasharray: 5 4; }
+.dg-end { fill: none; stroke: #1A1A1A; stroke-width: 1.25; }
+.dg-end circle { fill: #DCDDD8; }
+.dg-note { font-size: 13px; fill: #4D4D49; paint-order: stroke; stroke: #DCDDD8; stroke-width: 5px; stroke-linejoin: round; }
+</style>
+<rect width="100%" height="100%" fill="#DCDDD8"/>
+<rect class="dg-group" x="8" y="8" width="184" height="576"/>
+<rect class="dg-group" x="232" y="8" width="176" height="576"/>
+<rect class="dg-group" x="448" y="8" width="280" height="576"/>
+<rect class="dg-group" x="768" y="8" width="184" height="576"/>
+<g class="dg-link" data-from="ios" data-to="rest"><path class="dg-edge" d="M176 72L248 72"/><g class="dg-end"><path d="M240 76.5L247 72L240 67.5"/></g></g>
+<g class="dg-link" data-from="android" data-to="rest"><path class="dg-edge" d="M176 160L224 160L224 88L248 88"/><g class="dg-end"><path d="M240 92.5L247 88L240 83.5"/></g></g>
+<g class="dg-link" data-from="rest" data-to="security"><path class="dg-edge" d="M320 104L320 144"/><g class="dg-end"><path d="M315.5 136L320 143L324.5 136"/></g></g>
+<g class="dg-link" data-from="security" data-to="limit"><path class="dg-edge" d="M320 200L320 240"/><g class="dg-end"><path d="M315.5 232L320 239L324.5 232"/></g></g>
+<g class="dg-link" data-from="limit" data-to="layers"><path class="dg-edge" d="M392 256L440 256L440 88L464 88"/><g class="dg-end"><path d="M456 92.5L463 88L456 83.5"/></g></g>
+<g class="dg-link" data-from="layers" data-to="domains"><path class="dg-edge" d="M584 104L584 144"/><g class="dg-end"><path d="M579.5 136L584 143L588.5 136"/></g></g>
+<g class="dg-link" data-from="domains" data-to="common"><path class="dg-edge" d="M584 256L584 296"/><g class="dg-end"><path d="M579.5 288L584 295L588.5 288"/></g></g>
+<g class="dg-link" data-from="layers" data-to="mysql"><path class="dg-edge" d="M712 72L784 72"/><g class="dg-end"><path d="M776 76.5L783 72L776 67.5"/></g></g>
+<g class="dg-link" data-from="common" data-to="s3"><path class="dg-edge" d="M712 312L760 312L760 240L784 240"/><g class="dg-end"><path d="M776 244.5L783 240L776 235.5"/></g></g>
+<g class="dg-link" data-from="common" data-to="vision"><path class="dg-edge" d="M712 344L784 344"/><g class="dg-end"><path d="M776 348.5L783 344L776 339.5"/></g></g>
+<g class="dg-link" data-from="jobs" data-to="bedrock"><path class="dg-edge" d="M712 456L784 456"/><g class="dg-end"><path d="M776 460.5L783 456L776 451.5"/></g></g>
+<g class="dg-link" data-from="jobs" data-to="fallback"><path class="dg-edge" d="M584 504L584 536"/><g class="dg-end"><path d="M579.5 528L584 535L588.5 528"/></g></g>
+<g class="dg-node" data-id="ios"><rect class="dg-box" x="24" y="48" width="152" height="56"/><text class="dg-name" x="36" y="71">iOS 앱</text><text class="dg-sub" x="36" y="91">SwiftUI</text></g>
+<g class="dg-node" data-id="android"><rect class="dg-box" x="24" y="144" width="152" height="56"/><text class="dg-name" x="36" y="167">Android 앱</text><text class="dg-sub" x="36" y="187">Kotlin, Compose</text></g>
+<g class="dg-node" data-id="ondevice"><rect class="dg-box" x="24" y="240" width="152" height="56"/><text class="dg-name" x="36" y="263">기기 내 그림 인식</text><text class="dg-sub" x="36" y="283">TFLite, Core ML</text></g>
+<g class="dg-node" data-id="rest"><rect class="dg-box" x="248" y="48" width="144" height="56"/><text class="dg-name" x="260" y="71">REST API</text><text class="dg-sub" x="260" y="91">HTTP, JSON</text></g>
+<g class="dg-node" data-id="security"><rect class="dg-box" x="248" y="144" width="144" height="56"/><text class="dg-name" x="260" y="167">Spring Security</text><text class="dg-sub" x="260" y="187">JWT 토큰 인증</text></g>
+<g class="dg-node" data-id="limit"><rect class="dg-box" x="248" y="240" width="144" height="56"/><text class="dg-name" x="260" y="263">요청 제한</text><text class="dg-sub" x="260" y="283">Rate Limit</text></g>
+<g class="dg-node" data-id="layers"><rect class="dg-box" x="464" y="48" width="248" height="56"/><text class="dg-name" x="476" y="71">Controller, Service, Mapper</text><text class="dg-sub" x="476" y="91">요청과 응답, 업무 규칙, SQL</text></g>
+<g class="dg-node" data-id="domains"><rect class="dg-box" x="464" y="144" width="248" height="112"/><text class="dg-name" x="476" y="167">도메인 패키지</text><text class="dg-sub" x="476" y="187">인증, 회원, 그룹, 초대</text><text class="dg-sub" x="476" y="206">미션, 제출, 피드</text><text class="dg-sub" x="476" y="225">댓글, 반응, 콕찌르기, 알림</text><text class="dg-sub" x="476" y="244">달력, 인사이트, 배지, 마스코트</text></g>
+<g class="dg-node" data-id="common"><rect class="dg-box" x="464" y="296" width="248" height="96"/><text class="dg-name" x="476" y="319">공통 모듈</text><text class="dg-sub" x="476" y="339">파일 저장 (로컬, S3)</text><text class="dg-sub" x="476" y="358">커밋 후 이벤트 비동기 처리</text><text class="dg-sub" x="476" y="377">공통 예외 처리</text></g>
+<g class="dg-node" data-id="jobs"><rect class="dg-box" x="464" y="408" width="248" height="96"/><text class="dg-name" x="476" y="431">자동 작업</text><text class="dg-sub" x="476" y="451">매분 미션 발행, 마감</text><text class="dg-sub" x="476" y="470">매월 1일 인사이트 생성</text><text class="dg-sub" x="476" y="489">매일 03:30 배지 점검</text></g>
+<g class="dg-node" data-id="fallback"><rect class="dg-box" x="464" y="536" width="248" height="40"/><text class="dg-name" x="476" y="559">실패하면 기본 미션으로 대체</text></g>
+<g class="dg-node" data-id="mysql"><rect class="dg-box" x="784" y="48" width="152" height="80"/><text class="dg-name" x="796" y="71">MySQL (RDS)</text><text class="dg-sub" x="796" y="91">Flyway</text><text class="dg-sub" x="796" y="110">로컬은 MariaDB</text></g>
+<g class="dg-node" data-id="s3"><rect class="dg-box" x="784" y="176" width="152" height="80"/><text class="dg-name" x="796" y="199">Amazon S3</text><text class="dg-sub" x="796" y="219">비공개 버킷</text><text class="dg-sub" x="796" y="238">presigned URL</text></g>
+<g class="dg-node" data-id="vision"><rect class="dg-box" x="784" y="304" width="152" height="56"/><text class="dg-name" x="796" y="327">비전 AI 서비스</text><text class="dg-sub" x="796" y="347">Lambda, ONNX</text></g>
+<g class="dg-node" data-id="bedrock"><rect class="dg-box" x="784" y="424" width="152" height="56"/><text class="dg-name" x="796" y="447">Amazon Bedrock</text><text class="dg-sub" x="796" y="467">LLM 미션 생성</text></g>
+<text class="dg-label" x="20" y="30">클라이언트</text>
+<text class="dg-label" x="244" y="30">보안, 연결</text>
+<text class="dg-label" x="460" y="30">애플리케이션 (Spring Boot)</text>
+<text class="dg-label" x="780" y="30">데이터, 외부</text>
+</svg>
