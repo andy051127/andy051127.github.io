@@ -31,43 +31,98 @@
 </section>
 
 <main class="container">
-  <section class="section section--main grid" id="about" aria-labelledby="about-title">
-    <div class="grid__rail">
-      <h2 class="section__title" id="about-title">소개</h2>
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="about__profile">
       <img class="about__photo" src="images/profile-gray.jpg" alt="김찬희 프로필 사진" width="596" height="745">
-    </div>
-    <div class="section__body grid__main stack--loose stack">
-      <!-- 소개글 자리: <p class="t-lead">...</p> -->
-      <div>
-        <h3 class="about__title">기술 스택</h3>
-        <dl class="kv kv--label-key kv--key-l kv--wide">
-          <dt class="kv__key">Backend</dt><dd class="kv__value">Java, Spring Boot, Spring Security, JWT, MyBatis, JdbcTemplate, WebSocket/STOMP, Python, FastAPI</dd>
-          <dt class="kv__key">Cloud, Infra</dt><dd class="kv__value">AWS Lambda, API Gateway, S3, EC2, RDS, CloudFront, Terraform</dd>
-          <dt class="kv__key">Database</dt><dd class="kv__value">MySQL, MariaDB, PostgreSQL, PostGIS, DynamoDB, Flyway</dd>
-          <dt class="kv__key">AI</dt><dd class="kv__value">LLM API, Tool use, Spring AI, CLIP, ONNX Runtime, MediaPipe, TFLite</dd>
-          <dt class="kv__key">DevOps, Tools</dt><dd class="kv__value">GitHub Actions, Testcontainers, Docker, Claude Code, Codex, ORCA</dd>
-        </dl>
-      </div>
-      <div class="about__pair">
+      <div class="about__who">
         <div>
-          <h3 class="about__title">활동내역</h3>
-          <ul class="dated-list">
-            <li class="dated-list__item"><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">2026.10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></li>
-            <li class="dated-list__item"><span class="dated-list__title">2026 관광데이터 활용 공모전 본선 진출</span><span class="dated-list__desc">2026.07, Ridely</span></li>
-            <li class="dated-list__item"><span class="dated-list__title">신구대학교 컴퓨터소프트웨어과 입학</span><span class="dated-list__desc">2024.03</span></li>
-          </ul>
+          <h2 class="about__name" id="about-title">김찬희</h2>
+          <ul class="about__roles"><li>Backend Developer</li><li>Cloud Engineer</li><li>AI/AX Engineer</li></ul>
         </div>
+        <div class="about__links"><a href="https://github.com/andy051127">GitHub</a><a href="mailto:andy051127@gmail.com">Email</a></div>
+      </div>
+    </div>
+    <div>
+      <p class="about__greeting">설계부터 배포까지,<br>서버 제작과 운영까지.</p>
+      <p class="about__text">저는 김찬희 입니다. 여러가지 도구를 사용해 데이터베이스/서버를 설계하고 클라우드 서비스를 통해 운영까지 합니다.</p>
+    </div>
+  </section>
+
+  <section class="section section--main grid" id="stack" aria-labelledby="stack-title">
+    <h2 class="section__title grid__rail" id="stack-title">기술 스택</h2>
+    <div class="section__body grid__main">
+      <div class="tech__group">
+        <h3 class="tech__label">Backend</h3>
         <div>
-          <h3 class="about__title">자격증</h3>
-          <ul class="dated-list dated-list--date-end">
-            <li class="dated-list__item"><div><span class="dated-list__title">AWS Certified AI Practitioner (AIF&#8209;C01)</span><span class="dated-list__desc">Amazon Web Services</span></div><span class="dated-list__date"><span>취득</span><span>2026.07</span></span></li>
-            <li class="dated-list__item"><div><span class="dated-list__title">리눅스마스터 2급</span><span class="dated-list__desc">KAIT</span></div><span class="dated-list__date"><span>1차 합격</span><span>2차 2027.01 예정</span></span></li>
-            <li class="dated-list__item"><div><span class="dated-list__title">SQLD</span><span class="dated-list__desc">K-DATA</span></div><span class="dated-list__date"><span>준비 중</span><span>2027.02 예정</span></span></li>
-          </ul>
+          <ul class="tech__names"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MyBatis</li><li>JdbcTemplate</li><li>WebSocket/STOMP</li><li>Python</li><li>FastAPI</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="images/logos/openjdk.svg" alt="" width="24" height="24"><img src="images/logos/springboot.svg" alt="" width="24" height="24"><img src="images/logos/springsecurity.svg" alt="" width="24" height="24"><img src="images/logos/jsonwebtokens.svg" alt="" width="24" height="24"><img src="images/logos/python.svg" alt="" width="24" height="24"><img src="images/logos/fastapi.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">Cloud, Infra</h3>
+        <div>
+          <ul class="tech__names"><li>AWS Lambda</li><li>API Gateway</li><li>S3</li><li>EC2</li><li>RDS</li><li>CloudFront</li><li>Terraform</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="images/logos/awslambda.svg" alt="" width="24" height="24"><img src="images/logos/amazonapigateway.svg" alt="" width="24" height="24"><img src="images/logos/amazons3.svg" alt="" width="24" height="24"><img src="images/logos/amazonec2.svg" alt="" width="24" height="24"><img src="images/logos/amazonrds.svg" alt="" width="24" height="24"><img src="images/logos/terraform.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">Database</h3>
+        <div>
+          <ul class="tech__names"><li>MySQL</li><li>MariaDB</li><li>PostgreSQL</li><li>PostGIS</li><li>DynamoDB</li><li>Flyway</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="images/logos/mysql.svg" alt="" width="24" height="24"><img src="images/logos/mariadb.svg" alt="" width="24" height="24"><img src="images/logos/postgresql.svg" alt="" width="24" height="24"><img src="images/logos/amazondynamodb.svg" alt="" width="24" height="24"><img src="images/logos/flyway.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">AI</h3>
+        <div>
+          <ul class="tech__names"><li>LLM API</li><li>Tool use</li><li>Spring AI</li><li>CLIP</li><li>ONNX Runtime</li><li>MediaPipe</li><li>TFLite</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="images/logos/spring.svg" alt="" width="24" height="24"><img src="images/logos/onnx.svg" alt="" width="24" height="24"><img src="images/logos/mediapipe.svg" alt="" width="24" height="24"><img src="images/logos/tensorflow.svg" alt="" width="24" height="24"></div>
+        </div>
+      </div>
+      <div class="tech__group">
+        <h3 class="tech__label">DevOps, Tools</h3>
+        <div>
+          <ul class="tech__names"><li>GitHub Actions</li><li>Testcontainers</li><li>Docker</li><li>Claude Code</li><li>Codex</li><li>ORCA</li></ul>
+          <div class="tech__logos" aria-hidden="true"><img src="images/logos/githubactions.svg" alt="" width="24" height="24"><img src="images/logos/docker.svg" alt="" width="24" height="24"><img src="images/logos/claudecode.svg" alt="" width="24" height="24"><img src="images/logos/openai.svg" alt="" width="24" height="24"></div>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="section records">
+    <section class="section--main" id="history" aria-labelledby="history-title">
+      <h2 class="section__title" id="history-title">활동 내역</h2>
+      <!-- 활동 추가: 연도 묶음(history__group) 안에 최신순으로 li를 넣는다 -->
+      <div class="history">
+        <div class="history__list" tabindex="0" role="region" aria-labelledby="history-title">
+          <div class="history__group">
+            <h3 class="history__year">2026</h3>
+            <ul class="dated-list">
+              <li class="dated-list__item"><span class="dated-list__date">11월</span><div><span class="dated-list__title">KAICTS 학술대회 논문, 발표</span><span class="dated-list__desc">HA`WE를 주제로 논문 제출, 발표 대본 작성</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">10월</span><div><span class="dated-list__title">Pik-Cha! 학교 EXPO 운영</span><span class="dated-list__desc">10.21 ~ 10.23, DSLR 포토부스와 웨이팅 시스템 현장 운영</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">9월</span><div><span class="dated-list__title">HA`WE 개발 시작</span><span class="dated-list__desc">팀 Sapphire Developers (4인)</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">7월</span><div><span class="dated-list__title">2026 관광데이터 활용 공모전 본선 진출</span><span class="dated-list__desc">Ridely</span></div></li>
+              <li class="dated-list__item"><span class="dated-list__date">5월</span><div><span class="dated-list__title">Watchman 개발 시작</span><span class="dated-list__desc">팀 Smokers (3인), 캡스톤</span></div></li>
+            </ul>
+          </div>
+          <div class="history__group">
+            <h3 class="history__year">2024</h3>
+            <ul class="dated-list">
+              <li class="dated-list__item"><span class="dated-list__date">3월</span><div><span class="dated-list__title">신구대학교 컴퓨터소프트웨어과 입학</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section--main" id="certifications" aria-labelledby="cert-title">
+      <h2 class="section__title" id="cert-title">자격증</h2>
+      <ul class="dated-list">
+        <li class="dated-list__item"><span class="dated-list__title">AWS Certified AI Practitioner (AIF&#8209;C01)</span><span class="dated-list__desc">Amazon Web Services</span><span class="dated-list__date">2026.07 취득</span></li>
+        <li class="dated-list__item"><span class="dated-list__title">리눅스마스터 2급</span><span class="dated-list__desc">KAIT</span><span class="dated-list__date">1차 합격, 2차 2027.01 예정</span></li>
+        <li class="dated-list__item"><span class="dated-list__title">SQLD</span><span class="dated-list__desc">K-DATA</span><span class="dated-list__date">준비 중, 2027.02 예정</span></li>
+      </ul>
+    </section>
+  </div>
 
   <section class="section section--main grid" id="projects" aria-labelledby="projects-title">
     <h2 class="section__title grid__rail" id="projects-title">프로젝트</h2>

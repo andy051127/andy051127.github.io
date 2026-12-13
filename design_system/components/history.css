@@ -1,0 +1,52 @@
+/* 17. history: 활동 내역(따로 스크롤)과 자격증을 나란히 */
+.records {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-records-side);
+  gap: var(--space-7) var(--space-8);
+}
+.records .section__title { margin-bottom: var(--space-5); }
+
+.history { position: relative; padding-right: var(--space-5); }
+.history__list { position: relative; max-height: var(--size-history); overflow-y: auto; }
+.history__list:focus-visible { outline: var(--focus-ring) solid var(--color-ink); outline-offset: var(--space-2); }
+.history__group {
+  display: grid;
+  grid-template-columns: var(--size-history-year) minmax(0, 1fr);
+  align-items: start;
+}
+.history__group + .history__group { margin-top: var(--space-5); }
+/* 지금 보고 있는 연도는 목록 위쪽에 남는다 */
+.history__year {
+  position: sticky;
+  top: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h2);
+  font-variant-numeric: tabular-nums;
+}
+.history .dated-list__item { display: grid; grid-template-columns: var(--size-key-s) minmax(0, 1fr); align-items: baseline; }
+
+/* 치수선 모양 스크롤 막대 (site.js가 붙인다). 없으면 브라우저 기본 막대가 보인다 */
+.history.has-rule .history__list { scrollbar-width: none; }
+.history.has-rule .history__list::-webkit-scrollbar { display: none; }
+.history__rule { position: absolute; inset: 0 0 0 auto; width: var(--size-touch); cursor: pointer; touch-action: none; }
+.history__rule::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: var(--line-thin); }
+.history__thumb { position: absolute; left: 50%; border-left: var(--line-edge); }
+.history__thumb::before, .history__thumb::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-2) * -1);
+  width: var(--space-3);
+  border-top: var(--line-edge);
+  transform: rotate(-45deg);
+}
+.history__thumb::before { top: 0; }
+.history__thumb::after { bottom: 0; }
+
+@media (max-width: 1024px) {
+  .records { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .history__year { font-size: var(--fs-h3); }
+  .history .dated-list__item { grid-template-columns: minmax(0, 1fr); }
+}

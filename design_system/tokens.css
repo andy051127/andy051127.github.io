@@ -14,6 +14,7 @@
 
   /* 글자 크기 (4장) */
   --fs-display: 56px;
+  --fs-greeting: 44px; /* 소개 인사 */
   --fs-h2: 36px;
   --fs-h3: 26px;
   --fs-lead: 21px;
@@ -77,7 +78,11 @@
   --motion-fade: 0.3s ease;
 
   /* 부품 크기 (7장, 9장) */
-  --size-photo: 160px;        /* 소개 사진 폭 */
+  --size-photo: 200px;        /* 소개 사진 폭 */
+  --size-logo: 26px;          /* 기술 로고 */
+  --size-history: 360px;      /* 활동 내역 칸 높이 */
+  --size-history-year: 120px;
+  --size-records-side: 320px; /* 자격증 열 폭 */
   --size-header: 72px;        /* 상단 메뉴 높이. 첫 화면이 나머지를 채운다 */
   --size-header-stuck: 72px;  /* 스크롤해도 화면에 남는 높이 */
   --size-banner-min: 480px;
@@ -90,10 +95,16 @@
   --size-stat: 220px;
 }
 
+/* 1024px 이하: 소개 인사 */
+@media (max-width: 1024px) {
+  :root { --fs-greeting: 36px; }
+}
+
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
 @media (max-width: 640px) {
   :root {
     --fs-display: 36px;
+    --fs-greeting: 28px;
     --fs-h2: 28px;
     --fs-h3: 22px;
     --fs-lead: 19px;
@@ -101,6 +112,8 @@
     --layout-section: var(--space-7);
     --layout-section-compact: var(--space-6);
     --layout-feature-bottom: var(--space-5);
+    --size-photo: 140px;
+    --size-history-year: 72px;
     --size-header: 96px; /* 로고 줄 + 메뉴 줄 */
     --size-header-stuck: 56px;
   }

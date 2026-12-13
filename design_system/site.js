@@ -37,6 +37,34 @@ if (header && banner) {
   update();
 }
 
+// 활동 내역: 기본 스크롤 막대 대신 치수선 모양 막대를 붙인다. 누르거나 끌면 그 위치로 간다.
+document.querySelectorAll('.history').forEach(box => {
+  const list = box.querySelector('.history__list');
+  const rule = document.createElement('div'), thumb = document.createElement('div');
+  rule.className = 'history__rule';
+  thumb.className = 'history__thumb';
+  rule.setAttribute('aria-hidden', 'true');
+  rule.append(thumb);
+  box.append(rule);
+  box.classList.add('has-rule');
+
+  const update = () => {
+    const all = list.scrollHeight;
+    rule.hidden = all <= list.clientHeight;
+    thumb.style.height = `${list.clientHeight / all * 100}%`;
+    thumb.style.top = `${list.scrollTop / all * 100}%`;
+  };
+  const jump = event => {
+    const { top, height } = rule.getBoundingClientRect();
+    list.scrollTop = (event.clientY - top) / height * list.scrollHeight - list.clientHeight / 2;
+  };
+  list.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(list);
+  rule.addEventListener('pointerdown', event => { rule.setPointerCapture(event.pointerId); jump(event); });
+  rule.addEventListener('pointermove', event => { if (rule.hasPointerCapture(event.pointerId)) jump(event); });
+  update();
+});
+
 // 복사: data-copy가 있는 요소 뒤에 "복사" 버튼을 붙인다. 누르면 값을 복사하고
 // 버튼 옆에 결과("복사됨")를 1.5초 동안 반전으로 보여 준다.
 document.querySelectorAll('[data-copy]').forEach(el => {

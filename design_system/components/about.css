@@ -1,12 +1,27 @@
-/* 15. about: 소개. 왼쪽 열에 제목과 사진, 오른쪽 열에 소개글, 기술 스택, 활동내역과 자격증 */
-.about__photo { width: var(--size-photo); margin-top: var(--space-4); filter: url(#duotone); }
-.about__title { font-size: var(--fs-title); line-height: var(--lh-snug); margin-bottom: var(--space-3); }
-.about__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
-.about__pair .dated-list__item:first-child { padding-top: 0; }
+/* 15. about: 소개. 왼쪽에 사진, 이름, 직무, 링크. 오른쪽에 인사와 소개글 */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.about__profile { display: flex; gap: var(--space-4); }
+.about__photo { flex: none; width: var(--size-photo); filter: url(#duotone); }
+/* 이름은 사진 윗선, 링크는 사진 아랫선에 맞춘다 */
+.about__who { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); }
+.about__name { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-h3); }
+.about__roles { list-style: none; padding: 0; margin-top: var(--space-1); font-size: var(--fs-meta); color: var(--color-ink-2); }
+.about__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); font-size: var(--fs-meta); }
+.about__links a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
+.about__greeting {
+  max-width: none;
+  font-size: var(--fs-greeting);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+}
+.about__text { margin-top: var(--space-4); }
 
 @media (max-width: 1024px) {
-  .about__photo { margin: 0 0 var(--space-6); }
-}
-@media (max-width: 640px) {
-  .about__pair { grid-template-columns: minmax(0, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 }

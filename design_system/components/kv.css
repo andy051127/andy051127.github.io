@@ -7,10 +7,8 @@
   align-items: baseline;
   max-width: var(--layout-measure);
 }
-.kv--wide { max-width: none; }
 .kv--key-s { --key-w: var(--size-key-s); }
 .kv--key-m { --key-w: var(--size-key-m); }
-.kv--key-l { --key-w: var(--size-key-l); }
 .kv--key-xl { --key-w: var(--size-key-xl); }
 
 .kv__key { font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }

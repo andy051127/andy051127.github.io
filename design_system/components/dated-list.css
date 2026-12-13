@@ -1,28 +1,5 @@
-/* 7. dated-list: 활동내역, 자격증 (날짜 오른쪽) */
+/* 7. dated-list: 활동 내역, 자격증. 제목, 설명, 날짜 */
 .dated-list { list-style: none; padding: 0; }
-.dated-list__item { padding-block: var(--space-3); }
+.dated-list__item + .dated-list__item { margin-top: var(--space-4); }
 .dated-list__title { display: block; font-size: var(--fs-title); font-weight: 500; line-height: var(--lh-snug); }
-.dated-list__desc { display: block; margin-top: var(--space-1); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
-.dated-list__date {
-  font-family: var(--font-label);
-  font-size: var(--fs-label-sm);
-  line-height: var(--lh-body);
-  color: var(--color-ink-2);
-}
-
-/* 날짜 오른쪽: 상태와 날짜 두 줄 */
-.dated-list--date-end .dated-list__item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-4);
-  align-items: start;
-}
-.dated-list--date-end .dated-list__date { text-align: right; }
-.dated-list--date-end .dated-list__date > span { display: block; }
-
-@media (max-width: 640px) {
-  .dated-list--date-end .dated-list__item { grid-template-columns: minmax(0, 1fr); }
-  .dated-list--date-end .dated-list__date { text-align: left; margin-top: var(--space-1); }
-  .dated-list--date-end .dated-list__date > span { display: inline; }
-  .dated-list--date-end .dated-list__date > span + span::before { content: ", "; }
-}
+.dated-list__desc, .dated-list__date { display: block; font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }

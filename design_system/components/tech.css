@@ -1,0 +1,16 @@
+/* 16. tech: 기술 스택. 분류 | 기술 이름 한 줄, 그 아래 로고 한 줄 */
+.tech__group {
+  display: grid;
+  grid-template-columns: var(--size-key-l) minmax(0, 1fr);
+  column-gap: var(--space-4);
+}
+.tech__group + .tech__group { margin-top: var(--space-6); }
+.tech__label { font-size: var(--fs-body); line-height: var(--lh-body); }
+.tech__names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
+.tech__logos { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+.tech__logos img { width: var(--size-logo); height: var(--size-logo); }
+
+@media (max-width: 640px) {
+  .tech__group { grid-template-columns: minmax(0, 1fr); }
+  .tech__group + .tech__group { margin-top: var(--space-5); }
+}
