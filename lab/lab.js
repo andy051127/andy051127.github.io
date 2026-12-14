@@ -13,15 +13,24 @@ const LIST = [
   [4, '프로젝트 투시', '#projects', '아래에서 A와 B를 바꿔 가며 스크롤해 보세요.'],
   [5, '공정표', '#history', '연도나 눈금자를 누르면 그 시기로 이동합니다.'],
   [6, '조립 순서', '#workflow', '단계를 눌러 보세요. 문서는 움직이지 않고 내용만 바뀝니다.'],
+  [8, '스택과 활동 나란히', '#stack', '기술 스택을 줄여 왼쪽에, 활동 내역을 오른쪽에 둡니다. 켜면 3번 배선도는 들어갈 자리가 없어 꺼집니다.'],
 ];
 // 스크롤 때문에 요소가 마우스 밑으로 지나간 것과, 사람이 마우스를 움직인 것을 구분한다
 let sx = NaN, sy = NaN, moved = false;
 addEventListener('pointermove', e => { moved = !isNaN(sx) && (e.screenX !== sx || e.screenY !== sy); sx = e.screenX; sy = e.screenY; }, true);
 const q = new URLSearchParams(location.search), on = new Set(q.has('on') ? q.get('on').split(',').filter(Boolean).map(Number).filter(n => LIST.some(v => v[0] === n)) : LIST.map(v => v[0]));
 const four = q.get('four') === 'b' ? 'b' : 'a';
+if (on.has(8)) on.delete(3); // 3번 배선도와 8번은 같은 자리를 쓴다
 for (const n of on) document.body.classList.add(`on-${n}`);
 
 const run = {
+  // 8. 기술 스택을 줄여 왼쪽, 활동 내역을 오른쪽에 둔다. 자격증은 스택 아래로
+  8() {
+    const stack = $('#stack'), records = $('.records'), wrap = el('div', 'section p8'), left = el('div', 'p8__left');
+    stack.before(wrap); stack.classList.remove('section');
+    left.append(stack, $('#certifications')); wrap.append(left, $('#history')); records.remove();
+  },
+
   // 1. 지금 사진과 원본 사진. 올리면 렌즈, 누르면 누른 자리부터 점으로 번지며 전환
   1() {
     const img = $('.about__photo'), box = el('button', 'p1'), cv = el('canvas'), ctx = cv.getContext('2d'), color = new Image();
@@ -210,12 +219,13 @@ const run = {
 
 
 };
-for (const n of on) { try { run[n](); } catch (e) { console.error(`시안 ${n}`, e); throw e; } }
+for (const n of [...on].sort((a, b) => (b === 8) - (a === 8))) { try { run[n](); } catch (e) { console.error(`시안 ${n}`, e); throw e; } }
 
 // 패널
-const panel = el('details', 'lab', `<summary>시안 고르기 (${on.size}/5)</summary><ul>${LIST.map(([n, t, to]) => `<li><input type="checkbox" id="l${n}" value="${n}"${on.has(n) ? ' checked' : ''}><label for="l${n}">${n}. ${t}</label><button type="button" data-to="${to}" data-n="${n}">보기</button></li>`).join('')}</ul><fieldset><legend>4번 여는 방식</legend><label><input type="radio" name="four" value="a"${four === 'a' ? ' checked' : ''}> A 누르면</label><label><input type="radio" name="four" value="b"${four === 'b' ? ' checked' : ''}> B 머무르면</label></fieldset><p>보기를 누르면 그 자리로 이동합니다. 체크를 끄면 지금 사이트 모습으로 돌아갑니다.</p><div class="lab__all"><button type="button" data-all="1,3,4,5,6">모두 켜기</button><button type="button" data-all="">모두 끄기</button></div>`);
+const panel = el('details', 'lab', `<summary>시안 고르기 (${on.size}/${LIST.length})</summary><ul>${LIST.map(([n, t, to]) => `<li><input type="checkbox" id="l${n}" value="${n}"${on.has(n) ? ' checked' : ''}><label for="l${n}">${n}. ${t}</label><button type="button" data-to="${to}" data-n="${n}">보기</button></li>`).join('')}</ul><fieldset><legend>4번 여는 방식</legend><label><input type="radio" name="four" value="a"${four === 'a' ? ' checked' : ''}> A 누르면</label><label><input type="radio" name="four" value="b"${four === 'b' ? ' checked' : ''}> B 머무르면</label></fieldset><p>보기를 누르면 그 자리로 이동합니다. 체크를 끄면 지금 사이트 모습으로 돌아갑니다.</p><div class="lab__all"><button type="button" data-all="${LIST.map(v => v[0]).join(',')}">모두 켜기</button><button type="button" data-all="">모두 끄기</button></div>`);
 panel.open = innerWidth > 640; document.body.append(panel);
 const reload = v => { sessionStorage.y = scrollY; location.search = `?on=${v}&four=${$('[name=four]:checked', panel).value}`; };
+panel.addEventListener('change', e => { const x = { l3: 'l8', l8: 'l3' }[e.target.id]; if (x && e.target.checked) $('#' + x, panel).checked = false; });
 panel.addEventListener('change', () => reload($$('[type=checkbox]:checked', panel).map(i => i.value).join(',')));
 panel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

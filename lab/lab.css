@@ -117,3 +117,19 @@
 @media (max-width: 640px) { .p6 text { font-size: 22px; } .p6 text.sub { display: none; } .p6 .doc text { font-size: 17px; } .p6__steps li { flex-basis: 33%; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: 1ms !important; } }
+
+/* 8 스택과 활동 나란히: 왼쪽 기술 스택(로고 없이 분류 + 이름), 오른쪽 활동 내역이 왼쪽 높이에 맞춘다 */
+.p8 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7) var(--space-8); }
+.p8__left #certifications { margin-top: var(--space-7); }
+.p8 .tech__logos { display: none; }
+.p8 .tech__group { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+.p8 .tech__group + .tech__group { margin-top: var(--space-4); }
+.p8 .tech__label { font-size: var(--fs-meta); color: var(--color-ink-2); }
+.p8 .tech__names { column-gap: var(--space-3); }
+.p8 #history { display: flex; flex-direction: column; }
+.p8 .history { flex: 1 1 0; min-height: var(--size-history); display: flex; }
+.p8 .history__list { flex: 1; max-height: none; }
+@media (max-width: 1024px) {
+  .p8 { grid-template-columns: minmax(0, 1fr); }
+  .p8 .history { flex: none; height: var(--size-history); }
+}
