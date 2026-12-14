@@ -1,0 +1,46 @@
+/* 25. handoff: 워크플로 상세의 작업 순서. 도면지 위에서 문서가 역할 사이를 오간다 (handoff.js) */
+.handoff__sheet {
+  padding: var(--space-5);
+  background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
+}
+.handoff__sheet svg { display: block; width: 100%; height: auto; }
+.handoff__sheet text { font-size: var(--fs-meta); fill: var(--color-ink); text-anchor: middle; }
+.handoff__node rect { fill: var(--color-paper); stroke: var(--color-hover); stroke-width: 1; }
+.handoff__node.is-on rect { stroke: var(--color-ink); stroke-width: 2; }
+.handoff__node text { font-size: var(--fs-body); font-weight: 600; }
+.handoff__node .handoff__sub { font-size: var(--fs-micro); font-weight: 400; fill: var(--color-ink-2); }
+.handoff__rail { fill: none; stroke: var(--color-hover); stroke-width: 1; stroke-dasharray: 8 4 2 4; }
+.handoff__line, .handoff__head { fill: none; stroke: var(--color-ink); stroke-width: 2; }
+.handoff__doc path { fill: var(--color-ink); }
+.handoff__doc text { font-weight: 600; fill: var(--color-paper); }
+
+/* 단계 버튼: 위의 선이 지금 단계를 알린다 */
+.handoff__steps { list-style: none; display: flex; flex-wrap: wrap; margin: var(--space-4) 0 0; padding: 0; }
+.handoff__steps li { flex: 1 1 0; margin: 0; }
+.handoff__step {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-touch-lg);
+  border-top: 2px solid var(--color-rule);
+  font-size: var(--fs-body);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.handoff__step:hover { color: var(--color-ink); border-color: var(--color-ink-2); }
+.handoff__step[aria-current] { color: var(--color-ink); border-color: var(--color-ink); font-weight: 600; }
+.handoff__step:focus-visible { background: var(--color-ink); color: var(--color-paper); outline: var(--focus-ring) solid var(--color-ink); }
+
+/* 설명은 같은 자리에 겹쳐 두어, 단계를 바꿔도 아래 내용이 밀리지 않는다 */
+.handoff__notes { display: grid; margin-top: var(--space-2); }
+.handoff__note { grid-area: 1 / 1; visibility: hidden; }
+.handoff__note.is-on { visibility: visible; }
+.handoff__note strong { display: block; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .handoff__sheet { padding: var(--space-4) var(--space-3); }
+  .handoff__steps li { flex: 0 0 calc(100% / 3); }
+}

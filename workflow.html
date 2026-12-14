@@ -41,7 +41,7 @@
       </section>
       <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
         <h2 class="section__title" id="h-architecture">아키텍처</h2>
-        <div class="section__body"><ol class="flow" aria-label="역할 흐름"><li><div><span class="flow__name">Developer</span><span class="flow__desc">요구사항, 최종 승인</span></div></li><li><div><span class="flow__name">Claude Code</span><span class="flow__desc">탐색, 설계, 리뷰</span></div></li><li><div><span class="flow__name">.agent/</span><span class="flow__desc">plan, report, review</span></div></li><li><div><span class="flow__name">Codex</span><span class="flow__desc">구현, 테스트, 검증</span></div></li></ol><div class="stack--tight stack"><p class="t-label">작업 루프</p><ol class="flow" aria-label="작업 루프"><li><div><span class="flow__name">plan.md</span></div></li><li><div><span class="flow__name">구현</span></div></li><li><div><span class="flow__name">report.md</span></div></li><li><div><span class="flow__name">리뷰</span></div></li><li><div><span class="flow__name">review.md</span></div></li><li><div><span class="flow__name">재검증</span></div></li></ol></div><p class="t-meta">기능별 Git worktree 안에서 1:1로 협업한다.</p></div>
+        <div class="section__body"><div class="handoff"><ol class="flow" aria-label="역할 흐름"><li><div><span class="flow__name">Developer</span><span class="flow__desc">요구사항, 최종 승인</span></div></li><li><div><span class="flow__name">Claude Code</span><span class="flow__desc">탐색, 설계, 리뷰</span></div></li><li><div><span class="flow__name">.agent/</span><span class="flow__desc">plan, report, review</span></div></li><li><div><span class="flow__name">Codex</span><span class="flow__desc">구현, 테스트, 검증</span></div></li></ol><div class="stack--tight stack"><p class="t-label">작업 루프</p><ol class="flow" aria-label="작업 루프"><li><div><span class="flow__name">plan.md</span></div></li><li><div><span class="flow__name">구현</span></div></li><li><div><span class="flow__name">report.md</span></div></li><li><div><span class="flow__name">리뷰</span></div></li><li><div><span class="flow__name">review.md</span></div></li><li><div><span class="flow__name">재검증</span></div></li></ol></div></div><p class="t-meta">기능별 Git worktree 안에서 1:1로 협업한다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
         <h2 class="section__title" id="h-design">핵심 설계</h2>
@@ -63,6 +63,7 @@
     </ul>
   </div>
 </footer>
+<script src="design_system/handoff.js" defer></script>
 <script src="design_system/site.js" defer></script>
 </body>
 </html>
