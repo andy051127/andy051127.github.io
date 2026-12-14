@@ -121,7 +121,7 @@
     --layout-feature-bottom: var(--space-5);
     --size-photo: 140px;
     --size-section-banner: 190px;
-    --size-preview: 440px; /* 세로로 흐르는 구조도가 들어가게 더 높게 */
+    --size-preview: 560px; /* 폰 화면 두 줄과 세로로 흐르는 구조도가 들어가게 더 높게 */
     --size-history-year: 72px;
     --size-header: 96px; /* 로고 줄 + 메뉴 줄 */
     --size-header-stuck: 56px;
