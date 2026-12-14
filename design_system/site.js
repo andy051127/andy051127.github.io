@@ -77,3 +77,24 @@ document.querySelectorAll('.history').forEach(box => {
   rule.addEventListener('pointermove', event => { if (rule.hasPointerCapture(event.pointerId)) jump(event); });
   update();
 });
+
+// 복사: data-copy가 있는 링크를 누르면 메일 앱을 여는 대신 값을 복사하고,
+// 링크 아래에 "복사됨"을 반전으로 1.5초 보여 준다. 스크립트가 없으면 원래 링크(mailto)로 동작한다.
+document.querySelectorAll('a[data-copy]').forEach(link => {
+  const status = document.createElement('span');
+  status.className = 'copy-status';
+  status.setAttribute('role', 'status');
+  link.classList.add('has-copy');
+  link.title = '눌러서 주소 복사';
+  link.append(status);
+
+  let timer = 0;
+  link.addEventListener('click', async event => {
+    event.preventDefault();
+    let ok = true;
+    try { await navigator.clipboard.writeText(link.dataset.copy); } catch { ok = false; }
+    status.textContent = ok ? '복사됨' : '복사하지 못함';
+    clearTimeout(timer);
+    timer = setTimeout(() => { status.textContent = ''; }, 1500);
+  });
+});
