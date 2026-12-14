@@ -106,9 +106,11 @@
       // 목록 자리에 들어오면 선이 맨 오른쪽까지 가서 목록을 드러낸다. 가리킨 화면으로 넘어간다
       if (e.pointerType === 'mouse' && inside(list, e)) {
         const n = steps.findIndex(b => inside(b, e));
-        if (n >= 0) pick(n); else reveal();
+        reveal();
+        aim(n);
         return;
       }
+      aim(-1);
       move(at(e));
     });
     // 터치: 칸을 누른 채 옆으로 끌면 선이 따라온다 (세로 스크롤은 그대로)
@@ -119,18 +121,28 @@
       e.preventDefault(); move(clamp(cut + d, 0, 100));
     });
 
-    // 목록: 고른 화면이 앱처럼 옆으로 밀려 들어온다. 세로선은 맨 오른쪽으로 비켜 준다
+    // 목록: 고른 화면으로 제자리에서 바뀐다. 세로선은 맨 오른쪽으로 비켜 준다
     const shots = [...panel.querySelectorAll('.preview__screen img')], steps = [...panel.querySelectorAll('.preview__step')];
     let now = -1;
     const show = n => {
       if (n !== now) {
         now = n;
-        shots.forEach((img, i) => { img.className = i < n ? 'is-before' : i > n ? 'is-after' : ''; });
+        shots.forEach((img, i) => { img.classList.toggle('is-on', i === n); });
         steps.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       }
     };
     const reveal = () => move(spot('--open'));
-    const pick = n => { show(n); reveal(); };
+    const pick = n => { aim(-1); show(n); reveal(); };
+    // 마우스는 한 항목에 0.12초 머물고 세로선도 멈춘 다음에 바꾼다. 훑고 지나가면 바뀌지 않는다
+    let aimed = -1, timer = 0;
+    const settle = () => { if (Math.abs(cut - spot('--open')) > .5) timer = setTimeout(settle, 40); else show(aimed); };
+    const aim = n => {
+      if (n === aimed) return;
+      aimed = n;
+      clearTimeout(timer);
+      if (n >= 0) timer = setTimeout(settle, 120);
+    };
+    sheet.addEventListener('pointerleave', () => aim(-1));
     steps.forEach((b, n) => {
       b.addEventListener('focus', reveal);
       b.addEventListener('click', () => pick(n));

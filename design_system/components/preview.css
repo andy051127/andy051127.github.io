@@ -76,17 +76,18 @@
 .preview__steps { position: absolute; inset: 0 0 0 auto; width: var(--size-preview-steps); display: grid; align-content: center; list-style: none; margin: 0; padding: 0 var(--space-4); cursor: default; }
 .preview__steps > li { margin: 0; }
 .preview__step { all: unset; box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: var(--size-touch-lg); padding-block: var(--space-2); cursor: pointer; font-size: var(--fs-body); color: var(--color-ink-2); }
+.preview__step:hover { color: var(--color-ink); }
 .preview__step[aria-current] { color: var(--color-ink); font-weight: 600; }
 .preview__step:focus-visible { background: var(--color-ink); color: var(--color-paper); outline: var(--focus-ring) solid var(--color-ink); }
 
-/* 화면 한 장: 종이 위에 놓인 듯 둥근 모서리와 그림자. 틀은 그대로 있고 안에서 화면만 밀려 들어온다 */
+/* 화면 한 장: 종이 위에 놓인 듯 둥근 모서리와 그림자. 틀은 그대로 있고 안에서 화면만 제자리에서 바뀐다 */
 .preview__shot { position: absolute; inset: 0; background: var(--color-band); clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
 .preview__screen { position: relative; flex: none; overflow: hidden; background: var(--color-paper); box-shadow: var(--shadow-screen); }
 .preview__screen--phone { height: 85%; aspect-ratio: 303 / 622; border-radius: var(--radius-screen); }
 .preview__screen--wide { width: 480px; aspect-ratio: 8 / 5; border-radius: var(--radius-screen-wide); }
-.preview__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--motion-slide), filter var(--motion-slide); }
-.preview__screen img.is-before { transform: translateX(-28%); filter: brightness(.88); }
-.preview__screen img.is-after { transform: translateX(100%); }
+.preview__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 0s var(--motion-swap); }
+/* 새 화면이 앞 화면 위에 겹쳐 나타나고, 앞 화면은 다 덮인 뒤에 사라진다 */
+.preview__screen img.is-on { z-index: 1; opacity: 1; transition: opacity var(--motion-swap) linear; }
 
 /* 세로선과 가운데 손잡이 */
 .preview__line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--color-ink); pointer-events: none; }
@@ -131,4 +132,4 @@
   .preview__head { display: contents; }
   .preview__cta { order: 1; margin-top: var(--space-3); justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .preview__screen img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .preview__screen img, .preview__screen img.is-on { transition: none; } }
