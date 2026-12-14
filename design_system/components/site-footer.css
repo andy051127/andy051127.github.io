@@ -1,4 +1,4 @@
-/* 18. site-footer: 모든 페이지 맨 아래. 종이색 바탕, 내용 폭의 옅은 윗선, 높이와 글자는 상단 메뉴와 같다 */
+/* 18. site-footer: 메인, 워크플로 페이지 맨 아래. 종이색 바탕, 내용 폭의 옅은 윗선, 높이와 글자는 상단 메뉴와 같다 */
 .site-footer { background: var(--color-paper); }
 .site-footer__inner {
   display: flex;

@@ -1,17 +1,22 @@
-/* 21. pager: 프로젝트 상세 페이지 하단 바. 읽는 동안 화면 아래에 붙어 있다가 푸터 앞에서 멈춘다 */
+/* 21. pager: 프로젝트 상세 페이지 하단 바. 읽는 동안 화면 아래에 붙어 있다. 이 페이지에는 푸터를 두지 않는다 */
 .pager {
   position: sticky;
   bottom: 0;
   z-index: 1;
   background: var(--color-paper);
-  border-top: var(--line-thin); /* 뒤로 지나가는 본문과 나눈다 */
 }
-.pager__inner { display: flex; justify-content: space-between; gap: var(--space-3); }
+.pager__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* 윗선은 푸터와 같이 내용 폭만큼 */
+  background: linear-gradient(var(--color-rule), var(--color-rule)) top center / calc(100% - var(--layout-pad) * 2) 1px no-repeat;
+}
 .pager__link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--size-pager);
+  min-height: var(--size-header-stuck); /* 화면 위에 붙은 상단 메뉴와 같은 높이 */
   font-size: var(--fs-body);
   text-decoration: none;
   white-space: nowrap;
@@ -26,6 +31,6 @@
 }
 .pager__link:focus-visible .pager__label { color: inherit; }
 /* 키보드로 옮겨 간 곳이 바에 가리지 않게 */
-html:has(.pager) { scroll-padding-bottom: calc(var(--size-pager) + var(--space-3)); }
+html:has(.pager) { scroll-padding-bottom: calc(var(--size-header-stuck) + var(--space-3)); }
 
 @media (max-width: 640px) { .pager__more { display: none; } }
