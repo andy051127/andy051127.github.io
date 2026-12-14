@@ -48,7 +48,7 @@ if (header) {
   update();
 }
 
-// 활동 내역: 기본 스크롤 막대 대신 치수선 모양 막대를 붙인다. 누르거나 끌면 그 위치로 간다.
+// 활동 내역: 기본 스크롤 막대 대신 얇은 막대를 붙인다. 손잡이를 끌거나 빈 곳을 누르면 그 위치로 간다.
 document.querySelectorAll('.history').forEach(box => {
   const list = box.querySelector('.history__list');
   const rule = document.createElement('div'), thumb = document.createElement('div');
@@ -67,14 +67,22 @@ document.querySelectorAll('.history').forEach(box => {
     // 아래에 더 읽을 내용이 남아 있으면 아래 끝을 흐리게 덮는다
     box.classList.toggle('has-more', list.scrollTop + list.clientHeight < all - 2);
   };
-  const jump = event => {
+  // 손잡이를 잡으면 잡은 지점을 유지하고, 빈 곳을 누르면 손잡이 가운데가 그 자리로 온다
+  let grab = 0;
+  const drag = event => {
     const { top, height } = rule.getBoundingClientRect();
-    list.scrollTop = (event.clientY - top) / height * list.scrollHeight - list.clientHeight / 2;
+    list.scrollTop = (event.clientY - top - grab) / height * list.scrollHeight;
   };
   list.addEventListener('scroll', update, { passive: true });
   new ResizeObserver(update).observe(list);
-  rule.addEventListener('pointerdown', event => { rule.setPointerCapture(event.pointerId); jump(event); });
-  rule.addEventListener('pointermove', event => { if (rule.hasPointerCapture(event.pointerId)) jump(event); });
+  rule.addEventListener('pointerdown', event => {
+    event.preventDefault(); // 끄는 동안 글자가 선택되지 않게
+    const { top, height } = thumb.getBoundingClientRect();
+    grab = thumb.contains(event.target) ? event.clientY - top : height / 2;
+    rule.setPointerCapture(event.pointerId);
+    drag(event);
+  });
+  rule.addEventListener('pointermove', event => { if (rule.hasPointerCapture(event.pointerId)) drag(event); });
   update();
 });
 

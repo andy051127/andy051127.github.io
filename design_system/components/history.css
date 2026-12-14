@@ -45,22 +45,24 @@
 }
 .history.has-more::after { opacity: 1; }
 
-/* 치수선 모양 스크롤 막대 (site.js가 붙인다). 없으면 브라우저 기본 막대가 보인다 */
+/* 스크롤 막대: 옅은 길 위에 진한 손잡이 (site.js가 붙인다). 없으면 브라우저 기본 막대가 보인다 */
 .history.has-rule .history__list { scrollbar-width: none; }
 .history.has-rule .history__list::-webkit-scrollbar { display: none; }
+/* 보이는 폭은 4px, 누를 수 있는 폭은 --size-touch */
 .history__rule { position: absolute; inset: 0 0 0 auto; width: var(--size-touch); cursor: pointer; touch-action: none; }
-.history__rule::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: var(--line-thin); }
-.history__thumb { position: absolute; left: 50%; border-left: var(--line-edge); }
-.history__thumb::before, .history__thumb::after {
+.history__rule::before, .history__thumb::before {
   content: "";
   position: absolute;
-  left: calc(var(--space-2) * -1);
-  width: var(--space-3);
-  border-top: var(--line-edge);
-  transform: rotate(-45deg);
+  inset: 0 calc(50% - var(--space-1) / 2);
+  background: var(--color-rule);
 }
-.history__thumb::before { top: 0; }
-.history__thumb::after { bottom: 0; }
+.history__thumb { position: absolute; inset: 0 0 auto; }
+.history__thumb::before { background: var(--color-hover); }
+/* 마우스를 올리거나 끄는 동안 손잡이가 진하고 굵어진다 */
+.history__rule:hover .history__thumb::before, .history__rule:active .history__thumb::before {
+  inset: 0 calc(50% - var(--space-2) / 2);
+  background: var(--color-ink);
+}
 
 @media (max-width: 1024px) {
   .records { grid-template-columns: minmax(0, 1fr); }
