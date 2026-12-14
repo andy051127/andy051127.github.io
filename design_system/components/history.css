@@ -25,6 +25,19 @@
 }
 .history .dated-list__item { display: grid; grid-template-columns: var(--size-key-s) minmax(0, 1fr); align-items: baseline; }
 
+/* 아래에 내용이 더 있을 때 아래 끝을 종이색으로 흐려 스크롤 칸임을 알린다 (has-more는 site.js) */
+.history::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--space-5) 0 0;
+  height: var(--space-7);
+  background: linear-gradient(to bottom, transparent, var(--color-paper));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-fade);
+}
+.history.has-more::after { opacity: 1; }
+
 /* 치수선 모양 스크롤 막대 (site.js가 붙인다). 없으면 브라우저 기본 막대가 보인다 */
 .history.has-rule .history__list { scrollbar-width: none; }
 .history.has-rule .history__list::-webkit-scrollbar { display: none; }
