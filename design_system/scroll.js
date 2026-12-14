@@ -1,19 +1,24 @@
 // scroll.js: 스크롤한 만큼 그려지는 선 (README 11장). 구성도 연결선, 흐름도 화살표, 소개글 하이라이트, 섹션 치수선, 활동 연도
-// 글은 늘 보이고 선만 움직인다. 한 번 그려진 선은 되돌려도 지워지지 않는다. 스크립트가 없으면 다 그려진 모습이다.
+// 글은 늘 보이고 선만 움직인다. 스크롤 위치에 묶여 있어 내리면 그려지고 올리면 지워진다. 스크립트가 없으면 다 그려진 모습이다.
 (() => {
   const all = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)'), clamp = v => Math.max(0, Math.min(1, v));
 
   // at: 지금 화면에서의 위치(px). from: 그리기 시작하는 화면 높이 비율, span: 다 그려질 때까지 스크롤하는 거리 비율. set(0~1): 그리기
-  let parts = [], frame = 0;
+  const parts = [];
+  let frame = 0, printing = false;
   const add = (from, span, at, set) => parts.push({ from, span, at, set, p: -1 });
   const draw = () => {
     frame = 0;
-    const high = innerHeight, done = still.matches || scrollY >= root.scrollHeight - high - 2;
+    const high = innerHeight, y = scrollY, max = root.scrollHeight - high - 2, done = still.matches || printing || max < 1;
     // 위치를 모두 잰 다음에 그린다
-    const next = parts.map(o => done ? 1 : clamp((high * o.from - o.at()) / (high * o.span)));
-    parts.forEach((o, i) => { if (next[i] > o.p) o.set(o.p = next[i]); });
-    parts = parts.filter(o => o.p < 1);
+    const next = parts.map(o => {
+      if (done) return 1;
+      // 페이지 맨 위에서는 아직 그려지기 전, 맨 아래에서는 다 그려진 뒤가 되게 구간을 안으로 민다
+      const long = Math.min(high * o.span, max), start = Math.max(0, Math.min(max - long, y + o.at() - high * o.from));
+      return clamp((y - start) / long);
+    });
+    parts.forEach((o, i) => { if (next[i] !== o.p) o.set(o.p = next[i]); });
   };
   const ask = () => { frame ||= requestAnimationFrame(draw); };
 
@@ -25,7 +30,7 @@
       const a = edge.getPointAtLength(0), b = edge.getPointAtLength(long), x = Math.min(a.x, b.x) / wide, y = Math.min(a.y, b.y) / wide;
       const dash = edge.classList.contains('dg-edge--dash');
       // 같은 높이에서는 왼쪽 선부터
-      add(.86, .3, () => { const r = svg.getBoundingClientRect(); return r.top + y * r.width + x * 110; }, p => {
+      add(.82, .42, () => { const r = svg.getBoundingClientRect(); return r.top + y * r.width + x * 110; }, p => {
         const part = p < 1;
         if (dash) edge.style.opacity = part ? p : '';
         else { edge.style.strokeDasharray = part ? `${long} ${long}` : ''; edge.style.strokeDashoffset = part ? long * (1 - p) : ''; }
@@ -37,14 +42,15 @@
   // 흐름도: 화살표가 차례로 진해지고, 닿으면 다음 이름이 진해진다. 세로로 쌓이면 각자의 높이를 따른다
   all('.flow').forEach(flow => [...flow.children].forEach((step, i) => {
     if (!i) return;
-    add(.84, .12, () => getComputedStyle(flow).flexDirection === 'column' ? step.getBoundingClientRect().top : flow.getBoundingClientRect().top + (i - 1) * innerHeight * .1, p => {
+    const each = .45 / (flow.children.length - 1);
+    add(.82, each, () => getComputedStyle(flow).flexDirection === 'column' ? step.getBoundingClientRect().top : flow.getBoundingClientRect().top + (i - 1) * innerHeight * each, p => {
       step.style.setProperty('--drawn', `${p * 100}%`);
       step.classList.toggle('is-ahead', p < 1);
     });
   }));
 
   // 소개글 하이라이트
-  all('.about__text mark').forEach(mark => add(.82, .24, () => mark.getBoundingClientRect().top, p => mark.style.setProperty('--drawn', `${p * 100}%`)));
+  all('.about__text mark').forEach(mark => add(.82, .42, () => mark.getBoundingClientRect().top, p => mark.style.setProperty('--drawn', `${p * 100}%`)));
 
   // 메인 섹션 제목 옆 치수선
   all('.section--main > .section__title').forEach(title => {
@@ -53,7 +59,7 @@
     box.setAttribute('aria-hidden', 'true');
     box.append(line);
     title.append(box);
-    add(.92, .4, () => title.getBoundingClientRect().top, p => { line.style.width = `${p * 100}%`; box.style.visibility = p ? '' : 'hidden'; });
+    add(.92, .55, () => title.getBoundingClientRect().top, p => { line.style.width = `${p * 100}%`; box.style.visibility = p ? '' : 'hidden'; });
   });
 
   // 활동 내역: 다음 연도가 올라오는 만큼 끝자리가 굴러간다. 원래 연도는 화면 읽기 프로그램용으로 남긴다
@@ -82,6 +88,7 @@
 
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
-  addEventListener('beforeprint', () => { parts.forEach(o => o.set(1)); parts = []; });
+  new ResizeObserver(ask).observe(document.body); // 미리보기를 여닫거나 글꼴이 바뀌어 위치가 달라질 때
+  for (const [type, on] of [['beforeprint', true], ['afterprint', false]]) addEventListener(type, () => { printing = on; draw(); });
   draw();
 })();
