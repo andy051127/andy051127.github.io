@@ -32,12 +32,22 @@
   font-size: var(--fs-label);
   text-decoration: none;
 }
+/* 프로젝트 상세: 목록으로 돌아가기. 본문 열이 시작하는 자리에 맞춘다 */
+.site-header__back {
+  position: absolute;
+  left: calc(var(--layout-pad) + var(--layout-rail) + var(--layout-gap));
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
+  text-decoration: none;
+}
+.site-header__back:hover { color: var(--color-ink); }
+.site-header__back:hover .site-header__label { text-decoration: underline; }
 .site-header__nav {
   display: flex;
   gap: var(--space-4);
   font-size: var(--fs-meta);
 }
-.site-header__logo, .site-header__nav a {
+.site-header__logo, .site-header__back, .site-header__nav a {
   display: inline-flex;
   align-items: center;
   min-height: var(--size-touch);
@@ -47,9 +57,13 @@
 
 @media (max-width: 1024px) {
   .site-header__nav a { min-height: var(--size-touch-lg); }
+  /* 한 단 배치: 로고 바로 옆 */
+  .site-header__back { position: static; margin: 0 auto 0 var(--space-5); min-height: var(--size-touch-lg); }
 }
 /* 640px 이하: 두 줄. 스크롤하면 로고 줄은 올라가고 메뉴 줄만 남는다 */
 @media (max-width: 640px) {
   .site-header__inner { align-content: flex-end; padding-bottom: var(--space-2); }
   .site-header__nav { width: 100%; }
+  /* 로고 줄의 오른쪽 끝 */
+  .site-header__back { margin: 0; min-height: var(--size-touch); }
 }

@@ -14,8 +14,8 @@
   text-underline-offset: var(--link-underline-offset);
 }
 .page-head__back:hover .page-head__label { text-decoration-thickness: var(--line-thick-w); }
+.page-head__back + .page-head__title { margin-top: var(--space-5); }
 .page-head__title {
-  margin-top: var(--space-5);
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
