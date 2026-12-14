@@ -1,6 +1,6 @@
 // 프로젝트 미리보기 (README 7장, 9장 preview). 대표작은 늘 펼쳐 두고, 나머지는 줄 끝 "미리보기 +"로 줄마다 따로 연다.
 // 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면 한 장. 세로선을 옮겨 둘을 견준다.
-// 화면은 옆의 목록에 마우스를 올리거나 눌러서 넘긴다.
+// 화면은 바로 옆(화면 쪽)의 목록에 마우스를 올리거나 눌러서 넘긴다.
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
   const P = new URL('../images/projects/', document.currentScript.src).href; // 페이지 위치와 상관없이 이 파일 기준
@@ -68,14 +68,12 @@
       <div class="preview__head">
         <a class="preview__cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
       </div>
-      <div class="preview__body">
-      <div class="preview__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
+      <div class="preview__sheet preview__sheet--${d.kind}">
         ${plan(d.cols, false)}${plan(d.cols, true)}
         <span class="preview__tag preview__tag--plan" aria-hidden="true">구조</span>
-        <div class="preview__shot"><div class="preview__screen preview__screen--${d.kind}">${d.shots.map(([file]) => `<img src="${P}${key}/${file}.png" alt="" loading="lazy" draggable="false">`).join('')}</div><span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
-        <div class="preview__line" aria-hidden="true"></div>
-      </div>
-      <ol class="preview__steps">${d.shots.map(([, text], n) => `<li><button class="preview__step" type="button">${d.shots.length > 1 ? `${n + 1}. ` : ''}${text}</button></li>`).join('')}</ol>
+        <div class="preview__shot"><div class="preview__stage"><div class="preview__screen preview__screen--${d.kind}">${d.shots.map(([file]) => `<img src="${P}${key}/${file}.png" alt="" loading="lazy" draggable="false">`).join('')}</div>
+          <ol class="preview__steps">${d.shots.map(([, text], n) => `<li><button class="preview__step" type="button">${d.shots.length > 1 ? `${n + 1}. ` : ''}${text}</button></li>`).join('')}</ol></div><span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
+        <div class="preview__line" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100"></div>
       </div>`);
     panel.id = id;
     row.after(panel);
@@ -95,18 +93,27 @@
 
     // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
     const sheet = panel.querySelector('.preview__sheet');
-    const start = matchMedia('(max-width: 640px)').matches ? 90 : 62; // 처음에는 화면이 다 보이고 구조가 옆에 조금 보인다
-    let cut = start;
-    const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); sheet.setAttribute('aria-valuenow', Math.round(v)); };
-    const move = glide(set, start);
+    const line = sheet.querySelector('.preview__line'), list = sheet.querySelector('.preview__steps');
+    // 처음 자리(%): 화면과 목록이 다 보이고 오른쪽에 구조가 보인다. 값은 preview.css의 --start
+    const start = () => parseFloat(getComputedStyle(sheet).getPropertyValue('--start'));
+    const inside = (el, e) => { const b = el.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; };
+    let cut = 0;
+    const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); line.setAttribute('aria-valuenow', Math.round(v)); };
+    const move = glide(set, start());
     const at = e => { const b = sheet.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width * 100, 0, 100); };
     sheet.addEventListener('pointermove', e => {
       if (e.pointerType === 'mouse' ? !moved : !sheet.hasPointerCapture(e.pointerId)) return;
+      // 목록 위에서는 선이 따라오지 않고 비켜 준다. 가리킨 화면으로 넘어간다
+      if (e.pointerType === 'mouse' && inside(list, e)) {
+        const n = steps.findIndex(b => inside(b, e));
+        if (n >= 0) pick(n); else clear();
+        return;
+      }
       move(at(e));
     });
     // 터치: 칸을 누른 채 옆으로 끌면 선이 따라온다 (세로 스크롤은 그대로)
-    sheet.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sheet.setPointerCapture(e.pointerId); move(at(e)); } });
-    sheet.addEventListener('keydown', e => {
+    sheet.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('.preview__steps')) { sheet.setPointerCapture(e.pointerId); move(at(e)); } });
+    line.addEventListener('keydown', e => {
       const d = { ArrowLeft: -10, ArrowRight: 10, Home: -100, End: 100 }[e.key];
       if (d === undefined) return;
       e.preventDefault(); move(clamp(cut + d, 0, 100));
@@ -122,9 +129,10 @@
         steps.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       }
     };
-    const pick = n => { show(n); if (cut < start) move(start); };
+    const clear = () => { if (cut < start()) move(start()); };
+    const pick = n => { show(n); clear(); };
     steps.forEach((b, n) => {
-      b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && moved) pick(n); });
+      b.addEventListener('focus', clear);
       b.addEventListener('click', () => pick(n));
     });
     show(0);
