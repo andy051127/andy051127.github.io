@@ -73,7 +73,6 @@
     const shots = d.shots.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
     const panel = el('div', 'pv', `
       <div class="pv__head">
-        <p class="pv__hint">가운데 선을 움직여 화면과 구조를 견줘 보세요</p>
         <a class="pv__cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
       </div>
       <div class="pv__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
