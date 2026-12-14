@@ -11,11 +11,8 @@
 .tech__group:last-child { padding-bottom: 0; }
 .tech__label { font-size: var(--fs-body); line-height: var(--lh-body); }
 
-.tech__items { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2) var(--space-6); }
-.tech__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.tech__list:first-child { flex: 1 1 0; min-width: 0; }
-/* 로고 없는 기술: 오른쪽 끝에 따로 모은다 */
-.tech__list--plain { flex: 0 1 auto; max-width: 50%; justify-content: flex-end; }
+/* 왼쪽 정렬. 로고 있는 기술을 앞에, 없는 기술을 뒤에 둔다 */
+.tech__items { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .tech__item {
   display: inline-flex;
   align-items: center;
@@ -31,6 +28,4 @@
 
 @media (max-width: 640px) {
   .tech__group { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
-  .tech__items { flex-direction: column; align-items: stretch; }
-  .tech__list--plain { max-width: none; }
 }
