@@ -1,4 +1,4 @@
-// A안: 프로젝트마다 줄 바로 아래에 미리보기가 늘 펼쳐져 있다.
+// A안: 대표작(HA`WE)은 미리보기가 늘 펼쳐져 있고, 나머지는 줄 끝 "미리보기 +"로 연다. 나머지는 한 번에 하나만 열린다.
 // 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면. 세로선을 옮겨 둘을 견준다 (기존 lab 4번 방식).
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
@@ -59,6 +59,7 @@
   const section = document.querySelector('#projects .section');
   const rows = [...section.querySelectorAll('.feature, .line-item:not(.line-item--note)')];
 
+  const items = [];
   rows.forEach(row => {
     const link = row.querySelector('a'), href = link.getAttribute('href'), key = href.match(/(\w+)\.html/)[1], d = DATA[key];
     const id = `pv-${key}`;
@@ -75,6 +76,19 @@
       </div>`);
     panel.id = id;
     row.after(panel);
+
+    // 대표작이 아닌 줄: 끝에 "미리보기 +" 버튼, 처음에는 닫혀 있다
+    if (!row.classList.contains('feature')) {
+      row.classList.add('pv-row');
+      const toggle = el('button', 'pv-toggle', '<span class="pv-toggle__text">미리보기</span><span class="pv-toggle__sign" aria-hidden="true"></span>');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-controls', id);
+      toggle.setAttribute('aria-expanded', false);
+      toggle.setAttribute('aria-label', `${d.name} 미리보기`);
+      row.append(toggle);
+      panel.hidden = true;
+      items.push({ row, toggle, panel });
+    }
 
     // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
     const sheet = panel.querySelector('.pv__sheet');
@@ -94,4 +108,20 @@
       e.preventDefault(); move(clamp(cut + d, 0, 100));
     });
   });
+
+  let cur = null;
+  const open = o => {
+    cur = cur === o ? null : o;
+    for (const v of items) {
+      const on = v === cur;
+      v.row.classList.toggle('is-open', on);
+      v.toggle.setAttribute('aria-expanded', on);
+      v.panel.hidden = !on;
+    }
+  };
+  for (const o of items) {
+    o.toggle.addEventListener('click', () => open(o));
+    // 줄의 빈 곳을 눌러도 열고 닫는다. 이름(링크)은 상세 페이지로 간다
+    o.row.addEventListener('click', e => { if (!e.target.closest('a, button')) open(o); });
+  }
 })();
