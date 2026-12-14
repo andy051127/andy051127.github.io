@@ -107,10 +107,10 @@ document.querySelectorAll('a[data-copy]').forEach(link => {
   });
 });
 
-// 부드러운 스크롤: 마우스 휠은 한 칸씩 끊기지 않고 미끄러지다 멈추고, 같은 페이지 안의 링크는 그 자리까지 흘러간다.
+// 관성 스크롤: 마우스 휠을 놓아도 천천히 느려지며 미끄러지다 멈추고, 같은 페이지 안의 링크는 그 자리까지 흘러간다.
 // 트랙패드, 터치, 키보드, 스크롤 막대는 브라우저에 맡긴다. 움직임을 줄인 설정이면 쓰지 않는다.
 {
-  const SPEED = 8; // 1초에 남은 거리를 줄이는 빠르기. 클수록 빨리 멈춘다
+  const SPEED = 4.5; // 느려지는 빠르기. 작을수록 관성이 길다
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0, pos = 0, goal = 0, time = 0;
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
