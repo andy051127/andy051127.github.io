@@ -29,8 +29,11 @@
       const edge = link.querySelector('.dg-edge'), end = link.querySelector('.dg-end'), long = edge.getTotalLength();
       const a = edge.getPointAtLength(0), b = edge.getPointAtLength(long), x = Math.min(a.x, b.x) / wide, y = Math.min(a.y, b.y) / wide;
       const dash = edge.classList.contains('dg-edge--dash');
-      // 같은 높이에서는 왼쪽 선부터
-      add(.82, .42, () => { const r = svg.getBoundingClientRect(); return r.top + y * r.width + x * 110; }, p => {
+      // 같은 높이에서는 왼쪽 선부터. 그림 아래 끝이 하단 바 위로 올라오면 남은 선도 모두 완성된다
+      add(.96, .2, () => {
+        const r = svg.getBoundingClientRect(), bar = document.querySelector('.pager')?.offsetHeight || 0;
+        return Math.min(r.top + y * r.width + x * 40, r.bottom + bar - 8 - innerHeight * .24);
+      }, p => {
         const part = p < 1;
         if (dash) edge.style.opacity = part ? p : '';
         else { edge.style.strokeDasharray = part ? `${long} ${long}` : ''; edge.style.strokeDashoffset = part ? long * (1 - p) : ''; }
@@ -42,15 +45,15 @@
   // 흐름도: 화살표가 차례로 진해지고, 닿으면 다음 이름이 진해진다. 세로로 쌓이면 각자의 높이를 따른다
   all('.flow').forEach(flow => [...flow.children].forEach((step, i) => {
     if (!i) return;
-    const each = .45 / (flow.children.length - 1);
-    add(.82, each, () => getComputedStyle(flow).flexDirection === 'column' ? step.getBoundingClientRect().top : flow.getBoundingClientRect().top + (i - 1) * innerHeight * each, p => {
+    const each = .27 / (flow.children.length - 1);
+    add(.87, each, () => getComputedStyle(flow).flexDirection === 'column' ? step.getBoundingClientRect().top : flow.getBoundingClientRect().top + (i - 1) * innerHeight * each, p => {
       step.style.setProperty('--drawn', `${p * 100}%`);
       step.classList.toggle('is-ahead', p < 1);
     });
   }));
 
   // 소개글 하이라이트
-  all('.about__text mark').forEach(mark => add(.82, .42, () => mark.getBoundingClientRect().top, p => mark.style.setProperty('--drawn', `${p * 100}%`)));
+  all('.about__text mark').forEach(mark => add(.87, .27, () => mark.getBoundingClientRect().top, p => mark.style.setProperty('--drawn', `${p * 100}%`)));
 
   // 메인 섹션 제목 옆 치수선
   all('.section--main > .section__title').forEach(title => {
@@ -59,7 +62,7 @@
     box.setAttribute('aria-hidden', 'true');
     box.append(line);
     title.append(box);
-    add(.92, .55, () => title.getBoundingClientRect().top, p => { line.style.width = `${p * 100}%`; box.style.visibility = p ? '' : 'hidden'; });
+    add(.95, .35, () => title.getBoundingClientRect().top, p => { line.style.width = `${p * 100}%`; box.style.visibility = p ? '' : 'hidden'; });
   });
 
   // 활동 내역: 다음 연도가 올라오는 만큼 끝자리가 굴러간다. 원래 연도는 화면 읽기 프로그램용으로 남긴다
