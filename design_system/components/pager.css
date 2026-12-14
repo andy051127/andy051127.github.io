@@ -1,0 +1,32 @@
+/* 21. pager: 상세 페이지 맨 아래 이전 / 다음 프로젝트 */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+  padding-bottom: var(--layout-section);
+}
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: var(--size-touch-lg);
+  text-decoration: none;
+}
+.pager__link--next { grid-column: 2; align-items: flex-end; text-align: right; }
+
+.pager__label { font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
+.pager__name {
+  display: inline-flex;
+  gap: var(--space-2);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-h3);
+}
+.pager__title {
+  text-decoration: underline;
+  text-decoration-thickness: var(--link-underline);
+  text-underline-offset: var(--link-underline-offset);
+}
+.pager__link:hover .pager__title { text-decoration-thickness: var(--line-thick-w); }
+.pager__link:focus-visible .pager__label { color: inherit; }

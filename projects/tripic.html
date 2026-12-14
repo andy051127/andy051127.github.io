@@ -19,7 +19,7 @@
 <main class="container">
   <div class="page-head grid">
     <div class="grid__main">
-      <a class="page-head__back" href="../index.html#projects">프로젝트 목록</a>
+      <a class="page-head__back" href="../index.html#projects"><span aria-hidden="true">←</span><span class="page-head__label">프로젝트 목록</span></a>
       <h1 class="page-head__title">Tripic</h1>
       <p class="page-head__summary">여행을 계획하고, 다니는 동안 이동 경로를 기록하고, 다녀와서 공유하는 모바일 앱</p>
     </div>
@@ -28,7 +28,7 @@
   <div class="grid">
     <nav class="toc grid__rail" aria-label="목차">
       <p class="toc__label">목차</p>
-      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#features">기능</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#tracking">경로 기록</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#links">링크</a></li></ul>
+      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#features">기능</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#tracking">경로 기록</a></li><li><a href="#database">데이터베이스</a></li></ul>
     </nav>
     <div class="grid__main">
       <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
@@ -105,10 +105,7 @@
 </svg></div><figcaption>Firestore 컬렉션 구조. <a href="../images/diagrams/tripic-erd.svg">크게 보기</a></figcaption></figure>
 <!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">작성자 이름을 게시물에 복사</span><span class="titled-list__desc">목록을 읽을 때 사용자 문서를 다시 부르지 않음</span></li><li><span class="titled-list__title">두 사람의 채팅방은 하나</span><span class="titled-list__desc">두 사용자 ID를 정렬해 이어 붙인 값을 문서 ID로 써서, 누가 먼저 시작해도 같은 방이 열림</span></li></ul></div>
       </section>
-      <section class="section section--detail" id="links" aria-labelledby="h-links">
-        <h2 class="section__title" id="h-links">링크</h2>
-        <div class="section__body"><dl class="kv kv--key-m"><dt class="kv__key">이전 프로젝트</dt><dd class="kv__value"><a href="watchman.html">Watchman</a></dd></dl></div>
-      </section>
+      <nav class="pager" aria-label="이전, 다음 프로젝트"><a class="pager__link pager__link--prev" href="watchman.html" rel="prev"><span class="pager__label">이전 프로젝트</span><span class="pager__name"><span aria-hidden="true">←</span><span class="pager__title">Watchman</span></span></a></nav>
     </div>
   </div>
 </main>

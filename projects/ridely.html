@@ -19,7 +19,7 @@
 <main class="container">
   <div class="page-head grid">
     <div class="grid__main">
-      <a class="page-head__back" href="../index.html#projects">프로젝트 목록</a>
+      <a class="page-head__back" href="../index.html#projects"><span aria-hidden="true">←</span><span class="page-head__label">프로젝트 목록</span></a>
       <h1 class="page-head__title">Ridely</h1>
       <p class="page-head__summary">흩어진 자전거 인프라와 관광 데이터를 엮어 코스를 설계하는 AI 트레이너 "Coach Ridely"</p>
     </div>
@@ -28,7 +28,7 @@
   <div class="grid">
     <nav class="toc grid__rail" aria-label="목차">
       <p class="toc__label">목차</p>
-      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">문제와 해결</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#links">링크</a></li></ul>
+      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">문제와 해결</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li></ul>
     </nav>
     <div class="grid__main">
       <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
@@ -118,10 +118,7 @@
         <h2 class="section__title" id="h-troubleshooting">트러블슈팅</h2>
         <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">목표 12km인데 코스가 6~7km</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">후보 정렬, 상한 해제 등 4번 시도가 실패, 데이터로 원인을 다시 정의</dd><dt class="kv__key">해결</dt><dd class="kv__value">거리 책임을 LLM에서 서비스 단계로 옮겨 PostGIS로 연장점을 삽입. 4건 중 3건 오차 +3~7%</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">고도 보정은 하지 않기로 결정</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상</dd><dt class="kv__key">해결</dt><dd class="kv__value">보정 대신 강도 판정에서 고도를 제외</dd></dl></div></div></div>
       </section>
-      <section class="section section--detail" id="links" aria-labelledby="h-links">
-        <h2 class="section__title" id="h-links">링크</h2>
-        <div class="section__body"><dl class="kv kv--key-m"><dt class="kv__key">이전 프로젝트</dt><dd class="kv__value"><a href="pikcha.html">Pik-Cha!</a></dd><dt class="kv__key">다음 프로젝트</dt><dd class="kv__value"><a href="watchman.html">Watchman</a></dd></dl></div>
-      </section>
+      <nav class="pager" aria-label="이전, 다음 프로젝트"><a class="pager__link pager__link--prev" href="pikcha.html" rel="prev"><span class="pager__label">이전 프로젝트</span><span class="pager__name"><span aria-hidden="true">←</span><span class="pager__title">Pik-Cha!</span></span></a><a class="pager__link pager__link--next" href="watchman.html" rel="next"><span class="pager__label">다음 프로젝트</span><span class="pager__name"><span class="pager__title">Watchman</span><span aria-hidden="true">→</span></span></a></nav>
     </div>
   </div>
 </main>
