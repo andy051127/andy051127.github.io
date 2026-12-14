@@ -106,3 +106,56 @@ document.querySelectorAll('a[data-copy]').forEach(link => {
     timer = setTimeout(() => { status.textContent = ''; }, 1500);
   });
 });
+
+// 부드러운 스크롤: 마우스 휠은 한 칸씩 끊기지 않고 미끄러지다 멈추고, 같은 페이지 안의 링크는 그 자리까지 흘러간다.
+// 트랙패드, 터치, 키보드, 스크롤 막대는 브라우저에 맡긴다. 움직임을 줄인 설정이면 쓰지 않는다.
+{
+  const SPEED = 8; // 1초에 남은 거리를 줄이는 빠르기. 클수록 빨리 멈춘다
+  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, pos = 0, goal = 0, time = 0;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const step = now => {
+    // 다른 방법으로 스크롤이 옮겨졌으면 그쪽에 맡긴다
+    if (Math.abs(scrollY - pos) > 2) return stop();
+    pos += (goal - pos) * (1 - Math.exp(-SPEED * Math.min(now - time, 50) / 1000));
+    time = now;
+    if (Math.abs(goal - pos) < .5) pos = goal;
+    scrollTo({ top: pos, behavior: 'instant' });
+    raf = pos === goal ? 0 : requestAnimationFrame(step);
+  };
+  // 활동 내역처럼 안에서 스크롤되는 칸은 끝에 닿을 때까지 그 칸이 먼저 움직인다
+  const inner = (el, dy) => {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+      if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+    }
+    return false;
+  };
+  addEventListener('wheel', e => {
+    if (still.matches || e.defaultPrevented || !e.cancelable || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    // 마우스 휠은 한 칸이 120. 그 밖의 값은 이미 부드러운 트랙패드
+    if (!raf && e.wheelDeltaY % 120) return;
+    if (inner(e.target, e.deltaY)) return stop();
+    e.preventDefault();
+    root.style.scrollBehavior = '';
+    if (!raf) { pos = goal = scrollY; time = performance.now(); }
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+    goal = Math.max(0, Math.min(root.scrollHeight - innerHeight, goal + e.deltaY * unit));
+    raf ||= requestAnimationFrame(step);
+  }, { passive: false });
+  addEventListener('pointerdown', stop);
+  addEventListener('keydown', stop);
+
+  // 이동, 주소, 포커스는 브라우저가 하고 그동안만 부드럽게 켠다. 다른 페이지에서 들어올 때는 바로 그 자리에서 시작한다
+  let timer = 0;
+  const off = () => { clearTimeout(timer); root.style.scrollBehavior = ''; };
+  addEventListener('click', e => {
+    const a = e.target.closest?.('a[href*="#"]');
+    if (!a || still.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.href.split('#')[0] !== location.href.split('#')[0]) return;
+    stop();
+    root.style.scrollBehavior = 'smooth';
+    clearTimeout(timer);
+    timer = setTimeout(off, 2000);
+  });
+  addEventListener('scrollend', e => { if (e.target === document) off(); });
+}
