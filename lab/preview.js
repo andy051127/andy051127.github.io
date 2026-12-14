@@ -3,12 +3,12 @@
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
   const P = '../images/projects/';
-  // shots: 실제 화면, kind: phone(세로 여러 장) / wide(가로 한 장), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
+  // shots: 실제 화면 (줄지어 천천히 오른쪽으로 흐른다), kind: phone(세로) / wide(가로), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
   const DATA = {
-    hawe: { name: 'HA`WE', kind: 'phone', shots: [P + 'hawe/1.png', P + 'hawe/3.png', P + 'hawe/4.png'], cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
-    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [P + 'pikcha/1.png'], cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
-    ridely: { name: 'Ridely', kind: 'phone', shots: [P + 'ridely/1.png', P + 'ridely/2.png', P + 'ridely/4.png'], cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
-    watchman: { name: 'Watchman', kind: 'wide', shots: [P + 'watchman/2.png'], cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
+    hawe: { name: 'HA`WE', kind: 'phone', shots: [1, 2, 3, 4, 5].map(n => `${P}hawe/${n}.png`), cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
+    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [1, 2, 3, 4, 5].map(n => `${P}pikcha/${n}.png`), cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
+    ridely: { name: 'Ridely', kind: 'phone', shots: [1, 2, 3, 4, 5].map(n => `${P}ridely/${n}.png`), cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
+    watchman: { name: 'Watchman', kind: 'wide', shots: [1, 2, 3, 4, 5, 6].map(n => `${P}watchman/${n}.png`), cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
     tripic: { name: 'Tripic', kind: 'phone', shots: ['tripic-map.png'], cols: [['Flutter 앱'], ['Auth', 'Firestore', 'Storage', 'Maps']] },
   };
   const el = (tag, cls, html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
@@ -63,7 +63,11 @@
   rows.forEach(row => {
     const link = row.querySelector('a'), href = link.getAttribute('href'), key = href.match(/(\w+)\.html/)[1], d = DATA[key];
     const id = `pv-${key}`;
-    const shots = d.shots.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+    // 한 벌이 칸보다 넓도록 반복하고(폰 8장, 웹 4장 이상), 이어 붙인 두 벌을 한 벌 폭만큼 흘려 끊김 없이 돈다
+    let one = d.shots;
+    while (one.length < (d.kind === 'phone' ? 8 : 4)) one = one.concat(d.shots);
+    const shots = one.concat(one).map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+    const dur = one.length * (d.kind === 'phone' ? 5 : 11);
     const panel = el('div', 'pv', `
       <div class="pv__head">
         <a class="pv__cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
@@ -71,7 +75,7 @@
       <div class="pv__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
         ${plan(d.cols, false)}${plan(d.cols, true)}
         <span class="pv__tag pv__tag--plan" aria-hidden="true">구조</span>
-        <div class="pv__shot pv__shot--${d.kind}">${shots}<span class="pv__tag pv__tag--shot" aria-hidden="true">화면</span></div>
+        <div class="pv__shot pv__shot--${d.kind}"><div class="pv__track" style="--pv-dur: ${dur}s">${shots}</div><span class="pv__tag pv__tag--shot" aria-hidden="true">화면</span></div>
         <div class="pv__line" aria-hidden="true"></div>
       </div>`);
     panel.id = id;
