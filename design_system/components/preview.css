@@ -34,22 +34,6 @@
   margin-bottom: var(--space-3);
 }
 
-/* 자세히 보기: 버튼으로 보이도록 잉크색 칸. 사이트에서 유일하게 칠한 버튼 */
-.preview__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--size-touch-lg);
-  padding-inline: var(--space-4);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  text-decoration: none;
-}
-.preview__cta:hover { background: var(--color-hover); color: var(--color-paper); }
-.preview__cta:focus-visible { outline-offset: var(--space-1); }
-
 /* 비교 칸: 아래에 도면지 위 구조도, 위에 실제 화면 한 장. 화면은 세로선 왼쪽까지만 보인다 */
 .preview__sheet {
   --start: 62%; /* 처음 자리 */
@@ -130,6 +114,6 @@
   /* 좁은 화면: 자세히 보기는 그림 아래로 (그림보다 먼저 눈에 띄지 않게) */
   .preview { display: flex; flex-direction: column; }
   .preview__head { display: contents; }
-  .preview__cta { order: 1; margin-top: var(--space-3); justify-content: center; }
+  .preview .cta { order: 1; margin-top: var(--space-3); }
 }
 @media (prefers-reduced-motion: reduce) { .preview__screen img, .preview__screen img.is-on { transition: none; } }

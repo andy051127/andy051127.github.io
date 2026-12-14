@@ -1,0 +1,17 @@
+/* 24. cta: 상세 페이지로 가는 "자세히 보기" 버튼. 사이트에서 유일하게 칠한 버튼 */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-lg);
+  padding-inline: var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover { background: var(--color-hover); color: var(--color-paper); }
+.cta:focus-visible { outline-offset: var(--space-1); }
+/* 좁은 화면: 폭을 채운다 */
+@media (max-width: 640px) { .cta { display: flex; justify-content: center; } }

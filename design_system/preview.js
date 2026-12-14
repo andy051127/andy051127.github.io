@@ -66,7 +66,7 @@
     const id = `preview-${key}`;
     const panel = el('div', 'preview', `
       <div class="preview__head">
-        <a class="preview__cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
+        <a class="cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
       </div>
       <div class="preview__sheet preview__sheet--${d.kind}">
         ${plan(d.cols, false)}${plan(d.cols, true)}
