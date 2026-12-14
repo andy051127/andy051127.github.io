@@ -132,10 +132,15 @@
         <h2 class="section__title" id="h-troubleshooting">트러블슈팅</h2>
         <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">목표 12km인데 코스가 6~7km</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">후보 정렬, 상한 해제 등 4번 시도가 실패, 데이터로 원인을 다시 정의</dd><dt class="kv__key">해결</dt><dd class="kv__value">거리 책임을 LLM에서 서비스 단계로 옮겨 PostGIS로 연장점을 삽입. 4건 중 3건 오차 +3~7%</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">고도 보정은 하지 않기로 결정</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상</dd><dt class="kv__key">해결</dt><dd class="kv__value">보정 대신 강도 판정에서 고도를 제외</dd></dl></div></div></div>
       </section>
-      <nav class="pager" aria-label="이전, 다음 프로젝트"><a class="pager__link pager__link--prev" href="pikcha.html" rel="prev"><span class="pager__label">이전 프로젝트</span><span class="pager__name"><span aria-hidden="true">←</span><span class="pager__title">Pik-Cha!</span></span></a><a class="pager__link pager__link--next" href="watchman.html" rel="next"><span class="pager__label">다음 프로젝트</span><span class="pager__name"><span class="pager__title">Watchman</span><span aria-hidden="true">→</span></span></a></nav>
     </div>
   </div>
 </main>
+<nav class="pager" aria-label="이전, 다음 프로젝트">
+  <div class="pager__inner container">
+    <a class="pager__link pager__link--prev" href="pikcha.html" rel="prev"><span class="pager__arrow" aria-hidden="true">←</span><span class="pager__label">이전<span class="pager__more"> 프로젝트</span></span><span class="pager__title">Pik-Cha!</span></a>
+    <a class="pager__link pager__link--next" href="watchman.html" rel="next"><span class="pager__label">다음<span class="pager__more"> 프로젝트</span></span><span class="pager__title">Watchman</span><span class="pager__arrow" aria-hidden="true">→</span></a>
+  </div>
+</nav>
 <footer class="site-footer">
   <div class="site-footer__inner container">
     <a class="site-footer__logo" href="../index.html">chanhee.dev</a>

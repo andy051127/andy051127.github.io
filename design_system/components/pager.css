@@ -1,32 +1,31 @@
-/* 21. pager: 상세 페이지 맨 아래 이전 / 다음 프로젝트 */
+/* 21. pager: 프로젝트 상세 페이지 하단 바. 읽는 동안 화면 아래에 붙어 있다가 푸터 앞에서 멈춘다 */
 .pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-4);
-  padding-bottom: var(--layout-section);
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--color-paper);
+  border-top: var(--line-thin); /* 뒤로 지나가는 본문과 나눈다 */
 }
+.pager__inner { display: flex; justify-content: space-between; gap: var(--space-3); }
 .pager__link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-height: var(--size-touch-lg);
-  text-decoration: none;
-}
-.pager__link--next { grid-column: 2; align-items: flex-end; text-align: right; }
-
-.pager__label { font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
-.pager__name {
   display: inline-flex;
+  align-items: center;
   gap: var(--space-2);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  line-height: var(--lh-snug);
-  letter-spacing: var(--ls-h3);
+  min-height: var(--size-pager);
+  font-size: var(--fs-body);
+  text-decoration: none;
+  white-space: nowrap;
 }
-.pager__title {
+.pager__link--next { margin-left: auto; }
+.pager__label { font-size: var(--fs-meta); color: var(--color-ink-2); }
+.pager__title { font-weight: 600; }
+.pager__link:hover .pager__title {
   text-decoration: underline;
-  text-decoration-thickness: var(--link-underline);
+  text-decoration-thickness: var(--line-thick-w);
   text-underline-offset: var(--link-underline-offset);
 }
-.pager__link:hover .pager__title { text-decoration-thickness: var(--line-thick-w); }
 .pager__link:focus-visible .pager__label { color: inherit; }
+/* 키보드로 옮겨 간 곳이 바에 가리지 않게 */
+html:has(.pager) { scroll-padding-bottom: calc(var(--size-pager) + var(--space-3)); }
+
+@media (max-width: 640px) { .pager__more { display: none; } }

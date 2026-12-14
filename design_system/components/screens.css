@@ -3,6 +3,7 @@
   --w: 224px;
   --h: 460px;
   position: relative;
+  isolation: isolate; /* 안의 버튼이 상단 메뉴와 하단 바 위로 올라오지 않게 */
   background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
 }
 .screens--wide { --w: 620px; --h: 406px; }
