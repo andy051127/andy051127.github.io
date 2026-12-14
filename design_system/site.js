@@ -64,8 +64,7 @@ document.querySelectorAll('.history').forEach(box => {
     rule.hidden = all <= list.clientHeight;
     thumb.style.height = `${list.clientHeight / all * 100}%`;
     thumb.style.top = `${list.scrollTop / all * 100}%`;
-    // 위아래에 더 읽을 내용이 남아 있으면 그쪽 끝을 흐리게 덮는다
-    box.classList.toggle('has-less', list.scrollTop > 2);
+    // 아래에 더 읽을 내용이 남아 있으면 아래 끝을 흐리게 덮는다
     box.classList.toggle('has-more', list.scrollTop + list.clientHeight < all - 2);
   };
   const jump = event => {

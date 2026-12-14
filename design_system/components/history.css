@@ -5,7 +5,7 @@
   gap: var(--space-7) var(--space-8);
 }
 
-.history { position: relative; isolation: isolate; padding-right: var(--space-5); } /* 흐림 층의 z-index가 상단 메뉴와 겨루지 않게 */
+.history { position: relative; padding-right: var(--space-5); }
 .history__list { position: relative; max-height: var(--size-history); overflow-y: auto; }
 .history__list:focus-visible { outline: var(--focus-ring) solid var(--color-ink); outline-offset: var(--space-2); }
 .history__group {
@@ -25,26 +25,25 @@
 }
 .history .dated-list__item { display: grid; grid-template-columns: var(--size-key-s) minmax(0, 1fr); align-items: baseline; }
 
-/* 위아래에 내용이 더 있을 때 그쪽 끝을 종이색으로 흐려 스크롤 칸임을 알린다 (site.js)
-   위쪽은 붙어 있는 연도를 가리지 않게 연도 열을 비운다 */
-.history::before, .history::after {
-  content: "";
+/* 아래에 내용이 더 있을 때 아래 끝을 종이색으로 흐리고 가운데에 ↓를 두어 스크롤 칸임을 알린다 (has-more는 site.js) */
+.history::after {
+  content: "↓";
+  content: "↓" / ""; /* 화면 읽기 프로그램에서는 읽지 않는다 */
   position: absolute;
+  inset: auto var(--space-5) 0 0;
   height: var(--space-8);
-  z-index: 1; /* 목록(position: relative)보다 위에 */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: var(--fs-body);
+  line-height: 1;
+  color: var(--color-ink-2);
+  background: linear-gradient(to bottom, transparent, var(--color-paper) 80%);
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--motion-fade);
 }
-.history::before {
-  inset: 0 var(--space-5) auto var(--size-history-year);
-  background: linear-gradient(to top, transparent, var(--color-paper) 80%);
-}
-.history::after {
-  inset: auto var(--space-5) 0 0;
-  background: linear-gradient(to bottom, transparent, var(--color-paper) 80%);
-}
-.history.has-less::before, .history.has-more::after { opacity: 1; }
+.history.has-more::after { opacity: 1; }
 
 /* 치수선 모양 스크롤 막대 (site.js가 붙인다). 없으면 브라우저 기본 막대가 보인다 */
 .history.has-rule .history__list { scrollbar-width: none; }
