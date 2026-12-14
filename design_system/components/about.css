@@ -12,7 +12,8 @@
 .about__name { font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: var(--ls-h2); }
 .about__roles { list-style: none; padding: 0; margin-top: var(--space-3); color: var(--color-ink-2); }
 .about__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
-.about__links a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
+/* 이메일은 링크 줄 위에 따로 한 줄. 한 줄로 늘어놓으면 왼쪽 열이 넓어져 사진과 글의 비율이 바뀐다 */
+.about__links a, .about__email { display: inline-flex; align-items: center; min-height: var(--size-touch); }
 .about__greeting {
   max-width: none;
   font-size: var(--fs-greeting);
@@ -35,5 +36,5 @@
 }
 @media (max-width: 640px) {
   .about__roles { margin-top: var(--space-1); }
-  .about__roles, .about__links { font-size: var(--fs-meta); }
+  .about__roles, .about__links, .about__email { font-size: var(--fs-meta); }
 }

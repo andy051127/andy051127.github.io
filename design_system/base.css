@@ -34,17 +34,15 @@ a:focus-visible {
   outline-offset: 0;
 }
 
-/* 복사 링크 (site.js가 a[data-copy]에 붙인다, 11장): 결과를 링크 바로 아래에 반전으로 띄운다 */
+/* 복사 링크 (site.js가 a[data-copy]에 붙인다, 11장): 결과를 링크 위에 반전으로 덮어 1.5초 보여 준다.
+   다른 글자와 겹치지 않도록 링크 자리 안에서만 보인다 */
 .has-copy { position: relative; }
 .copy-status:not(:empty) {
   position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: var(--space-1);
-  padding-inline: var(--space-1);
-  font-size: var(--fs-micro);
-  line-height: var(--lh-body);
-  white-space: nowrap;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--color-ink);
   color: var(--color-paper);
 }
