@@ -1,4 +1,5 @@
-// 첫 화면 배너 (README 7장, 9장). 경계선 왼쪽은 완성된 이름, 오른쪽은 조립 도면과 치수선. 마우스나 손가락을 따라 경계가 움직인다.
+// 첫 화면 배너 (README 7장, 9장). 경계선 왼쪽은 완성된 이름, 오른쪽은 조립 도면과 치수선.
+// 배너는 화면에 붙어 있고, 스크롤하는 동안 경계선이 왼쪽에서 오른쪽 끝까지 지나간 뒤에 아래로 내려간다.
 (() => {
   const A = Math.PI, NAME = [...'Chanhee'], T = 34, L = 100, GAP = 14, w = 7 * L + 6 * GAP, m = T / 2, r = (L - T) / 2, R = L - m;
   const INFO = ['김찬희', 'Backend Developer', 'Cloud Engineer', 'AI/AX Engineer'], FONT = s => `700 ${s}px "SUIT Variable"`;
@@ -61,13 +62,19 @@
       if (c < W * d) g.drawImage(plan, c, 0, W * d - c, H * d, c, 0, W * d - c, H * d);
       g.fillStyle = ink; g.fillRect(c - d, 0, 2 * d, H * d);
     };
-    return { show, start: X(3 * (L + GAP) - GAP / 2) }; // 처음에는 a와 n 사이
+    // 진행 정도(0~1): 0이면 경계선이 왼쪽 여백 가운데, 1이면 오른쪽 여백 가운데
+    return p => show(left / 2 + (W - left) * p);
   }
   document.fonts.load(FONT(28), INFO.join('')).finally(() => document.querySelectorAll('.banner__art').forEach(cv => {
-    const box = cv.parentElement; let paint, x, to, raf = 0;
-    const tick = () => { raf = 0; x = still || Math.abs(to - x) < .3 ? to : x + (to - x) * .16; paint(x); if (x !== to) wake(); };
-    const wake = () => { if (!raf && paint) raf = requestAnimationFrame(tick); };
-    new ResizeObserver(() => { const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return; const a = draft(cv, W, H); paint = a.show; x = to = a.start; wake(); }).observe(box);
-    for (const e of ['pointermove', 'pointerdown']) cv.addEventListener(e, v => { to = v.clientX - cv.getBoundingClientRect().left; wake(); });
+    const box = cv.parentElement; let paint, raf = 0, last = -1;
+    // 캔버스가 붙어 있는 동안(배너 높이 - 캔버스 높이) 스크롤한 만큼 진행한다
+    const progress = () => {
+      if (still) return 1;
+      const top = parseFloat(getComputedStyle(cv).top) || 0, run = box.offsetHeight - cv.offsetHeight;
+      return run > 0 ? Math.max(0, Math.min(1, (top - box.getBoundingClientRect().top) / run)) : 1;
+    };
+    const show = () => { raf = 0; const p = progress(); if (paint && p !== last) paint(last = p); };
+    new ResizeObserver(() => { const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; paint = draft(cv, W, H); last = -1; show(); }).observe(cv);
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(show); }, { passive: true });
   }));
 })();

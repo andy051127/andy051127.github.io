@@ -88,6 +88,7 @@
   --size-header: 72px;        /* 상단 메뉴 높이. 첫 화면이 나머지를 채운다 */
   --size-header-stuck: 72px;  /* 스크롤해도 화면에 남는 높이 */
   --size-banner-min: 480px;
+  --size-banner-scroll: 100svh; /* 첫 화면 경계선이 왼쪽에서 오른쪽 끝까지 가는 데 드는 스크롤 거리 */
   --size-section-banner: 340px; /* 프로젝트 배너 높이 */
   --size-draft-tile: 640px;   /* 도면지 질감 한 장 */
   --size-key-s: 64px;

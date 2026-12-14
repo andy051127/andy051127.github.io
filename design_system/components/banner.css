@@ -1,22 +1,37 @@
 /* 3. banner: 메인 첫 화면. 도면지 위에 banner.js가 이름을 그린다 */
+/* 배너는 그림 높이에 스크롤 거리(--size-banner-scroll)를 더한 길이. 그림(canvas)은 메뉴 아래에 붙어 있다가
+   경계선이 오른쪽 끝까지 가면 함께 올라간다 */
 .banner {
   position: relative;
-  height: calc(100svh - var(--size-header));
-  min-height: var(--size-banner-min);
+  height: calc(100svh - var(--size-header) + var(--size-banner-scroll));
+  min-height: calc(var(--size-banner-min) + var(--size-banner-scroll));
   margin-bottom: var(--layout-section);
-  overflow: hidden;
-  background-position-y: calc(-1 * var(--size-header)); /* 메뉴의 결과 이어지게 */
+  overflow: clip; /* hidden은 sticky를 막는다 */
 }
 /* 도면지: 첫 화면, 그 위의 메뉴, 프로젝트 배너가 같이 쓴다 */
-.banner, .site-header::before, .section-banner {
+.banner, .banner__art, .site-header::before, .section-banner {
   background-color: var(--color-draft);
   background-image: url("../../images/drafting-paper.webp");
   background-size: var(--size-draft-tile);
 }
-.banner__art { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.banner__art {
+  position: sticky;
+  top: var(--size-header-stuck);
+  display: block;
+  width: 100%;
+  height: calc(100svh - var(--size-header));
+  min-height: var(--size-banner-min);
+  background-position-y: calc(-1 * var(--size-header)); /* 메뉴의 결과 이어지게 */
+}
+/* 움직임을 줄인 설정, 스크립트 없음: 붙이지 않고 완성본(또는 글자)만 한 화면 */
+@media (prefers-reduced-motion: reduce) {
+  .banner { height: calc(100svh - var(--size-header)); min-height: var(--size-banner-min); }
+}
 
 /* 같은 내용의 글자: 화면 읽기 프로그램용. 스크립트가 꺼져 있으면 그대로 보인다 */
 .banner__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (scripting: none) {
+  .banner { height: calc(100svh - var(--size-header)); min-height: var(--size-banner-min); }
+  .banner__art { display: none; }
   .banner__text { width: auto; height: auto; clip-path: none; padding: var(--layout-pad); }
 }
