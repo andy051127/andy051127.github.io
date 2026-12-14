@@ -1,4 +1,4 @@
-// A안: 대표작(HA`WE)은 미리보기가 늘 펼쳐져 있고, 나머지는 줄 끝 "미리보기 +"로 연다. 나머지는 한 번에 하나만 열린다.
+// A안: 대표작(HA`WE)은 미리보기가 늘 펼쳐져 있고, 나머지는 줄 끝 "미리보기 +"로 연다. 줄마다 따로 여닫는다.
 // 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면. 세로선을 옮겨 둘을 견준다 (기존 lab 4번 방식).
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
@@ -109,15 +109,12 @@
     });
   });
 
-  let cur = null;
+  // 줄마다 따로 열고 닫는다
   const open = o => {
-    cur = cur === o ? null : o;
-    for (const v of items) {
-      const on = v === cur;
-      v.row.classList.toggle('is-open', on);
-      v.toggle.setAttribute('aria-expanded', on);
-      v.panel.hidden = !on;
-    }
+    const on = o.panel.hidden;
+    o.row.classList.toggle('is-open', on);
+    o.toggle.setAttribute('aria-expanded', on);
+    o.panel.hidden = !on;
   };
   for (const o of items) {
     o.toggle.addEventListener('click', () => open(o));
