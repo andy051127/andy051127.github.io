@@ -1,0 +1,103 @@
+/* A안: 펼침형 미리보기. 시안 전용이지만 값은 디자인 시스템 토큰만 쓴다 */
+:root { --pv-h: 400px; } /* 미리보기 높이: 모든 프로젝트가 같은 높이 */
+@media (max-width: 1024px) { :root { --pv-h: 320px; } }
+@media (max-width: 640px) { :root { --pv-h: 260px; } }
+
+/* 줄: 빈 곳을 눌러도 열린다. 끝에 "미리보기 +" */
+.pv-row { cursor: pointer; }
+.line-item.pv-row { grid-template-columns: var(--size-item-name) minmax(0, 1fr) auto auto; }
+.pv-toggle {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  font-size: var(--fs-meta);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.pv-toggle__sign::before { content: "+"; display: inline-block; width: 1ch; text-align: center; font-size: var(--fs-title); line-height: 1; }
+.pv-toggle[aria-expanded=true] .pv-toggle__sign::before { content: "−"; }
+.pv-row:hover .pv-toggle, .pv-toggle[aria-expanded=true] { color: var(--color-ink); }
+.pv-row:hover .pv-toggle__text { text-decoration: underline; text-underline-offset: var(--link-underline-offset); }
+.pv-toggle:focus-visible { background: var(--color-ink); color: var(--color-paper); outline: var(--focus-ring) solid var(--color-ink); }
+.feature .pv-toggle { margin-top: var(--space-4); }
+.feature.is-open { padding-bottom: var(--space-4); }
+
+/* 펼친 칸 */
+.pv { margin-bottom: var(--space-6); }
+.line-item + .pv { margin-top: var(--space-2); }
+.pv[hidden] { display: none; }
+.pv__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* 탭: 글자만. 고른 탭은 잉크색과 굵은 밑줄 */
+.pv__tabs { display: flex; gap: var(--space-4); }
+.pv__tabs button {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-lg);
+  font-size: var(--fs-meta);
+  color: var(--color-ink-2);
+}
+.pv__tabs button:hover { color: var(--color-ink); }
+.pv__tabs button[aria-selected=true] {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: var(--line-thick-w);
+  text-underline-offset: var(--link-underline-offset);
+}
+.pv__tabs button:focus-visible { background: var(--color-ink); color: var(--color-paper); outline: var(--focus-ring) solid var(--color-ink); }
+
+/* 자세히 보기: 버튼으로 보이도록 잉크색 칸. 사이트에서 유일하게 칠한 버튼 */
+.pv__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-lg);
+  padding-inline: var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pv__cta:hover { background: var(--color-hover); color: var(--color-paper); }
+.pv__cta:focus-visible { outline-offset: var(--space-1); }
+
+/* 그림 칸: 높이를 고정하고 그림을 그 안에 맞춘다 */
+.pv__stage { height: var(--pv-h); padding: var(--space-4); background: var(--color-band); box-sizing: border-box; }
+.pv__stage[hidden] { display: none; }
+.pv__stage img { height: 100%; width: auto; max-width: 100%; object-fit: contain; border: var(--line-thin); background: var(--color-paper); }
+.pv__stage--phone, .pv__stage--wide { display: flex; justify-content: center; align-items: center; gap: var(--space-5); }
+/* 구조: 도면지 색 그대로. 좁은 화면에서는 상세 페이지처럼 옆으로 민다 */
+.pv__stage--plan { display: flex; justify-content: center; padding: 0; background: var(--color-draft); overflow-x: auto; }
+.pv__stage--plan img { border: 0; background: none; }
+
+@media (max-width: 1024px) {
+  .line-item.pv-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .line-item.pv-row > :not(.pv-toggle) { grid-column: 1; }
+  .line-item.pv-row .pv-toggle { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 640px) {
+  .pv__stage { padding: var(--space-3); }
+  .pv__stage--phone { gap: var(--space-2); justify-content: flex-start; overflow-x: auto; }
+  .pv__stage--phone img { max-width: none; }
+  .pv__stage--plan { justify-content: flex-start; }
+  .pv__stage--plan img { max-width: none; }
+  /* 좁은 화면: 자세히 보기는 그림 아래로 (그림보다 먼저 눈에 띄지 않게) */
+  .pv { display: flex; flex-direction: column; }
+  .pv__head { display: contents; }
+  .pv__tabs { margin-bottom: var(--space-2); }
+  .pv__cta { order: 1; margin-top: var(--space-3); justify-content: center; }
+}
