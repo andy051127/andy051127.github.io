@@ -83,9 +83,8 @@
 }
 .preview__step { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); min-width: 0; min-height: 0; margin: 0; }
 .preview__step img { flex: 0 1 auto; min-height: 0; width: auto; max-width: 100%; height: auto; border: var(--line-thin); background: var(--color-paper); }
-.preview__shot--phone img { height: 100%; object-fit: contain; object-position: bottom; }
-/* 기기 테두리가 이미 그려진 화면 */
-.preview__shot--framed img { border: 0; background: none; }
+/* 비율을 지키며 칸에 맞춘다. 아래 --space-5는 설명 줄 자리 */
+.preview__shot--phone img { flex: none; max-height: calc(100% - var(--space-5)); }
 /* 가로 화면은 비율이 달라도 설명 줄이 맞게 아래를 맞춘다 */
 .preview__shot--wide { grid-template-rows: auto; align-content: center; }
 .preview__shot--wide .preview__step { justify-content: flex-end; }

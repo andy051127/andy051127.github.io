@@ -5,7 +5,7 @@
   const P = new URL('../images/projects/', document.currentScript.src).href; // 페이지 위치와 상관없이 이 파일 기준
   // shots: 실제 화면을 사용자 흐름 순서로 [파일, 설명], kind: phone(세로) / wide(가로), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
   const DATA = {
-    hawe: { name: 'HA`WE', kind: 'phone', framed: true, shots: [['flow-1', '그룹 생성'], ['flow-2', '오늘의 미션'], ['flow-3', '잠긴 답'], ['flow-4', '미션 수행'], ['flow-5', '답 열람'], ['flow-6', '반응과 댓글']], cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
+    hawe: { name: 'HA`WE', kind: 'phone', shots: [['flow-1', '그룹 생성'], ['flow-2', '오늘의 미션'], ['flow-3', '잠긴 답'], ['flow-4', '미션 수행'], ['flow-5', '답 열람'], ['flow-6', '반응과 댓글']], cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
     pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [[4, '웨이팅 관리'], [1, '촬영 시작'], [2, '사진 촬영'], [5, '인화 관리']], cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
     ridely: { name: 'Ridely', kind: 'phone', shots: [[1, '주변 시설 검색'], [2, '관광지 보기'], [3, '코스 조건 입력'], [4, 'AI 코스 추천'], [5, '경유지 확인']], cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
     watchman: { name: 'Watchman', kind: 'wide', shots: [[2, '공부 시작'], [3, '집중도 측정'], [4, '공부 통계 확인']], cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
@@ -70,7 +70,7 @@
       <div class="preview__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면(${d.shots.map(s => s[1]).join(', ')}), 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
         ${plan(d.cols, false)}${plan(d.cols, true)}
         <span class="preview__tag preview__tag--plan" aria-hidden="true">구조</span>
-        <div class="preview__shot preview__shot--${d.kind}${d.framed ? ' preview__shot--framed' : ''}" style="--n: ${d.shots.length}">${d.shots.map(([file, text], n) => `<figure class="preview__step"><img src="${P}${key}/${file}.png" alt="" loading="lazy" draggable="false"><figcaption>${d.shots.length > 1 ? `${n + 1}. ` : ''}${text}</figcaption></figure>`).join('')}<span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
+        <div class="preview__shot preview__shot--${d.kind}" style="--n: ${d.shots.length}">${d.shots.map(([file, text], n) => `<figure class="preview__step"><img src="${P}${key}/${file}.png" alt="" loading="lazy" draggable="false"><figcaption>${d.shots.length > 1 ? `${n + 1}. ` : ''}${text}</figcaption></figure>`).join('')}<span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
         <div class="preview__line" aria-hidden="true"></div>
       </div>`);
     panel.id = id;
