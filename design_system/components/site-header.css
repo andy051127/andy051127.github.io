@@ -32,7 +32,7 @@
   font-size: var(--fs-label);
   text-decoration: none;
 }
-/* 프로젝트 상세: 목록으로 돌아가기. 본문 열이 시작하는 자리에 맞춘다 */
+/* 상세 페이지: 돌아가기. 본문 열이 시작하는 자리에 맞춘다 */
 .site-header__back {
   position: absolute;
   left: calc(var(--layout-pad) + var(--layout-rail) + var(--layout-gap));
