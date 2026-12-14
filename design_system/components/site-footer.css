@@ -12,5 +12,5 @@
 }
 .site-footer__logo { font-family: var(--font-label); font-size: var(--fs-label); text-decoration: none; }
 .site-footer__logo:hover { color: var(--color-ink); text-decoration: underline; }
-.site-footer__source { font-size: var(--fs-meta); }
-.site-footer__logo, .site-footer__source { display: inline-flex; align-items: center; min-height: var(--size-touch); }
+.site-footer__links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--fs-meta); }
+.site-footer__logo, .site-footer__links a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
