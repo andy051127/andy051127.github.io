@@ -1,4 +1,4 @@
-// A안: 프로젝트 줄을 누르면 바로 아래에 미리보기가 펼쳐진다. 한 번에 하나만 열린다.
+// A안: 프로젝트마다 줄 바로 아래에 미리보기가 늘 펼쳐져 있다.
 // 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면. 세로선을 옮겨 둘을 견준다 (기존 lab 4번 방식).
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
@@ -59,17 +59,9 @@
   const section = document.querySelector('#projects .section');
   const rows = [...section.querySelectorAll('.feature, .line-item:not(.line-item--note)')];
 
-  const items = rows.map(row => {
+  rows.forEach(row => {
     const link = row.querySelector('a'), href = link.getAttribute('href'), key = href.match(/(\w+)\.html/)[1], d = DATA[key];
     const id = `pv-${key}`;
-    row.classList.add('pv-row');
-
-    const toggle = el('button', 'pv-toggle', '<span class="pv-toggle__text">미리보기</span><span class="pv-toggle__sign" aria-hidden="true"></span>');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-controls', id);
-    toggle.setAttribute('aria-label', `${d.name} 미리보기`);
-    row.append(toggle);
-
     const shots = d.shots.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
     const panel = el('div', 'pv', `
       <div class="pv__head">
@@ -82,14 +74,13 @@
         <div class="pv__line" aria-hidden="true"></div>
       </div>`);
     panel.id = id;
-    panel.hidden = true;
     row.after(panel);
 
     // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
     const sheet = panel.querySelector('.pv__sheet');
     let cut = 50;
     const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); sheet.setAttribute('aria-valuenow', Math.round(v)); };
-    let move = glide(set, 50);
+    const move = glide(set, 50);
     const at = e => { const b = sheet.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width * 100, 0, 100); };
     sheet.addEventListener('pointermove', e => {
       if (e.pointerType === 'mouse' ? !moved : !sheet.hasPointerCapture(e.pointerId)) return;
@@ -102,26 +93,5 @@
       if (d === undefined) return;
       e.preventDefault(); move(clamp(cut + d, 0, 100));
     });
-    // 열 때: 구조만 보이는 상태에서 화면이 왼쪽 절반까지 밀려 들어온다
-    const sweep = () => { move = glide(set, still ? 50 : 0); move(50); };
-    return { row, toggle, panel, sweep };
   });
-
-  let cur = null;
-  const open = (o, play = true) => {
-    cur = cur === o ? null : o;
-    for (const v of items) {
-      const on = v === cur;
-      v.row.classList.toggle('is-open', on);
-      v.toggle.setAttribute('aria-expanded', on);
-      v.panel.hidden = !on;
-      if (on && play) v.sweep();
-    }
-  };
-  for (const o of items) {
-    o.toggle.addEventListener('click', () => open(o));
-    // 줄의 빈 곳을 눌러도 열고 닫는다. 이름(링크)은 상세 페이지로 간다
-    o.row.addEventListener('click', e => { if (!e.target.closest('a, button')) open(o); });
-  }
-  open(items[0], false); // 처음에는 대표작만 펼쳐 둔다
 })();
