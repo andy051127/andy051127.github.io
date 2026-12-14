@@ -34,6 +34,30 @@ a:focus-visible {
   outline-offset: 0;
 }
 
+/* 밑줄 긋기: site.js가 링크 글자를 link-line으로 감싼다. 평소에는 옅은 1px, 올리면 왼쪽에서 오른쪽으로 잉크색 선이 그어진다.
+   스크립트가 없으면 위의 밑줄을 그대로 쓴다 */
+a.is-lined, a.is-lined * { text-decoration: none !important; }
+.link-line {
+  --rest: 100%;
+  --draw: 0%;
+  padding-bottom: 1px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / var(--draw) var(--line-thick-w) no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 55%, transparent), color-mix(in srgb, currentColor 55%, transparent)) 0 100% / var(--rest) var(--link-underline) no-repeat;
+  transition: background-size var(--motion-hover);
+}
+/* 메뉴, 목차, 하단 바, 로고는 평소에 밑줄이 없다 */
+:is(.site-header, .toc, .pager, .site-footer__logo) .link-line { --rest: 0%; }
+@media (hover: hover) { a:hover .link-line { --draw: 100%; } }
+a:is(:focus-visible, [aria-current]) .link-line { --rest: 0%; --draw: 0%; }
+
+/* 화살표: 올리면 가는 방향으로 조금 움직인다 */
+.arrow { display: inline-block; transition: transform var(--motion-hover); }
+@media (hover: hover) {
+  a:hover .arrow { transform: translateX(var(--space-1)); }
+  a:hover .arrow--prev { transform: translateX(calc(-1 * var(--space-1))); }
+}
+
 /* 복사 링크 (site.js가 a[data-copy]에 붙인다, 11장): 결과를 링크 위에 반전으로 덮어 1.5초 보여 준다.
    다른 글자와 겹치지 않도록 링크 자리 안에서만 보인다 */
 .has-copy { position: relative; }

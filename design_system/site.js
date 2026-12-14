@@ -1,6 +1,21 @@
 // site.js: 모든 페이지에 쓰는 작은 인터랙션 (README 11장)
 // 스크립트가 없어도 내용과 링크는 그대로 쓸 수 있다.
 
+// 링크: 글자를 감싸 밑줄이 그어지게 하고, 화살표에 이름을 붙인다 (base.css)
+document.querySelectorAll('a:not(.cta)').forEach(link => {
+  const text = link.querySelector('.site-header__label, .pager__title') || link;
+  const line = document.createElement('span'), wrap = document.createElement('span');
+  line.className = 'link-line';
+  line.append(...text.childNodes);
+  wrap.append(line); // inline-flex 링크에서도 밑줄이 글자 바로 아래에 오게 한 번 더 감싼다
+  text.append(wrap);
+  link.classList.add('is-lined');
+});
+document.querySelectorAll('.cta > [aria-hidden], .pager__arrow, .site-header__back > [aria-hidden]').forEach(arrow => {
+  arrow.classList.add('arrow');
+  arrow.classList.toggle('arrow--prev', arrow.textContent === '←');
+});
+
 // 목차: 지금 읽는 섹션의 목차 링크에 aria-current를 붙인다 (반전으로 표시).
 // 화면 위에서 30% 지점을 지난 마지막 섹션을 지금 섹션으로 본다. 페이지 끝에 닿으면 마지막 섹션.
 document.querySelectorAll('.toc').forEach(toc => {
@@ -9,6 +24,19 @@ document.querySelectorAll('.toc').forEach(toc => {
     .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
     .filter(item => item.section);
   if (!items.length) return;
+
+  // 검은 칸을 지금 항목 자리에 둔다. 처음 자리는 움직임 없이 잡는다
+  const list = toc.querySelector('.toc__list'), mark = document.createElement('li');
+  mark.className = 'toc__mark';
+  mark.setAttribute('aria-hidden', 'true');
+  list.prepend(mark);
+  const place = () => {
+    if (!current) return;
+    const a = current.link.getBoundingClientRect(), b = list.getBoundingClientRect(), ring = parseFloat(getComputedStyle(list).getPropertyValue('--focus-ring'));
+    mark.style.width = `${a.width + ring * 2}px`;
+    mark.style.height = `${a.height + ring * 2}px`;
+    mark.style.transform = `translate(${a.left - b.left - ring}px, ${a.top - b.top - ring}px)`;
+  };
 
   let current = null, frame = 0;
   const update = () => {
@@ -22,10 +50,14 @@ document.querySelectorAll('.toc').forEach(toc => {
     if (current) current.link.removeAttribute('aria-current');
     next.link.setAttribute('aria-current', 'location');
     current = next;
+    place();
   };
   addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
   addEventListener('resize', update);
   update();
+  new ResizeObserver(place).observe(list); // 폭이 바뀌거나 글꼴이 늦게 들어왔을 때
+  document.fonts.ready.then(place);
+  setTimeout(() => mark.classList.add('is-ready'), 300);
 });
 
 // 상단 메뉴: 메뉴 아래 끝에 걸친 바탕을 따라간다. 도면지(첫 화면, 프로젝트 배너)면 도면지,

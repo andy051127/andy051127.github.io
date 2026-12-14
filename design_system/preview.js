@@ -150,12 +150,20 @@
     show(0);
   });
 
-  // 줄마다 따로 열고 닫는다
+  // 줄마다 따로 열고 닫는다. 높이가 펼쳐지고 접히며, 도중에 다시 누르면 그 자리에서 이어진다
+  const zero = { height: 0, marginTop: 0, marginBottom: 0 };
+  const size = p => { const c = getComputedStyle(p); return { height: c.height, marginTop: c.marginTop, marginBottom: c.marginBottom }; };
   const open = o => {
-    const on = o.panel.hidden;
+    const p = o.panel, on = o.toggle.getAttribute('aria-expanded') !== 'true', from = p.hidden ? zero : size(p);
     o.row.classList.toggle('is-open', on);
     o.toggle.setAttribute('aria-expanded', on);
-    o.panel.hidden = !on;
+    o.anim?.cancel();
+    p.hidden = false;
+    p.style.overflow = 'clip';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 시간과 곡선은 tokens.css의 --motion-open과 같다
+    o.anim = p.animate([from, on ? size(p) : zero], { duration: still ? 0 : 250, easing: 'cubic-bezier(.3, 0, .2, 1)' });
+    o.anim.onfinish = () => { o.anim = null; p.style.overflow = ''; p.hidden = !on; };
   };
   for (const o of items) {
     o.toggle.addEventListener('click', () => open(o));
