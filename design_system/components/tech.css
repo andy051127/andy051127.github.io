@@ -1,16 +1,30 @@
-/* 16. tech: 기술 스택. 분류 | 기술 이름 한 줄, 그 아래 로고 한 줄 */
+/* 16. tech: 기술 스택. 분류 | 로고와 이름을 묶은 상자 목록. 분류 사이는 옅은 가로선 */
 .tech__group {
   display: grid;
   grid-template-columns: var(--size-key-l) minmax(0, 1fr);
   column-gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-5);
 }
-.tech__group + .tech__group { margin-top: var(--space-6); }
+.tech__group + .tech__group { border-top: var(--line-thin); }
+.tech__group:first-child { padding-top: 0; }
+.tech__group:last-child { padding-bottom: 0; }
 .tech__label { font-size: var(--fs-body); line-height: var(--lh-body); }
-.tech__names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
-.tech__logos { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
-.tech__logos img { width: var(--size-logo); height: var(--size-logo); }
+
+.tech__items { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tech__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-lg);
+  padding-inline: var(--space-3);
+  border: var(--line-thin);
+  background: var(--color-paper);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-snug);
+}
+.tech__item img { width: var(--size-logo); height: var(--size-logo); flex: none; }
 
 @media (max-width: 640px) {
-  .tech__group { grid-template-columns: minmax(0, 1fr); }
-  .tech__group + .tech__group { margin-top: var(--space-5); }
+  .tech__group { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
 }

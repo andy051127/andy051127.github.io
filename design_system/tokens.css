@@ -81,7 +81,7 @@
 
   /* 부품 크기 (7장, 9장) */
   --size-photo: 264px;        /* 소개 사진 폭 */
-  --size-logo: 26px;          /* 기술 로고 */
+  --size-logo: 20px;          /* 기술 상자 안 로고 */
   --size-history: 360px;      /* 활동 내역 칸 높이 */
   --size-history-year: 120px;
   --size-records-side: 320px; /* 자격증 열 폭 */
