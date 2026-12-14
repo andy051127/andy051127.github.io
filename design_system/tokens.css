@@ -7,7 +7,7 @@
   --color-rule: #B7B7B1;
   --color-hover: #60605B;
   --color-draft: #DCDDD8; /* 첫 화면 도면지 */
-  --color-band: #E4E4DF; /* 기술 스택 띠. 종이와 도면지 사이 */
+  --color-band: #E7E7E2; /* 기술 스택, 개발 워크플로 띠. 종이보다 한 단계 짙게 */
 
   /* 글꼴 (4장) */
   --font-body: 'SUIT Variable', system-ui, sans-serif;
