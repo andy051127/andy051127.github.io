@@ -1,14 +1,14 @@
 // 프로젝트 미리보기 (README 7장, 9장 preview). 대표작은 늘 펼쳐 두고, 나머지는 줄 끝 "미리보기 +"로 줄마다 따로 연다.
-// 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 원통에 붙어 천천히 도는 실제 화면. 세로선을 옮겨 둘을 견준다.
+// 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면. 세로선을 옮겨 둘을 견준다.
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
   const P = new URL('../images/projects/', document.currentScript.src).href; // 페이지 위치와 상관없이 이 파일 기준
-  // shots: 실제 화면 (원통 둘레에 붙어 천천히 돈다), kind: phone(세로) / wide(가로), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
+  // shots: 실제 화면, kind: phone(세로 3장 나란히) / wide(가로 1장), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
   const DATA = {
-    hawe: { name: 'HA`WE', kind: 'phone', shots: [1, 2, 3, 4, 5].map(n => `${P}hawe/${n}.png`), cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
-    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [1, 2, 3, 4, 5].map(n => `${P}pikcha/${n}.png`), cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
-    ridely: { name: 'Ridely', kind: 'phone', shots: [1, 2, 3, 4, 5].map(n => `${P}ridely/${n}.png`), cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
-    watchman: { name: 'Watchman', kind: 'wide', shots: [1, 2, 3, 4, 5, 6].map(n => `${P}watchman/${n}.png`), cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
+    hawe: { name: 'HA`WE', kind: 'phone', shots: [1, 3, 4].map(n => `${P}hawe/${n}.png`), cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
+    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [`${P}pikcha/1.png`], cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
+    ridely: { name: 'Ridely', kind: 'phone', shots: [1, 2, 4].map(n => `${P}ridely/${n}.png`), cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
+    watchman: { name: 'Watchman', kind: 'wide', shots: [`${P}watchman/2.png`], cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
     tripic: { name: 'Tripic', kind: 'phone', shots: [`${P}tripic/1.png`], cols: [['Flutter 앱'], ['Auth', 'Firestore', 'Storage', 'Maps']] },
   };
   const el = (tag, cls, html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
@@ -56,49 +56,6 @@
     return `<svg class="preview__plan preview__plan--${vert ? 'v' : 'h'}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines}${boxes}</svg>`;
   };
 
-  // 화면 원통: 화면들을 세로 원통의 바깥 둘레에 붙이고 천천히 돌린다. 앞쪽은 원래 크기, 옆으로 갈수록
-  // 뒤로 휘어 작아지고 흐려진다. 원통 지름은 칸 폭쯤이 되도록 장 수를 반복해 맞춘다
-  const rings = [];
-  const SPEED = 36; // 앞면이 1초에 움직이는 거리(px). 오른쪽으로
-  const cylinder = (shot, srcs, kind) => {
-    const ring = el('div', 'preview__ring');
-    shot.prepend(ring);
-    const o = { ring, cards: [], a: 0, r: 0, step: 0, on: false };
-    const build = () => {
-      const pad = parseFloat(getComputedStyle(shot).paddingTop) || 0, W = shot.clientWidth, H = shot.clientHeight - pad * 2;
-      if (!W || H <= 0) return;
-      const w = H * (kind === 'phone' ? .46 : 1.6), gap = w * .18;
-      let n = Math.max(srcs.length, Math.ceil(Math.PI * W * 1.1 / (w + gap)));
-      if (n < 6) n = 6;
-      o.r = n * (w + gap) / (2 * Math.PI); o.step = 2 * Math.PI / n;
-      ring.replaceChildren(...Array.from({ length: n }, (_, i) => {
-        const img = el('img'); img.src = srcs[i % srcs.length]; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-        img.style.cssText = `width:${w}px;height:${H}px;margin-left:${-w / 2}px;top:${pad}px`;
-        return img;
-      }));
-      o.cards = [...ring.children];
-      ring.style.transform = `translateZ(${-o.r}px)`;
-      draw(o);
-    };
-    new ResizeObserver(build).observe(shot);
-    new IntersectionObserver(([e]) => { o.on = e.isIntersecting; if (o.on) wake(); }).observe(shot);
-    rings.push(o);
-  };
-  const draw = o => o.cards.forEach((c, i) => {
-    const t = i * o.step + o.a, cos = Math.cos(t);
-    c.style.transform = `rotateY(${t}rad) translateZ(${o.r}px)`;
-    c.style.opacity = clamp((cos - .05) / .55, 0, 1); // 옆으로 돌아갈수록 흐려지고, 뒤쪽은 보이지 않는다
-  });
-  let last = 0, raf = 0;
-  const spin = now => {
-    raf = 0;
-    const dt = Math.min((now - (last || now)) / 1000, .1); last = now;
-    let busy = false;
-    for (const o of rings) if (o.on && o.cards.length && o.ring.offsetParent) { o.a += SPEED / o.r * dt; draw(o); busy = true; }
-    if (busy) raf = requestAnimationFrame(spin); else last = 0;
-  };
-  const wake = () => { if (!still) raf ||= requestAnimationFrame(spin); };
-
   const section = document.querySelector('#projects .section');
   const rows = [...section.querySelectorAll('.feature, .line-item:not(.line-item--note)')];
 
@@ -113,12 +70,11 @@
       <div class="preview__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
         ${plan(d.cols, false)}${plan(d.cols, true)}
         <span class="preview__tag preview__tag--plan" aria-hidden="true">구조</span>
-        <div class="preview__shot preview__shot--${d.kind}"><span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
+        <div class="preview__shot preview__shot--${d.kind}">${d.shots.map(src => `<img src="${src}" alt="" loading="lazy">`).join('')}<span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
         <div class="preview__line" aria-hidden="true"></div>
       </div>`);
     panel.id = id;
     row.after(panel);
-    cylinder(panel.querySelector('.preview__shot'), d.shots, d.kind);
 
     // 대표작이 아닌 줄: 끝에 "미리보기 +" 버튼, 처음에는 닫혀 있다
     if (!row.classList.contains('feature')) {
@@ -158,7 +114,6 @@
     o.row.classList.toggle('is-open', on);
     o.toggle.setAttribute('aria-expanded', on);
     o.panel.hidden = !on;
-    if (on) wake();
   };
   for (const o of items) {
     o.toggle.addEventListener('click', () => open(o));
