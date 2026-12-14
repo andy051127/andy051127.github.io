@@ -64,26 +64,3 @@ document.querySelectorAll('.history').forEach(box => {
   rule.addEventListener('pointermove', event => { if (rule.hasPointerCapture(event.pointerId)) jump(event); });
   update();
 });
-
-// 복사: data-copy가 있는 요소 뒤에 "복사" 버튼을 붙인다. 누르면 값을 복사하고
-// 버튼 옆에 결과("복사됨")를 1.5초 동안 반전으로 보여 준다.
-document.querySelectorAll('[data-copy]').forEach(el => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'copy';
-  button.textContent = '복사';
-  button.setAttribute('aria-label', `${el.dataset.copy} 복사`);
-  const status = document.createElement('span');
-  status.className = 'copy__status';
-  status.setAttribute('role', 'status');
-  el.after(' ', button, status);
-
-  let timer = 0;
-  button.addEventListener('click', async () => {
-    let ok = true;
-    try { await navigator.clipboard.writeText(el.dataset.copy); } catch { ok = false; }
-    status.textContent = ok ? '복사됨' : '복사하지 못함';
-    clearTimeout(timer);
-    timer = setTimeout(() => { status.textContent = ''; }, 1500);
-  });
-});
