@@ -15,7 +15,22 @@
 .handoff__doc text { font-weight: 600; fill: var(--color-paper); }
 
 /* 단계 버튼: 위의 선이 지금 단계를 알린다 */
-.handoff__steps { list-style: none; display: flex; flex-wrap: wrap; margin: var(--space-4) 0 0; padding: 0; }
+.handoff__nav { position: relative; display: flex; margin-top: var(--space-4); }
+/* 이전, 다음: 상세 페이지 화면 넘겨 보기(screens__btn)와 같은 모양 */
+.handoff__btn {
+  all: unset;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-touch-lg);
+  height: var(--size-touch-lg);
+  font-size: var(--fs-lead);
+  cursor: pointer;
+}
+.handoff__btn:hover { color: var(--color-hover); }
+.handoff__btn[aria-disabled=true] { color: var(--color-rule); cursor: default; }
+.handoff__btn:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+.handoff__steps { flex: 1; list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; }
 .handoff__steps li { flex: 1 1 0; margin: 0; }
 .handoff__step {
   all: unset;
@@ -43,4 +58,7 @@
 @media (max-width: 640px) {
   .handoff__sheet { padding: var(--space-4) var(--space-3); }
   .handoff__steps li { flex: 0 0 calc(100% / 3); }
+  /* 버튼은 단계 둘째 줄의 빈 칸에 */
+  .handoff__btn { position: absolute; right: 0; bottom: 0; }
+  .handoff__btn:first-child { right: var(--size-touch-lg); }
 }

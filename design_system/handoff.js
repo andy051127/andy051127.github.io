@@ -14,9 +14,11 @@ document.querySelectorAll('.handoff').forEach(box => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   box.innerHTML = `<div class="handoff__sheet"><svg role="img" aria-label="Developer, Claude Code, .agent 폴더, Codex가 문서를 주고받는 순서"></svg></div>
+    <div class="handoff__nav"><button class="handoff__btn" type="button" aria-label="이전 단계"><span aria-hidden="true">←</span></button>
     <ol class="handoff__steps">${STEPS.map(([name], i) => `<li><button class="handoff__step" type="button">${i + 1}. ${name}</button></li>`).join('')}</ol>
+    <button class="handoff__btn" type="button" aria-label="다음 단계"><span aria-hidden="true">→</span></button></div>
     <div class="handoff__notes" aria-live="polite">${STEPS.map(([, , , , who, text]) => `<p class="handoff__note"><strong>${who}</strong> ${text}</p>`).join('')}</div>`;
-  const svg = box.querySelector('svg'), steps = [...box.querySelectorAll('.handoff__step')], notes = [...box.querySelectorAll('.handoff__note')];
+  const svg = box.querySelector('svg'), steps = [...box.querySelectorAll('.handoff__step')], notes = [...box.querySelectorAll('.handoff__note')], [prev, next] = box.querySelectorAll('.handoff__btn');
   let now = 0, raf = 0, width = 0, center, port, rail, wide;
 
   // 칸 폭에 맞춰 그린다. 넓으면 상자가 가로로, 좁으면 세로로 놓이고 문서는 상자 옆 길을 따라 움직인다
@@ -56,6 +58,8 @@ document.querySelectorAll('.handoff').forEach(box => {
     now = i;
     steps.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     notes.forEach((p, n) => p.classList.toggle('is-on', n === i));
+    prev.setAttribute('aria-disabled', i === 0);
+    next.setAttribute('aria-disabled', i === STEPS.length - 1);
     svg.querySelector('.handoff__line').setAttribute('d', svg.line(from, to));
     const c = center(to);
     svg.querySelector('.handoff__head').setAttribute('d', wide ? `M${c - 6} ${port + 11}L${c} ${port + 1}L${c + 6} ${port + 11}` : `M${port + 11} ${c - 6}L${port + 1} ${c}L${port + 11} ${c + 6}`);
@@ -73,6 +77,9 @@ document.querySelectorAll('.handoff').forEach(box => {
   };
 
   steps.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+  const turn = d => { if (steps[now + d]) show(now + d, true); };
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
   // ←→: 그림이 화면에 보이면 먼저 누르지 않아도 된다. 다른 링크나 버튼에 포커스가 있으면 건드리지 않는다
   addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], inBox = box.contains(document.activeElement);
@@ -80,9 +87,8 @@ document.querySelectorAll('.handoff').forEach(box => {
     const r = svg.getBoundingClientRect(), mid = r.top + r.height / 2;
     if (!inBox && (mid < 0 || mid > innerHeight)) return;
     e.preventDefault();
-    if (!steps[now + d]) return;
-    show(now + d, true);
-    if (inBox) steps[now].focus();
+    turn(d);
+    if (steps.includes(document.activeElement)) steps[now].focus();
   });
   const fit = () => {
     const w = Math.floor(svg.getBoundingClientRect().width);
