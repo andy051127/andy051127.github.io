@@ -28,7 +28,6 @@
   };
 
   // 간소화한 구조도: 단계마다 상자를 나란히 두고, 앞 단계의 모든 상자와 꺾은선으로 잇는다.
-  // 처음 보일 때 선이 그려지고, 세로선이 지나가는 상자는 반전되며 그 상자에 이어진 선만 남는다.
   // 넓은 화면은 왼쪽에서 오른쪽으로(960x400), 좁은 화면은 위에서 아래로(420x520) 흐른다
   const plan = (cols, vert) => {
     const W = vert ? 420 : 960, H = vert ? 520 : 400, h = vert ? 44 : 52, k = cols.length;
@@ -46,18 +45,15 @@
         box.push(c.map((t, j) => ({ t, w, x: x0 + j * (w + g), y: y0 + n * step })));
       });
     }
-    // 선마다 앞뒤 상자 번호(data-a, data-b)를 달고, 그 위로 작은 점(요청)이 앞 단계에서 뒤 단계로 흐른다
-    let lines = '', dots = '', boxes = '', k2 = 0;
+    let lines = '', boxes = '';
     box.forEach((c, n) => {
-      if (n) box[n - 1].forEach((a, i) => c.forEach((b, j) => {
-        const d = !vert ? (m => `M${a.x + a.w} ${a.y + h / 2}H${m}V${b.y + h / 2}H${b.x}`)((a.x + a.w + b.x) / 2)
-          : (m => `M${a.x + a.w / 2} ${a.y + h}V${m}H${b.x + b.w / 2}V${b.y}`)((a.y + h + b.y) / 2);
-        lines += `<path d="${d}" pathLength="1" style="--n:${n}" data-a="${n - 1}-${i}" data-b="${n}-${j}"/>`;
-        if (!still) dots += `<circle r="3.5" data-a="${n - 1}-${i}" data-b="${n}-${j}"><animateMotion dur="2.4s" begin="${-(k2++ * .55) % 2.4}s" repeatCount="indefinite" path="${d}"/></circle>`;
-      }));
-      c.forEach((b, j) => { boxes += `<g data-id="${n}-${j}" style="--n:${n}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}"/><text x="${b.x + b.w / 2}" y="${b.y + h / 2 + 5}">${b.t}</text></g>`; });
+      if (n) for (const a of box[n - 1]) for (const b of c) {
+        if (!vert) { const m = (a.x + a.w + b.x) / 2; lines += `<path d="M${a.x + a.w} ${a.y + h / 2}H${m}V${b.y + h / 2}H${b.x}"/>`; }
+        else { const m = (a.y + h + b.y) / 2; lines += `<path d="M${a.x + a.w / 2} ${a.y + h}V${m}H${b.x + b.w / 2}V${b.y}"/>`; }
+      }
+      for (const b of c) boxes += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}"/><text x="${b.x + b.w / 2}" y="${b.y + h / 2 + 5}">${b.t}</text>`;
     });
-    return `<svg class="preview__plan preview__plan--${vert ? 'v' : 'h'}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines}<g class="preview__dots">${dots}</g>${boxes}</svg>`;
+    return `<svg class="preview__plan preview__plan--${vert ? 'v' : 'h'}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines}${boxes}</svg>`;
   };
 
   // 화면 원통: 화면들을 세로 원통의 바깥 둘레에 붙이고 천천히 돌린다. 앞쪽은 원래 크기, 옆으로 갈수록
@@ -65,11 +61,9 @@
   const rings = [];
   const SPEED = 36; // 앞면이 1초에 움직이는 거리(px). 오른쪽으로
   const cylinder = (shot, srcs, kind) => {
-    const ring = el('div', 'preview__ring'), count = el('span', 'preview__count');
-    count.setAttribute('aria-hidden', 'true');
-    const stage = el('div', 'preview__stage'); stage.append(ring);
-    shot.prepend(stage); shot.append(count);
-    const o = { ring, count, len: srcs.length, cards: [], a: 0, r: 0, step: 0, on: false, front: -1 };
+    const ring = el('div', 'preview__ring');
+    shot.prepend(ring);
+    const o = { ring, cards: [], a: 0, r: 0, step: 0, on: false };
     const build = () => {
       const pad = parseFloat(getComputedStyle(shot).paddingTop) || 0, W = shot.clientWidth, H = shot.clientHeight - pad * 2;
       if (!W || H <= 0) return;
@@ -78,7 +72,7 @@
       if (n < 6) n = 6;
       o.r = n * (w + gap) / (2 * Math.PI); o.step = 2 * Math.PI / n;
       ring.replaceChildren(...Array.from({ length: n }, (_, i) => {
-        const img = el('img'); img.src = srcs[(n - i) % n % srcs.length]; // 오른쪽으로 돌 때 01, 02, 03 순서로 앞에 온다 img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        const img = el('img'); img.src = srcs[i % srcs.length]; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
         img.style.cssText = `width:${w}px;height:${H}px;margin-left:${-w / 2}px;top:${pad}px`;
         return img;
       }));
@@ -90,30 +84,17 @@
     new IntersectionObserver(([e]) => { o.on = e.isIntersecting; if (o.on) wake(); }).observe(shot);
     rings.push(o);
   };
-  const draw = o => {
-    const n = o.cards.length, front = ((Math.round(-o.a / o.step) % n) + n) % n;
-    o.cards.forEach((c, i) => {
-      const t = i * o.step + o.a, cos = Math.cos(t);
-      c.style.transform = `rotateY(${t}rad) translateZ(${o.r}px)`;
-      // 옆으로 돌아갈수록 어두워지며 흐려지고, 뒤쪽은 보이지 않는다
-      c.style.opacity = clamp((cos - .05) / .5, 0, 1);
-      c.style.filter = `brightness(${(.6 + .4 * clamp(cos, 0, 1) ** 2).toFixed(3)})`;
-    });
-    // 가장 앞의 화면: 잉크 테두리, 아래에 몇 번째 화면인지 (앞 화면을 따라 바뀐다)
-    if (front !== o.front) {
-      o.cards[o.front]?.classList.remove('is-front'); o.cards[front].classList.add('is-front'); o.front = front;
-      o.count.textContent = `${String((n - front) % n % o.len + 1).padStart(2, '0')} / ${String(o.len).padStart(2, '0')}`;
-    }
-  };
-  // 평소에는 천천히 돌고(SPEED), 스크롤하면 그만큼 밀렸다가 1초쯤에 걸쳐 원래 속도로 돌아온다
-  let last = 0, raf = 0, kick = 0, lastY = scrollY;
-  addEventListener('scroll', () => { kick = clamp(kick + (scrollY - lastY) * 6, -1600, 1600); lastY = scrollY; wake(); }, { passive: true });
+  const draw = o => o.cards.forEach((c, i) => {
+    const t = i * o.step + o.a, cos = Math.cos(t);
+    c.style.transform = `rotateY(${t}rad) translateZ(${o.r}px)`;
+    c.style.opacity = clamp((cos - .05) / .55, 0, 1); // 옆으로 돌아갈수록 흐려지고, 뒤쪽은 보이지 않는다
+  });
+  let last = 0, raf = 0;
   const spin = now => {
     raf = 0;
     const dt = Math.min((now - (last || now)) / 1000, .1); last = now;
-    kick *= Math.exp(-dt / .35);
     let busy = false;
-    for (const o of rings) if (o.on && o.cards.length && o.ring.offsetParent) { o.a += (SPEED + Math.abs(kick)) / o.r * dt; draw(o); busy = true; }
+    for (const o of rings) if (o.on && o.cards.length && o.ring.offsetParent) { o.a += SPEED / o.r * dt; draw(o); busy = true; }
     if (busy) raf = requestAnimationFrame(spin); else last = 0;
   };
   const wake = () => { if (!still) raf ||= requestAnimationFrame(spin); };
@@ -155,22 +136,7 @@
     // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
     const sheet = panel.querySelector('.preview__sheet');
     let cut = 50;
-    // 세로선이 지나가는 상자를 찾아 반전하고, 그 상자에 이어진 선만 진하게 남긴다
-    const scan = v => {
-      const svg = [...sheet.querySelectorAll('.preview__plan')].find(g => g.getBoundingClientRect().width);
-      if (!svg) return;
-      const b = sheet.getBoundingClientRect(), x = b.left + b.width * v / 100, on = new Set();
-      for (const g of svg.querySelectorAll('g[data-id]')) {
-        const r = g.getBoundingClientRect(), hit = r.left <= x && x <= r.right;
-        g.classList.toggle('is-on', hit); if (hit) on.add(g.dataset.id);
-      }
-      for (const p of svg.querySelectorAll('[data-a]')) p.classList.toggle('is-on', on.has(p.dataset.a) || on.has(p.dataset.b));
-      svg.classList.toggle('is-focus', on.size > 0);
-    };
-    const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); sheet.setAttribute('aria-valuenow', Math.round(v)); scan(v); };
-    // 처음 보일 때 구조도를 그린다 (선이 그려지고 상자가 단계 순서로 나타난다)
-    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { sheet.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .3 }).observe(sheet);
-    new ResizeObserver(() => scan(cut)).observe(sheet);
+    const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); sheet.setAttribute('aria-valuenow', Math.round(v)); };
     const move = glide(set, 50);
     const at = e => { const b = sheet.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width * 100, 0, 100); };
     sheet.addEventListener('pointermove', e => {
