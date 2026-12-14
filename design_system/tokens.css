@@ -7,6 +7,7 @@
   --color-rule: #B7B7B1;
   --color-hover: #60605B;
   --color-draft: #DCDDD8; /* 첫 화면 도면지 */
+  --color-band: var(--color-draft); /* 기술 스택 띠. 결 없이 바탕색만 */
 
   /* 글꼴 (4장) */
   --font-body: 'SUIT Variable', system-ui, sans-serif;

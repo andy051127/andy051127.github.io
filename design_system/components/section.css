@@ -19,6 +19,15 @@
 }
 .section--detail .section__body > * + * { margin-top: var(--space-5); }
 
+/* 띠: 화면 폭 전체를 한 단계 짙은 바탕으로 깔아 앞뒤 섹션과 나눈다 (기술 스택) */
+.section--band {
+  padding-top: var(--layout-section);
+  margin-bottom: var(--layout-section);
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
+}
+
 /* 3열 중 2열 | 1열. 프로젝트 3열과 같은 선에 맞는다 */
 .section__split {
   display: grid;
