@@ -65,9 +65,26 @@
 
 .preview__plan { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-body); font-size: 15px; font-weight: 600; }
 .preview__plan--v { display: none; font-size: 14px; }
-.preview__plan rect { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.3; }
-.preview__plan path { fill: none; stroke: var(--color-ink); stroke-width: 1.3; }
-.preview__plan text { fill: var(--color-ink); text-anchor: middle; }
+.preview__plan rect { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.3; transition: fill .2s; }
+.preview__plan path { fill: none; stroke: var(--color-ink); stroke-width: 1.3; transition: opacity .2s, stroke-width .2s; }
+.preview__plan text { fill: var(--color-ink); text-anchor: middle; transition: fill .2s; }
+.preview__plan g { transition: opacity .2s; }
+.preview__dots circle { fill: var(--color-ink); transition: opacity .2s; }
+/* 처음 보일 때: 선이 앞 단계부터 그려지고, 상자가 단계 순서로 나타난다. 요청 점은 다 그려진 뒤에 */
+.preview__sheet:not(.is-drawn) .preview__plan :is(g, .preview__dots) { opacity: 0; }
+.preview__sheet:not(.is-drawn) .preview__plan path { stroke-dashoffset: 1; }
+.preview__plan path { stroke-dasharray: 1; }
+.preview__sheet.is-drawn .preview__plan path { animation: preview-draw .6s calc(var(--n) * .25s) ease-out both; }
+.preview__sheet.is-drawn .preview__plan g[data-id] { animation: preview-show .3s calc(var(--n) * .25s) ease-out both; }
+.preview__sheet.is-drawn .preview__dots { animation: preview-show .4s 1.2s both; }
+@keyframes preview-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes preview-show { from { opacity: 0; } }
+/* 세로선이 지나가는 상자: 반전. 이어진 선과 요청 점만 남기고 나머지는 옅게 */
+.preview__plan g.is-on rect { fill: var(--color-ink); }
+.preview__plan g.is-on text { fill: var(--color-paper); }
+.preview__plan path.is-on { stroke-width: 2.4; }
+.preview__plan.is-focus path:not(.is-on), .preview__plan.is-focus circle:not(.is-on) { opacity: .2; }
+.preview__plan.is-focus g[data-id]:not(.is-on) { opacity: .55; }
 
 .preview__shot {
   position: absolute;
@@ -78,10 +95,18 @@
   clip-path: inset(0 calc(100% - var(--cut)) 0 0);
 }
 /* 화면 원통: 원근 안에서 화면들을 세로 원통 바깥 둘레에 붙인다. 위치와 투명도는 preview.js가 매 프레임 정한다 */
-.preview__shot { perspective: 1400px; perspective-origin: 50% 50%; }
+/* 무대: 원근을 주고, 양 끝은 바탕색으로 사라지게 (원통 옆면이 칸 끝에서 잘려 보이지 않도록) */
+.preview__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  -webkit-mask: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
 .preview__ring { position: absolute; inset: 0 auto 0 50%; width: 0; transform-style: preserve-3d; }
 .preview__ring img {
   position: absolute;
+  transition: border-color .3s;
   left: 0;
   max-width: none; /* 원통 축(폭 0)에 묶이지 않게 */
   object-fit: cover;
@@ -90,6 +115,9 @@
   background: var(--color-paper);
   backface-visibility: hidden;
 }
+.preview__ring img.is-front { border-color: var(--color-ink); }
+/* 앞 화면 번호: 칸 아래 가운데 */
+.preview__count { position: absolute; left: 50%; bottom: var(--space-1); transform: translateX(-50%); font-size: var(--fs-micro); line-height: var(--lh-body); letter-spacing: .08em; color: var(--color-ink-2); }
 
 /* 세로선과 가운데 손잡이 */
 .preview__line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--color-ink); pointer-events: none; }
@@ -118,8 +146,8 @@
 @media (max-width: 640px) {
   .preview__plan--h { display: none; }
   .preview__plan--v { display: block; }
-  .preview__shot { padding-block: var(--space-6) var(--space-3); }
-  .preview__shot { perspective: 900px; }
+  .preview__shot { padding-block: var(--space-6) var(--space-5); }
+  .preview__stage { perspective: 900px; }
   /* 좁은 화면: 자세히 보기는 그림 아래로 (그림보다 먼저 눈에 띄지 않게) */
   .preview { display: flex; flex-direction: column; }
   .preview__head { display: contents; }
