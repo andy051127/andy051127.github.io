@@ -1,21 +1,65 @@
-// A안: 프로젝트 줄을 누르면 바로 아래에 미리보기(화면 / 구조)가 펼쳐진다. 한 번에 하나만 열린다.
-// 스크롤이나 마우스 올림에는 반응하지 않고, 누를 때만 바뀐다.
+// A안: 프로젝트 줄을 누르면 바로 아래에 미리보기가 펼쳐진다. 한 번에 하나만 열린다.
+// 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면. 세로선을 옮겨 둘을 견준다 (기존 lab 4번 방식).
+// 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
-  const P = '../images/projects/', D = '../images/diagrams/';
-  // 화면: [이미지들, 모양] (phone: 세로 화면 여러 장, wide: 가로 화면 한 장)
+  const P = '../images/projects/';
+  // shots: 실제 화면, kind: phone(세로 여러 장) / wide(가로 한 장), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
   const DATA = {
-    hawe: { name: 'HA`WE', shots: [P + 'hawe/1.png', P + 'hawe/3.png', P + 'hawe/4.png'], kind: 'phone' },
-    pikcha: { name: 'Pik-Cha!', shots: [P + 'pikcha/1.png'], kind: 'wide' },
-    ridely: { name: 'Ridely', shots: [P + 'ridely/1.png', P + 'ridely/2.png', P + 'ridely/4.png'], kind: 'phone' },
-    watchman: { name: 'Watchman', shots: [P + 'watchman/2.png'], kind: 'wide' },
-    tripic: { name: 'Tripic', shots: ['tripic-map.png'], kind: 'phone' },
+    hawe: { name: 'HA`WE', kind: 'phone', shots: [P + 'hawe/1.png', P + 'hawe/3.png', P + 'hawe/4.png'], cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
+    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [P + 'pikcha/1.png'], cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
+    ridely: { name: 'Ridely', kind: 'phone', shots: [P + 'ridely/1.png', P + 'ridely/2.png', P + 'ridely/4.png'], cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
+    watchman: { name: 'Watchman', kind: 'wide', shots: [P + 'watchman/2.png'], cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
+    tripic: { name: 'Tripic', kind: 'phone', shots: ['tripic-map.png'], cols: [['Flutter 앱'], ['Auth', 'Firestore', 'Storage', 'Maps']] },
   };
   const el = (tag, cls, html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 스크롤로 요소가 마우스 밑을 지나간 것과 사람이 마우스를 움직인 것을 구분한다
+  let sx = NaN, sy = NaN, moved = false;
+  addEventListener('pointermove', e => { moved = !isNaN(sx) && (e.screenX !== sx || e.screenY !== sy); sx = e.screenX; sy = e.screenY; }, true);
+
+  // 값 하나를 목표로 부드럽게 옮긴다
+  const glide = (set, v) => {
+    let x = v, to = v, raf = 0;
+    const tick = () => { raf = 0; x = still || Math.abs(to - x) < .05 ? to : x + (to - x) * .16; set(x); if (x !== to) raf = requestAnimationFrame(tick); };
+    set(v);
+    return n => { to = n; raf ||= requestAnimationFrame(tick); };
+  };
+
+  // 간소화한 구조도: 단계마다 상자를 나란히 두고, 앞 단계의 모든 상자와 꺾은선으로 잇는다.
+  // 넓은 화면은 왼쪽에서 오른쪽으로(960x400), 좁은 화면은 위에서 아래로(420x520) 흐른다
+  const plan = (cols, vert) => {
+    const W = vert ? 420 : 960, H = vert ? 520 : 400, h = vert ? 44 : 52, k = cols.length;
+    const box = [];
+    if (!vert) {
+      const gap = 64, w = Math.min(160, (W - 80 - gap * (k - 1)) / k), x0 = (W - (w * k + gap * (k - 1))) / 2;
+      cols.forEach((c, n) => {
+        const step = Math.min(84, (H - 64 - h) / Math.max(c.length - 1, 1));
+        box.push(c.map((t, j) => ({ t, w, x: x0 + n * (w + gap), y: H / 2 + (j - (c.length - 1) / 2) * step - h / 2 })));
+      });
+    } else {
+      const step = Math.min(132, (H - 48 - h) / Math.max(k - 1, 1)), y0 = (H - (step * (k - 1) + h)) / 2;
+      cols.forEach((c, n) => {
+        const g = 12, w = Math.min(150, (W - 32 - g * (c.length - 1)) / c.length), x0 = (W - (w * c.length + g * (c.length - 1))) / 2;
+        box.push(c.map((t, j) => ({ t, w, x: x0 + j * (w + g), y: y0 + n * step })));
+      });
+    }
+    let lines = '', boxes = '';
+    box.forEach((c, n) => {
+      if (n) for (const a of box[n - 1]) for (const b of c) {
+        if (!vert) { const m = (a.x + a.w + b.x) / 2; lines += `<path d="M${a.x + a.w} ${a.y + h / 2}H${m}V${b.y + h / 2}H${b.x}"/>`; }
+        else { const m = (a.y + h + b.y) / 2; lines += `<path d="M${a.x + a.w / 2} ${a.y + h}V${m}H${b.x + b.w / 2}V${b.y}"/>`; }
+      }
+      for (const b of c) boxes += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}"/><text x="${b.x + b.w / 2}" y="${b.y + h / 2 + 5}">${b.t}</text>`;
+    });
+    return `<svg class="pv__plan pv__plan--${vert ? 'v' : 'h'}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines}${boxes}</svg>`;
+  };
+
   const section = document.querySelector('#projects .section');
   const rows = [...section.querySelectorAll('.feature, .line-item:not(.line-item--note)')];
 
-  const items = rows.map((row, n) => {
+  const items = rows.map(row => {
     const link = row.querySelector('a'), href = link.getAttribute('href'), key = href.match(/(\w+)\.html/)[1], d = DATA[key];
     const id = `pv-${key}`;
     row.classList.add('pv-row');
@@ -29,38 +73,50 @@
     const shots = d.shots.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
     const panel = el('div', 'pv', `
       <div class="pv__head">
-        <div class="pv__tabs" role="tablist" aria-label="${d.name} 미리보기">
-          <button type="button" role="tab" id="${id}-t1" aria-controls="${id}-p1">화면</button>
-          <button type="button" role="tab" id="${id}-t2" aria-controls="${id}-p2">구조</button>
-        </div>
+        <p class="pv__hint">가운데 선을 움직여 화면과 구조를 견줘 보세요</p>
         <a class="pv__cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
       </div>
-      <div class="pv__stage pv__stage--${d.kind}" role="tabpanel" id="${id}-p1" aria-labelledby="${id}-t1" aria-label="${d.name} 실제 화면">${shots}</div>
-      <div class="pv__stage pv__stage--plan" role="tabpanel" id="${id}-p2" aria-labelledby="${id}-t2" hidden>
-        <img src="${D}${key}-system.svg" alt="${d.name} 시스템 구성도" loading="lazy">
+      <div class="pv__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
+        ${plan(d.cols, false)}${plan(d.cols, true)}
+        <span class="pv__tag pv__tag--plan" aria-hidden="true">구조</span>
+        <div class="pv__shot pv__shot--${d.kind}">${shots}<span class="pv__tag pv__tag--shot" aria-hidden="true">화면</span></div>
+        <div class="pv__line" aria-hidden="true"></div>
       </div>`);
     panel.id = id;
+    panel.hidden = true;
     row.after(panel);
 
-    const tabs = [...panel.querySelectorAll('[role=tab]')], stages = [...panel.querySelectorAll('[role=tabpanel]')];
-    const pick = i => tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; stages[j].hidden = i !== j; });
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => pick(i));
-      t.addEventListener('keydown', e => { const j = { ArrowRight: 1, ArrowLeft: 0 }[e.key]; if (j !== undefined) { e.preventDefault(); pick(j); tabs[j].focus(); } });
+    // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
+    const sheet = panel.querySelector('.pv__sheet');
+    let cut = 50;
+    const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); sheet.setAttribute('aria-valuenow', Math.round(v)); };
+    let move = glide(set, 50);
+    const at = e => { const b = sheet.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width * 100, 0, 100); };
+    sheet.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse' ? !moved : !sheet.hasPointerCapture(e.pointerId)) return;
+      move(at(e));
     });
-    pick(0);
-    return { row, toggle, panel };
+    // 터치: 칸을 누른 채 옆으로 끌면 선이 따라온다 (세로 스크롤은 그대로)
+    sheet.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sheet.setPointerCapture(e.pointerId); move(at(e)); } });
+    sheet.addEventListener('keydown', e => {
+      const d = { ArrowLeft: -10, ArrowRight: 10, Home: -100, End: 100 }[e.key];
+      if (d === undefined) return;
+      e.preventDefault(); move(clamp(cut + d, 0, 100));
+    });
+    // 열 때: 구조만 보이는 상태에서 화면이 왼쪽 절반까지 밀려 들어온다
+    const sweep = () => { move = glide(set, still ? 50 : 0); move(50); };
+    return { row, toggle, panel, sweep };
   });
 
   let cur = null;
-  const open = o => {
+  const open = (o, play = true) => {
     cur = cur === o ? null : o;
     for (const v of items) {
       const on = v === cur;
       v.row.classList.toggle('is-open', on);
       v.toggle.setAttribute('aria-expanded', on);
-      if (on && v.panel.hidden && !still) v.panel.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
       v.panel.hidden = !on;
+      if (on && play) v.sweep();
     }
   };
   for (const o of items) {
@@ -68,5 +124,5 @@
     // 줄의 빈 곳을 눌러도 열고 닫는다. 이름(링크)은 상세 페이지로 간다
     o.row.addEventListener('click', e => { if (!e.target.closest('a, button')) open(o); });
   }
-  open(items[0]); // 처음에는 대표작만 펼쳐 둔다
+  open(items[0], false); // 처음에는 대표작만 펼쳐 둔다
 })();
