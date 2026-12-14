@@ -1,5 +1,6 @@
 // 프로젝트 미리보기 (README 7장, 9장 preview). 대표작은 늘 펼쳐 두고, 나머지는 줄 끝 "미리보기 +"로 줄마다 따로 연다.
-// 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면. 세로선을 옮겨 둘을 견준다.
+// 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면 한 장. 세로선을 옮겨 둘을 견준다.
+// 화면은 옆의 목록에 마우스를 올리거나 눌러서 넘긴다.
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
   const P = new URL('../images/projects/', document.currentScript.src).href; // 페이지 위치와 상관없이 이 파일 기준
@@ -67,11 +68,14 @@
       <div class="preview__head">
         <a class="preview__cta" href="${href}">${d.name} 자세히 보기<span aria-hidden="true">→</span></a>
       </div>
-      <div class="preview__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면(${d.shots.map(s => s[1]).join(', ')}), 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
+      <div class="preview__body">
+      <div class="preview__sheet" tabindex="0" role="slider" aria-label="${d.name} 화면과 구조 비교. 왼쪽은 실제 화면, 오른쪽은 구조" aria-valuemin="0" aria-valuemax="100">
         ${plan(d.cols, false)}${plan(d.cols, true)}
         <span class="preview__tag preview__tag--plan" aria-hidden="true">구조</span>
-        <div class="preview__shot preview__shot--${d.kind}" style="--n: ${d.shots.length}">${d.shots.map(([file, text], n) => `<figure class="preview__step"><img src="${P}${key}/${file}.png" alt="" loading="lazy" draggable="false"><figcaption>${d.shots.length > 1 ? `${n + 1}. ` : ''}${text}</figcaption></figure>`).join('')}<span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
+        <div class="preview__shot"><div class="preview__screen preview__screen--${d.kind}">${d.shots.map(([file]) => `<img src="${P}${key}/${file}.png" alt="" loading="lazy" draggable="false">`).join('')}</div><span class="preview__tag preview__tag--shot" aria-hidden="true">화면</span></div>
         <div class="preview__line" aria-hidden="true"></div>
+      </div>
+      <ol class="preview__steps">${d.shots.map(([, text], n) => `<li><button class="preview__step" type="button">${d.shots.length > 1 ? `${n + 1}. ` : ''}${text}</button></li>`).join('')}</ol>
       </div>`);
     panel.id = id;
     row.after(panel);
@@ -91,9 +95,10 @@
 
     // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
     const sheet = panel.querySelector('.preview__sheet');
-    let cut = 50;
+    const start = matchMedia('(max-width: 640px)').matches ? 90 : 62; // 처음에는 화면이 다 보이고 구조가 옆에 조금 보인다
+    let cut = start;
     const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); sheet.setAttribute('aria-valuenow', Math.round(v)); };
-    const move = glide(set, 50);
+    const move = glide(set, start);
     const at = e => { const b = sheet.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width * 100, 0, 100); };
     sheet.addEventListener('pointermove', e => {
       if (e.pointerType === 'mouse' ? !moved : !sheet.hasPointerCapture(e.pointerId)) return;
@@ -106,6 +111,23 @@
       if (d === undefined) return;
       e.preventDefault(); move(clamp(cut + d, 0, 100));
     });
+
+    // 목록: 고른 화면이 앱처럼 옆으로 밀려 들어온다. 세로선이 화면을 덮고 있으면 비켜 준다
+    const shots = [...panel.querySelectorAll('.preview__screen img')], steps = [...panel.querySelectorAll('.preview__step')];
+    let now = -1;
+    const show = n => {
+      if (n !== now) {
+        now = n;
+        shots.forEach((img, i) => { img.className = i < n ? 'is-before' : i > n ? 'is-after' : ''; });
+        steps.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      }
+    };
+    const pick = n => { show(n); if (cut < start) move(start); };
+    steps.forEach((b, n) => {
+      b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && moved) pick(n); });
+      b.addEventListener('click', () => pick(n));
+    });
+    show(0);
   });
 
   // 줄마다 따로 열고 닫는다

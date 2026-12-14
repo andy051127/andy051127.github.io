@@ -1,0 +1,73 @@
+/* 23. screens: 프로젝트 상세 페이지 맨 위의 앱, 웹 화면 넘겨 보기. 움직임은 screens.js */
+.screens {
+  --w: 224px;
+  --h: 460px;
+  position: relative;
+  margin-bottom: var(--space-7);
+  background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
+}
+.screens--wide { --w: 620px; --h: 406px; }
+
+/* 스크립트가 없으면 옆으로 미는 한 줄 */
+.screens__list { display: flex; gap: var(--space-5); margin: 0; padding: var(--space-6) var(--space-5) var(--space-5); list-style: none; overflow-x: auto; }
+.screens__item { flex: 0 0 var(--w); margin: 0; }
+.screens__frame { display: flex; align-items: center; height: var(--h); }
+.screens__frame img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: cover; object-position: top; border-radius: var(--radius-screen); box-shadow: var(--shadow-screen); background: var(--color-paper); }
+.screens--wide .screens__frame img { border-radius: var(--radius-screen-wide); }
+.screens__name { display: flex; align-items: center; justify-content: center; height: var(--size-touch-lg); margin-top: var(--space-4); white-space: nowrap; font-size: var(--fs-body); }
+.screens__item:only-child { margin-inline: auto; }
+
+/* 스크립트가 있으면 가운데를 기준으로 놓는다. 자리, 크기, 흐림은 screens.js가 매 프레임 정한다 */
+.screens.is-ready .screens__list {
+  position: relative;
+  display: block;
+  height: calc(var(--h) + var(--space-6) + var(--space-4) + var(--size-touch-lg) + var(--space-5));
+  padding: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.screens.is-ready .screens__list.is-dragging { cursor: grabbing; }
+.screens.is-ready .screens__list:focus-visible { outline: var(--focus-ring) solid var(--color-ink); outline-offset: var(--space-1); }
+.screens.is-ready .screens__item { position: absolute; top: var(--space-6); left: 50%; width: var(--w); margin-left: calc(var(--w) / -2); }
+.screens.is-ready img { -webkit-user-drag: none; }
+
+/* 이전, 다음: 모서리 하나를 자른 버튼. 올리면 잘린 쪽이 반대 대각선으로 바뀌고 색이 뒤집힌다 */
+.screens__btn {
+  all: unset;
+  --cut: var(--space-3);
+  position: absolute;
+  z-index: 2;
+  bottom: var(--space-5);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--size-touch-lg);
+  height: var(--size-touch-lg);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  cursor: pointer;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 var(--cut));
+  transition: clip-path var(--motion-fade), background-color var(--motion-fade), color var(--motion-fade);
+}
+.screens__btn--prev { margin-left: calc(-132px - var(--size-touch-lg)); }
+.screens__btn--next { margin-left: 132px; }
+.screens__btn:hover, .screens__btn:focus-visible {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 0);
+}
+.screens__btn:focus-visible { text-decoration: underline; text-decoration-thickness: var(--focus-ring); text-underline-offset: var(--space-1); }
+.screens__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 1024px) {
+  .screens--wide { --w: 460px; --h: 301px; }
+}
+@media (max-width: 640px) {
+  .screens { --w: 200px; --h: 411px; margin-bottom: var(--space-6); }
+  .screens--wide { --w: 280px; --h: 184px; }
+  .screens__btn--prev { margin-left: calc(-100px - var(--size-touch-lg)); }
+  .screens__btn--next { margin-left: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .screens__btn { transition: none; } }

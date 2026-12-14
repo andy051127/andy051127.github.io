@@ -1,5 +1,7 @@
 /* 14. page-head: 상세 페이지 머리 */
 .page-head { padding-block: var(--space-8); }
+/* 화면 넘겨 보기가 바로 아래에 오면 첫 화면에 함께 들어오게 여백을 줄인다 */
+.page-head:has(+ .screens) { padding-block: var(--space-5) var(--space-6); }
 .page-head__back {
   display: inline-flex;
   align-items: center;

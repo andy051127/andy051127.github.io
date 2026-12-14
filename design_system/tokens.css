@@ -78,6 +78,12 @@
 
   /* 움직임 (11장) */
   --motion-fade: 0.3s ease;
+  --motion-slide: 0.42s cubic-bezier(.22, .7, .2, 1); /* 미리보기 화면 넘김 */
+
+  /* 앱, 웹 화면 사진 (7장). 그림자와 둥근 모서리는 여기에만 쓴다 */
+  --radius-screen: 18px;
+  --radius-screen-wide: 8px;
+  --shadow-screen: 0 0 0 1px rgb(26 26 26 / .07), 0 1px 2px rgb(26 26 26 / .2), 0 10px 18px -6px rgb(26 26 26 / .16), 0 34px 54px -18px rgb(26 26 26 / .28);
 
   /* 부품 크기 (7장, 9장) */
   --size-photo: 264px;        /* 소개 사진 폭 */
@@ -98,12 +104,13 @@
   --size-item-name: 160px;
   --size-stat: 220px;
   --size-diagram-min: 800px;  /* 좁은 화면에서 그림은 이 폭을 지키고 옆으로 민다 */
-  --size-preview: 400px;      /* 프로젝트 미리보기 높이 */
+  --size-preview: 540px;      /* 프로젝트 미리보기 높이 */
+  --size-preview-steps: 200px; /* 미리보기 화면 목록 폭 */
 }
 
 /* 1024px 이하: 소개 표어 */
 @media (max-width: 1024px) {
-  :root { --fs-greeting: 36px; --size-photo: 200px; --size-section-banner: 260px; --size-preview: 360px; }
+  :root { --fs-greeting: 36px; --size-photo: 200px; --size-section-banner: 260px; --size-preview: 480px; --size-preview-steps: 160px; }
 }
 
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
@@ -121,7 +128,7 @@
     --layout-feature-bottom: var(--space-5);
     --size-photo: 140px;
     --size-section-banner: 190px;
-    --size-preview: 560px; /* 폰 화면 두 줄과 세로로 흐르는 구조도가 들어가게 더 높게 */
+    --size-preview: 460px;
     --size-history-year: 72px;
     --size-header: 96px; /* 로고 줄 + 메뉴 줄 */
     --size-header-stuck: 56px;
