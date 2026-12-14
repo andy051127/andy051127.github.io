@@ -1,6 +1,6 @@
 // 프로젝트 미리보기 (README 7장, 9장 preview). 대표작은 늘 펼쳐 두고, 나머지는 줄 끝 "미리보기 +"로 줄마다 따로 연다.
 // 미리보기는 한 칸: 아래에 간소화한 구조도, 위에 실제 화면 한 장. 세로선을 옮겨 둘을 견준다.
-// 화면은 바로 옆(화면 쪽)의 목록에 마우스를 올리거나 눌러서 넘긴다.
+// 화면은 칸 오른쪽 끝(화면 쪽)의 목록에 마우스를 올리거나 눌러서 넘긴다.
 // 스크롤 때문에 마우스 밑으로 칸이 지나가는 것에는 반응하지 않는다.
 (() => {
   const P = new URL('../images/projects/', document.currentScript.src).href; // 페이지 위치와 상관없이 이 파일 기준
@@ -94,19 +94,19 @@
     // 선 위치(%)를 옮긴다. 화면은 선 왼쪽까지만 보인다
     const sheet = panel.querySelector('.preview__sheet');
     const line = sheet.querySelector('.preview__line'), list = sheet.querySelector('.preview__steps');
-    // 처음 자리(%): 화면과 목록이 다 보이고 오른쪽에 구조가 보인다. 값은 preview.css의 --start
-    const start = () => parseFloat(getComputedStyle(sheet).getPropertyValue('--start'));
+    // 자리(%)는 preview.css에 있다. --start: 처음 (앱 화면만 다 보임), --open: 목록까지 다 드러남 (맨 오른쪽)
+    const spot = name => parseFloat(getComputedStyle(sheet).getPropertyValue(name));
     const inside = (el, e) => { const b = el.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; };
     let cut = 0;
     const set = v => { cut = v; sheet.style.setProperty('--cut', `${v}%`); line.setAttribute('aria-valuenow', Math.round(v)); };
-    const move = glide(set, start());
+    const move = glide(set, spot('--start'));
     const at = e => { const b = sheet.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width * 100, 0, 100); };
     sheet.addEventListener('pointermove', e => {
       if (e.pointerType === 'mouse' ? !moved : !sheet.hasPointerCapture(e.pointerId)) return;
-      // 목록 위에서는 선이 따라오지 않고 비켜 준다. 가리킨 화면으로 넘어간다
+      // 목록 자리에 들어오면 선이 맨 오른쪽까지 가서 목록을 드러낸다. 가리킨 화면으로 넘어간다
       if (e.pointerType === 'mouse' && inside(list, e)) {
         const n = steps.findIndex(b => inside(b, e));
-        if (n >= 0) pick(n); else clear();
+        if (n >= 0) pick(n); else reveal();
         return;
       }
       move(at(e));
@@ -119,7 +119,7 @@
       e.preventDefault(); move(clamp(cut + d, 0, 100));
     });
 
-    // 목록: 고른 화면이 앱처럼 옆으로 밀려 들어온다. 세로선이 화면을 덮고 있으면 비켜 준다
+    // 목록: 고른 화면이 앱처럼 옆으로 밀려 들어온다. 세로선은 맨 오른쪽으로 비켜 준다
     const shots = [...panel.querySelectorAll('.preview__screen img')], steps = [...panel.querySelectorAll('.preview__step')];
     let now = -1;
     const show = n => {
@@ -129,10 +129,10 @@
         steps.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       }
     };
-    const clear = () => { if (cut < start()) move(start()); };
-    const pick = n => { show(n); clear(); };
+    const reveal = () => move(spot('--open'));
+    const pick = n => { show(n); reveal(); };
     steps.forEach((b, n) => {
-      b.addEventListener('focus', clear);
+      b.addEventListener('focus', reveal);
       b.addEventListener('click', () => pick(n));
     });
     show(0);
