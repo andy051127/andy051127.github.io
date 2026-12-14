@@ -1,9 +1,8 @@
-/* 23. screens: 프로젝트 상세 페이지 맨 위의 앱, 웹 화면 넘겨 보기. 움직임은 screens.js */
+/* 23. screens: 프로젝트 상세 페이지 첫 섹션의 앱, 웹 화면 넘겨 보기. 움직임은 screens.js */
 .screens {
   --w: 224px;
   --h: 460px;
   position: relative;
-  margin-bottom: var(--space-7);
   background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
 }
 .screens--wide { --w: 620px; --h: 406px; }
@@ -33,10 +32,9 @@
 .screens.is-ready .screens__item { position: absolute; top: var(--space-6); left: 50%; width: var(--w); margin-left: calc(var(--w) / -2); }
 .screens.is-ready img { -webkit-user-drag: none; }
 
-/* 이전, 다음: 모서리 하나를 자른 버튼. 올리면 잘린 쪽이 반대 대각선으로 바뀌고 색이 뒤집힌다 */
+/* 이전, 다음: 설명 양옆의 화살표. 바탕 없이 글자만. 더 넘길 화면이 없으면 흐려진다 */
 .screens__btn {
   all: unset;
-  --cut: var(--space-3);
   position: absolute;
   z-index: 2;
   bottom: var(--space-5);
@@ -45,29 +43,21 @@
   place-items: center;
   width: var(--size-touch-lg);
   height: var(--size-touch-lg);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  cursor: pointer;
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 var(--cut));
-  transition: clip-path var(--motion-fade), background-color var(--motion-fade), color var(--motion-fade);
-}
-.screens__btn--prev { margin-left: calc(-132px - var(--size-touch-lg)); }
-.screens__btn--next { margin-left: 132px; }
-.screens__btn:hover, .screens__btn:focus-visible {
-  background: var(--color-paper);
+  font-size: var(--fs-lead);
   color: var(--color-ink);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 0);
+  cursor: pointer;
 }
-.screens__btn:focus-visible { text-decoration: underline; text-decoration-thickness: var(--focus-ring); text-underline-offset: var(--space-1); }
+.screens__btn--prev { margin-left: calc(-84px - var(--size-touch-lg)); }
+.screens__btn--next { margin-left: 84px; }
+.screens__btn:hover { color: var(--color-hover); }
+.screens__btn[aria-disabled=true] { color: var(--color-rule); cursor: default; }
+.screens__btn:focus-visible { background: var(--color-ink); color: var(--color-paper); }
 .screens__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 1024px) {
   .screens--wide { --w: 460px; --h: 301px; }
 }
 @media (max-width: 640px) {
-  .screens { --w: 200px; --h: 411px; margin-bottom: var(--space-6); }
+  .screens { --w: 200px; --h: 411px; }
   .screens--wide { --w: 280px; --h: 184px; }
-  .screens__btn--prev { margin-left: calc(-100px - var(--size-touch-lg)); }
-  .screens__btn--next { margin-left: 100px; }
 }
-@media (prefers-reduced-motion: reduce) { .screens__btn { transition: none; } }

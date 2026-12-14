@@ -25,22 +25,26 @@
     </div>
   </div>
 
-  <section class="screens screens--wide" aria-label="Pik-Cha! 화면">
-    <ul class="screens__list">
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/3.png" alt="" width="1342" height="877" draggable="false"></div><span class="screens__name">1. 관리자 화면</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/4.png" alt="" width="1342" height="877" draggable="false"></div><span class="screens__name">2. 웨이팅 관리</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/1.png" alt="" width="1920" height="1080" draggable="false"></div><span class="screens__name">3. 촬영 시작</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/2.png" alt="" width="1920" height="1080" draggable="false"></div><span class="screens__name">4. 사진 촬영</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/5.png" alt="" width="1342" height="877" draggable="false"></div><span class="screens__name">5. 인화 관리</span></li>
-    </ul>
-  </section>
-
   <div class="grid">
     <nav class="toc grid__rail" aria-label="목차">
       <p class="toc__label">목차</p>
-      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#flow">흐름</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#notes">회고</a></li><li><a href="#links">링크</a></li></ul>
+      <ul class="toc__list"><li><a href="#screens">웹 화면</a></li><li><a href="#overview">개요</a></li><li><a href="#flow">흐름</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#notes">회고</a></li><li><a href="#links">링크</a></li></ul>
     </nav>
     <div class="grid__main">
+      <section class="section section--detail section--compact" id="screens" aria-labelledby="h-screens">
+        <h2 class="section__title" id="h-screens">웹 화면</h2>
+        <div class="section__body">
+          <div class="screens screens--wide">
+          <ul class="screens__list">
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/3.png" alt="" width="1342" height="877" draggable="false"></div><span class="screens__name">1. 관리자 화면</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/4.png" alt="" width="1342" height="877" draggable="false"></div><span class="screens__name">2. 웨이팅 관리</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/1.png" alt="" width="1920" height="1080" draggable="false"></div><span class="screens__name">3. 촬영 시작</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/2.png" alt="" width="1920" height="1080" draggable="false"></div><span class="screens__name">4. 사진 촬영</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/pikcha/5.png" alt="" width="1342" height="877" draggable="false"></div><span class="screens__name">5. 인화 관리</span></li>
+          </ul>
+          </div>
+        </div>
+      </section>
       <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
         <h2 class="section__title" id="h-overview">개요</h2>
         <div class="section__body"><dl class="kv "><dt class="kv__key">기간</dt><dd class="kv__value">2026.08 ~ 2026.11 (커밋 55개)</dd><dt class="kv__key">목적</dt><dd class="kv__value">학교 EXPO 현장 운영</dd><dt class="kv__key">역할</dt><dd class="kv__value">백엔드 Lambda, 로컬 프린터 서버, 프론트 API 연동, DynamoDB 설계</dd><dt class="kv__key">기술</dt><dd class="kv__value">Python, FastAPI, Canon EDSDK, AWS Lambda, API Gateway, DynamoDB, S3, SOLAPI</dd></dl></div>

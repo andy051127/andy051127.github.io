@@ -25,23 +25,27 @@
     </div>
   </div>
 
-  <section class="screens" aria-label="HA`WE 화면">
-    <ul class="screens__list">
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-1.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">1. 그룹 생성</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-2.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">2. 오늘의 미션</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-3.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">3. 잠긴 답</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-4.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">4. 미션 수행</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-5.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">5. 답 열람</span></li>
-      <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-6.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">6. 반응과 댓글</span></li>
-    </ul>
-  </section>
-
   <div class="grid">
     <nav class="toc grid__rail" aria-label="목차">
       <p class="toc__label">목차</p>
-      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">문제와 해결</a></li><li><a href="#role">담당한 일</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#lambda">Lambda 분리</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#results">측정 결과</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#notes">한계</a></li><li><a href="#links">링크</a></li></ul>
+      <ul class="toc__list"><li><a href="#screens">앱 화면</a></li><li><a href="#overview">개요</a></li><li><a href="#problem">문제와 해결</a></li><li><a href="#role">담당한 일</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#lambda">Lambda 분리</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#results">측정 결과</a></li><li><a href="#database">데이터베이스</a></li><li><a href="#troubleshooting">트러블슈팅</a></li><li><a href="#notes">한계</a></li><li><a href="#links">링크</a></li></ul>
     </nav>
     <div class="grid__main">
+      <section class="section section--detail section--compact" id="screens" aria-labelledby="h-screens">
+        <h2 class="section__title" id="h-screens">앱 화면</h2>
+        <div class="section__body">
+          <div class="screens">
+          <ul class="screens__list">
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-1.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">1. 그룹 생성</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-2.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">2. 오늘의 미션</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-3.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">3. 잠긴 답</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-4.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">4. 미션 수행</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-5.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">5. 답 열람</span></li>
+            <li class="screens__item"><div class="screens__frame"><img src="../images/projects/hawe/flow-6.png" alt="" width="304" height="622" draggable="false"></div><span class="screens__name">6. 반응과 댓글</span></li>
+          </ul>
+          </div>
+        </div>
+      </section>
       <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
         <h2 class="section__title" id="h-overview">개요</h2>
         <div class="section__body"><dl class="kv "><dt class="kv__key">기간</dt><dd class="kv__value">2026.09 ~ 2026.12 (커밋 207개)</dd><dt class="kv__key">팀</dt><dd class="kv__value">Sapphire Developers (4인), KAICTS 학술대회 논문, 신구 EXPO 출품</dd><dt class="kv__key">역할</dt><dd class="kv__value">Backend Lead. 백엔드 아키텍처 설계, 데이터 모델링, LLM 기반 미션 생성, 인증과 보안, 비동기 처리, 비전 서비스 Lambda 구조 설계, 블록체인 배지</dd><dt class="kv__key">기술</dt><dd class="kv__value">Java 25, Spring Boot 4.1, Spring Security, MyBatis, Flyway, MariaDB, MySQL(RDS), AWS(EC2, S3, Lambda), Amazon Bedrock, Python FastAPI, ONNX Runtime, TFLite, Core ML, Solidity, web3j, SwiftUI, Jetpack Compose</dd></dl></div>

@@ -1,4 +1,4 @@
-// 상세 페이지 맨 위의 화면 넘겨 보기 (README 9장 screens). 끝없이 이어지고, 놓으면 가장 가까운 화면이 가운데에 멈춘다.
+// 상세 페이지의 화면 넘겨 보기 (README 9장 screens). 첫 화면에서 시작해 마지막 화면에서 끝나고, 놓으면 가장 가까운 화면이 가운데에 멈춘다.
 // 끌기, 화살표 버튼, 좌우 키, 옆 화면 누르기로만 움직인다. 저절로 움직이지 않는다.
 // 스크립트가 없으면 옆으로 미는 한 줄로 보인다.
 document.querySelectorAll('.screens').forEach(box => {
@@ -6,8 +6,8 @@ document.querySelectorAll('.screens').forEach(box => {
   if (n < 2) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const names = items.map(item => item.querySelector('.screens__name').textContent);
-  const mod = v => ((v % n) + n) % n;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fit = v => clamp(Math.round(v), 0, n - 1);
 
   const button = (dir, text, label) => {
     const b = document.createElement('button');
@@ -26,27 +26,23 @@ document.querySelectorAll('.screens').forEach(box => {
   list.tabIndex = 0;
   list.setAttribute('aria-label', '좌우 화살표 키로 화면 넘기기');
 
-  // x: 가운데에 있는 화면 번호 (소수, 끝없이 늘거나 줄어든다). 한 칸은 step px
+  // x: 가운데에 있는 화면 번호 (소수). 한 칸은 step px
   let x = 0, v = 0, to = 0, raf = 0, last = 0, width = 0, step = 1, half = 1;
   const measure = () => {
     width = items[0].offsetWidth;
     step = width * .91 + 32; // 옆 화면(0.82배)과의 사이가 32px
-    half = Math.min(n / 2, (list.clientWidth / 2 + width / 2) / step);
+    half = (list.clientWidth / 2 + width / 2) / step;
     paint();
   };
   const paint = () => {
     items.forEach((item, i) => {
-      let d = mod(i - x);
-      if (d > n / 2) d -= n;
-      const a = Math.abs(d);
+      const d = i - x, a = Math.abs(d);
       const scale = 1 - .18 * Math.min(a, 1) - .06 * clamp(a - 1, 0, 2);
-      // 순환할 때 반대편으로 옮겨 가는 순간이 보이지 않게, 끝에 닿기 전에 사라진다
-      const fade = clamp((n / 2 - a) * 4, 0, 1);
       item.style.transform = `translateX(${d * step}px)`;
-      item.style.visibility = a > half || !fade ? 'hidden' : '';
+      item.style.visibility = a > half ? 'hidden' : '';
       item.style.zIndex = a < .5 ? 1 : 0;
       item.firstElementChild.style.transform = `scale(${scale})`;
-      item.firstElementChild.style.opacity = (1 - .35 * Math.min(a, 1) - .2 * clamp(a - 1, 0, 1)) * fade;
+      item.firstElementChild.style.opacity = 1 - .35 * Math.min(a, 1) - .2 * clamp(a - 1, 0, 1);
       item.lastElementChild.style.opacity = clamp(1 - a * 2.5, 0, 1);
     });
   };
@@ -57,14 +53,16 @@ document.querySelectorAll('.screens').forEach(box => {
     last = now;
     v += (k * k * (to - x) - 2 * k * v) * dt;
     x += v * dt;
-    if (Math.abs(to - x) < .001 && Math.abs(v) < .01) { x = to = mod(Math.round(to)); raf = 0; v = 0; paint(); return; }
+    if (Math.abs(to - x) < .001 && Math.abs(v) < .01) { x = to; raf = 0; v = 0; paint(); return; }
     paint();
     raf = requestAnimationFrame(tick);
   };
+  const mark = () => { prev.setAttribute('aria-disabled', to === 0); next.setAttribute('aria-disabled', to === n - 1); };
   const go = target => {
-    to = target;
-    status.textContent = names[mod(to)];
-    if (still.matches) { stop(); x = to = mod(to); paint(); return; }
+    to = fit(target);
+    status.textContent = names[to];
+    mark();
+    if (still.matches) { stop(); x = to; paint(); return; }
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
   };
   const move = d => go(Math.round(raf ? to : x) + d);
@@ -93,6 +91,8 @@ document.querySelectorAll('.screens').forEach(box => {
     drag.log.push([e.timeStamp, e.clientX]);
     while (drag.log.length > 2 && e.timeStamp - drag.log[0][0] > 80) drag.log.shift();
     x = drag.x - dx / step;
+    // 처음과 끝을 넘겨 끌면 조금만 따라온다
+    if (x < 0) x *= .3; else if (x > n - 1) x = n - 1 + (x - n + 1) * .3;
     paint();
   });
   const release = e => {
@@ -102,17 +102,16 @@ document.querySelectorAll('.screens').forEach(box => {
     list.classList.remove('is-dragging');
     if (!moved) {
       // 옆 화면을 누르면 그 화면으로, 가운데를 누르면 제자리
-      let d = item && e.type === 'pointerup' ? mod(items.indexOf(item) - Math.round(x)) : 0;
-      if (d > n / 2) d -= n;
-      return go(Math.round(x) + d);
+      return go(item && e.type === 'pointerup' ? items.indexOf(item) : x);
     }
     const held = e.timeStamp - t1 > 60; // 멈췄다가 놓으면 던진 것이 아니다
     v = held || t1 === t0 ? 0 : clamp(-(x1 - x0) / (t1 - t0) * 1000 / step, -12, 12);
-    go(Math.round(x + v * .22));
+    go(x + v * .22);
   };
   list.addEventListener('pointerup', release);
   list.addEventListener('pointercancel', release);
 
   new ResizeObserver(measure).observe(list);
+  mark();
   measure();
 });
