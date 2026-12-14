@@ -1,0 +1,124 @@
+/* 22. preview: 프로젝트 줄 아래의 미리보기. preview.js가 만든다. 높이는 모든 프로젝트가 같다 (--size-preview) */
+
+/* 대표작이 아닌 줄: 빈 곳을 눌러도 열린다. 끝에 "미리보기 +" */
+.preview-row { cursor: pointer; }
+.line-item.preview-row { grid-template-columns: var(--size-item-name) minmax(0, 1fr) auto auto; }
+.preview-toggle {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  font-size: var(--fs-meta);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.preview-toggle__sign::before { content: "+"; display: inline-block; width: 1ch; text-align: center; font-size: var(--fs-title); line-height: 1; }
+.preview-toggle[aria-expanded=true] .preview-toggle__sign::before { content: "−"; }
+.preview-row:hover .preview-toggle, .preview-toggle[aria-expanded=true] { color: var(--color-ink); }
+.preview-row:hover .preview-toggle__text { text-decoration: underline; text-underline-offset: var(--link-underline-offset); }
+.preview-toggle:focus-visible { background: var(--color-ink); color: var(--color-paper); outline: var(--focus-ring) solid var(--color-ink); }
+.preview[hidden] { display: none; }
+
+/* 미리보기 칸: 줄 바로 아래 */
+.feature + .preview { margin-top: var(--space-5); }
+.preview { margin-bottom: var(--space-6); }
+.line-item + .preview { margin-top: var(--space-2); }
+.preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* 자세히 보기: 버튼으로 보이도록 잉크색 칸. 사이트에서 유일하게 칠한 버튼 */
+.preview__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-lg);
+  padding-inline: var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  text-decoration: none;
+}
+.preview__cta:hover { background: var(--color-hover); color: var(--color-paper); }
+.preview__cta:focus-visible { outline-offset: var(--space-1); }
+
+/* 비교 칸: 아래에 도면지 위 구조도, 위에 실제 화면. 화면은 세로선 왼쪽까지만 보인다 */
+.preview__sheet {
+  --cut: 50%;
+  position: relative;
+  height: var(--size-preview);
+  overflow: hidden;
+  background: var(--color-draft) url("../../images/drafting-paper.webp") 0 0 / var(--size-draft-tile);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.preview__sheet:focus-visible { outline: var(--focus-ring) solid var(--color-ink); outline-offset: var(--space-1); }
+
+.preview__plan { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-body); font-size: 15px; font-weight: 600; }
+.preview__plan--v { display: none; font-size: 14px; }
+.preview__plan rect { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.3; }
+.preview__plan path { fill: none; stroke: var(--color-ink); stroke-width: 1.3; }
+.preview__plan text { fill: var(--color-ink); text-anchor: middle; }
+
+.preview__shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding-block: var(--space-5);
+  background: var(--color-band);
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+/* 화면 줄: 같은 벌을 두 번 이어 붙이고, 한 벌 폭(50%)만큼 천천히 오른쪽으로 흘린 뒤 처음으로 (이음매가 보이지 않는다) */
+.preview__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: preview-run var(--preview-dur) linear infinite;
+}
+.preview__track img { flex: none; height: 100%; width: auto; margin-right: var(--space-5); border: var(--line-thin); background: var(--color-paper); }
+@keyframes preview-run { from { transform: translateX(-50%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .preview__track { animation: none; } }
+
+/* 세로선과 가운데 손잡이 */
+.preview__line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--color-ink); pointer-events: none; }
+.preview__line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--space-3);
+  height: var(--space-6);
+  transform: translate(-50%, -50%);
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+}
+
+/* 칸 이름: 화면은 화면 층 안(왼쪽 위), 구조는 도면 위(오른쪽 위). 덮이면 함께 가려진다 */
+.preview__tag { position: absolute; top: var(--space-2); padding-inline: var(--space-1); font-size: var(--fs-micro); line-height: var(--lh-body); color: var(--color-ink-2); background: var(--color-paper); }
+.preview__tag--shot { left: var(--space-2); }
+.preview__tag--plan { right: var(--space-2); }
+
+@media (max-width: 1024px) {
+  .line-item.preview-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .line-item.preview-row > :not(.preview-toggle) { grid-column: 1; }
+  .line-item.preview-row .preview-toggle { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 640px) {
+  .preview__plan--h { display: none; }
+  .preview__plan--v { display: block; }
+  .preview__shot { padding-block: var(--space-6) var(--space-3); }
+  .preview__track img { margin-right: var(--space-3); }
+  /* 좁은 화면: 자세히 보기는 그림 아래로 (그림보다 먼저 눈에 띄지 않게) */
+  .preview { display: flex; flex-direction: column; }
+  .preview__head { display: contents; }
+  .preview__cta { order: 1; margin-top: var(--space-3); justify-content: center; }
+}

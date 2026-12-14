@@ -9,6 +9,8 @@
 
 ## 프로젝트 미리보기 시안 (A안: 펼침형)
 
+2026-12-14 사이트에 반영함 (`design_system/preview.js`, `components/preview.css`). 이 시안은 기록으로 남겨 둔다.
+
 `lab/preview.html`을 연다. 루트 `index.html`이 바뀌면 `python lab/gen_preview.py`로 다시 만든다. 코드는 `preview.css`, `preview.js`.
 
 - HA`WE(대표작)는 미리보기가 늘 펼쳐져 있다. 나머지는 줄 끝 "미리보기 +"(또는 줄의 빈 곳)를 눌러 바로 아래에 연다. 처음에는 닫혀 있고, 줄마다 따로 여닫는다.

@@ -98,11 +98,12 @@
   --size-item-name: 160px;
   --size-stat: 220px;
   --size-diagram-min: 800px;  /* 좁은 화면에서 그림은 이 폭을 지키고 옆으로 민다 */
+  --size-preview: 400px;      /* 프로젝트 미리보기 높이 */
 }
 
 /* 1024px 이하: 소개 표어 */
 @media (max-width: 1024px) {
-  :root { --fs-greeting: 36px; --size-photo: 200px; --size-section-banner: 260px; }
+  :root { --fs-greeting: 36px; --size-photo: 200px; --size-section-banner: 260px; --size-preview: 360px; }
 }
 
 /* 640px 이하: 제목 크기와 큰 여백만 줄인다 (6장) */
@@ -120,6 +121,7 @@
     --layout-feature-bottom: var(--space-5);
     --size-photo: 140px;
     --size-section-banner: 190px;
+    --size-preview: 440px; /* 세로로 흐르는 구조도가 들어가게 더 높게 */
     --size-history-year: 72px;
     --size-header: 96px; /* 로고 줄 + 메뉴 줄 */
     --size-header-stuck: 56px;
