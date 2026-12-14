@@ -570,6 +570,7 @@ README의 숫자를 컴포넌트에 직접 쓰지 않도록 tokens.css에 둔 �
 ### 16. tech
 
 - `tech__group` 안에 `tech__label`(분류), `tech__items`(상자 목록, 왼쪽 정렬). 각 `tech__item`은 로고 `img` + 이름.
+- 줄을 직접 나눌 곳에는 `<li class="tech__break" aria-hidden="true">`를 둔다 (Backend의 MyBatis 앞).
 - `tech__group + tech__group`에 위 선(`--line-thin`).
 - 640px 이하: 분류가 상자 목록 위로 올라간다.
 
