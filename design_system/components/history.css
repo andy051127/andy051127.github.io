@@ -23,6 +23,27 @@
   letter-spacing: var(--ls-h2);
   font-variant-numeric: tabular-nums;
 }
+/* 연도가 바뀔 때 끝자리만 굴러간다. 위에 붙은 연도 자리를 덮는 숫자 (scroll.js가 붙인다) */
+.history__roll {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: calc(1em * var(--lh-tight));
+  overflow: hidden;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h2);
+  font-variant-numeric: tabular-nums;
+  background: var(--color-paper);
+  pointer-events: none;
+}
+.history__roll span { white-space: pre-line; }
+.history__year.is-rolled { opacity: 0; }
+/* 2025년이 맨 위까지 올라올 수 있게 아래를 비운다 */
+.history:has(.history__roll) .history__list { padding-bottom: var(--space-8); }
 .history .dated-list__item { display: grid; grid-template-columns: var(--size-key-s) minmax(0, 1fr); align-items: baseline; }
 
 /* 아래에 내용이 더 있을 때 아래 끝을 종이색으로 흐리고 가운데에 ↓를 두어 스크롤 칸임을 알린다 (has-more는 site.js) */
@@ -68,6 +89,6 @@
   .records { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .history__year { font-size: var(--fs-h3); }
+  .history__year, .history__roll { font-size: var(--fs-h3); }
   .history .dated-list__item { grid-template-columns: minmax(0, 1fr); }
 }

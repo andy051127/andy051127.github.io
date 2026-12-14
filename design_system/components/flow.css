@@ -13,14 +13,21 @@
   /* SUIT의 →는 꺾쇠처럼 보여, 화살표만 시스템 고정폭 글꼴로 그린다 */
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-size: var(--fs-title);
-  color: var(--color-ink-2);
+  /* 스크롤한 만큼(--drawn) 읽는 방향으로 진해진다 (scroll.js) */
+  color: transparent;
+  background: linear-gradient(var(--flow-way, 90deg), var(--color-ink) var(--drawn, 100%), var(--color-rule) var(--drawn, 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
 }
-.flow__name { display: block; font-family: var(--font-label); font-size: var(--fs-title); line-height: var(--lh-snug); }
+@media (forced-colors: active) { .flow > li + li::before { color: CanvasText; background: none; } }
+.flow__name { display: block; font-family: var(--font-label); font-size: var(--fs-title); line-height: var(--lh-snug); transition: color var(--motion-open); }
+/* 화살표가 아직 닿지 않은 단계 */
+.flow > li.is-ahead .flow__name { color: var(--color-ink-2); }
 .flow__desc { display: block; margin-top: var(--space-1); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-ink-2); }
 
 /* 640px 이하: 세로로 쌓고 화살표를 아래 방향으로 */
 @media (max-width: 640px) {
-  .flow { flex-direction: column; gap: var(--space-2); }
+  .flow { --flow-way: 180deg; flex-direction: column; gap: var(--space-2); }
   .flow > li { display: block; }
-  .flow > li + li::before { content: "↓" / ""; display: block; margin-bottom: var(--space-2); }
+  .flow > li + li::before { content: "↓" / ""; display: block; width: fit-content; margin-bottom: var(--space-2); }
 }

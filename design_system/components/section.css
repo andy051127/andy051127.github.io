@@ -11,6 +11,21 @@
   letter-spacing: var(--ls-h2);
   margin-bottom: var(--layout-title);
 }
+/* 치수선: 메인 섹션 제목 옆에서 본문 끝까지 스크롤한 만큼 뻗는다. 양 끝은 도면의 빗금 (scroll.js가 붙인다) */
+.section--main > .section__title:has(.section__dim) { display: flex; align-items: center; gap: var(--space-4); }
+.section__dim { flex: 1; padding: 0 var(--space-1); }
+.section__dim span { display: block; position: relative; height: 1px; background: var(--color-hover); }
+.section__dim span::before, .section__dim span::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 1px;
+  background: var(--color-hover);
+  transform: rotate(-45deg);
+}
+.section__dim span::before { left: -6.5px; }
+.section__dim span::after { right: -6.5px; }
 .section--detail .section__title {
   font-size: var(--fs-h3);
   line-height: var(--lh-snug);

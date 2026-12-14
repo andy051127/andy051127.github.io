@@ -27,7 +27,8 @@
 .about__text mark {
   color: inherit;
   font-weight: 600;
-  background: linear-gradient(transparent 60%, var(--color-rule) 60% 90%, transparent 90%);
+  /* 스크롤한 만큼(--drawn) 왼쪽부터 그어진다 (scroll.js) */
+  background: linear-gradient(transparent 60%, var(--color-rule) 60% 90%, transparent 90%) 0 0 / var(--drawn, 100%) 100% no-repeat;
 }
 
 @media (max-width: 1024px) {

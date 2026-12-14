@@ -38,5 +38,9 @@
 .figure figcaption.has-note { display: flex; flex-wrap: wrap; column-gap: .4em; }
 .diagram__note { margin-left: auto; }
 .diagram__read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 연결선이 스크롤을 따라 이어지는 중에 상자를 누르면 바로 다 보인다 (scroll.js) */
+.dg-end { transition: opacity var(--motion-hover); }
+.dg.is-picked .dg-edge { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+.dg.is-picked .dg-end { opacity: 1 !important; }
 /* 좁은 화면: 안내를 늘 따로 한 줄에 두어, 누를 때 아래가 밀리지 않게 */
 @media (max-width: 640px) { .diagram__note { flex-basis: 100%; margin-left: 0; } }
