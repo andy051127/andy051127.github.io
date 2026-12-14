@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engineering Workflow (ORCA) | 찬희</title>
-<meta name="description" content="Claude Code와 Codex를 역할별로 나눠 운영하는 멀티 에이전트 AI 개발환경">
+<meta name="description" content="Claude Code와 Codex를 역할별로 분리해 운영하는 멀티 에이전트 AI 개발 환경">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="design_system/ds.css">
 </head>
@@ -21,14 +21,14 @@
   <div class="page-head grid">
     <div class="grid__main">
       <h1 class="page-head__title">Engineering Workflow (ORCA)</h1>
-      <p class="page-head__summary">Claude Code와 Codex를 역할별로 나눠 운영하는 멀티 에이전트 AI 개발환경</p>
+      <p class="page-head__summary">Claude Code와 Codex를 역할별로 분리해 운영하는 멀티 에이전트 AI 개발 환경</p>
     </div>
   </div>
 
   <div class="grid">
     <nav class="toc grid__rail" aria-label="목차">
       <p class="toc__label">목차</p>
-      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">왜 만들었나</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#notes">한계</a></li></ul>
+      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">제작 배경</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#notes">한계</a></li></ul>
     </nav>
     <div class="grid__main">
       <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
@@ -36,8 +36,8 @@
         <div class="section__body"><dl class="kv "><dt class="kv__key">형태</dt><dd class="kv__value">에이전트 지침 2종(CLAUDE.md, AGENTS.md) + Quick Command 6종</dd><dt class="kv__key">역할</dt><dd class="kv__value">설계, 구성</dd><dt class="kv__key">도구</dt><dd class="kv__value">ORCA CLI, Claude Code, OpenAI Codex, Git worktree</dd></dl></div>
       </section>
       <section class="section section--detail section--compact" id="problem" aria-labelledby="h-problem">
-        <h2 class="section__title" id="h-problem">왜 만들었나</h2>
-        <div class="section__body"><p>AI 하나에 탐색, 구현, 자기 리뷰를 다 맡기면 단계 경계가 흐려지고, 검증 없이 "완료"가 나온다.</p><p>역할을 나누고, 대화 대신 문서로 일을 넘기고, 실제 diff와 테스트 결과로만 완료를 판단하게 했다.</p></div>
+        <h2 class="section__title" id="h-problem">제작 배경</h2>
+        <div class="section__body"><p>하나의 AI에 탐색, 구현, 자체 리뷰를 모두 맡기면 단계 경계가 흐려지고, 검증 없이 "완료"로 보고된다.</p><p>역할을 나누고, 대화 대신 문서로 작업을 인계하며, 실제 diff와 테스트 결과로만 완료를 판단하도록 구성했다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
         <h2 class="section__title" id="h-architecture">아키텍처</h2>
@@ -45,11 +45,11 @@
       </section>
       <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
         <h2 class="section__title" id="h-design">핵심 설계</h2>
-        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">파일로 일을 넘김</span><span class="titled-list__desc">세션끼리 대화 기록이 공유되지 않으므로 <code>.agent/*.md</code> 파일을 작업 계약으로 사용</span></li><li><span class="titled-list__title">메시지는 한 줄 신호만</span><span class="titled-list__desc">ORCA 메시지는 "plan.md를 읽어라" 같은 한 줄 신호만, 상세 내용은 파일에</span></li><li><span class="titled-list__title">완료 기준은 diff와 테스트</span><span class="titled-list__desc">완료 기준은 AI의 말이 아니라 실제 git diff와 테스트, 빌드 결과</span></li><li><span class="titled-list__title">P0, P1, P2 리뷰</span><span class="titled-list__desc">리뷰는 P0, P1, P2로 분류하고, Codex는 리뷰를 그대로 따르지 않고 코드로 재검증</span></li><li><span class="titled-list__title">병합은 사람이</span><span class="titled-list__desc">무단 reset, force push, 임의 commit 금지. 병합은 사람이 결정</span></li></ul></div>
+        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">파일 기반 작업 인계</span><span class="titled-list__desc">세션 간 대화 기록이 공유되지 않으므로 <code>.agent/*.md</code> 파일을 작업 계약으로 사용</span></li><li><span class="titled-list__title">메시지는 한 줄 신호로 제한</span><span class="titled-list__desc">ORCA 메시지는 "plan.md를 읽어라"와 같은 한 줄 신호로 제한하고, 상세 내용은 파일에 기록</span></li><li><span class="titled-list__title">완료 기준은 diff와 테스트</span><span class="titled-list__desc">완료 기준은 AI의 주장이 아닌 실제 git diff와 테스트, 빌드 결과</span></li><li><span class="titled-list__title">P0, P1, P2 리뷰</span><span class="titled-list__desc">리뷰는 P0, P1, P2로 분류하고, Codex는 리뷰를 그대로 따르지 않고 코드로 재검증</span></li><li><span class="titled-list__title">병합은 사람이 결정</span><span class="titled-list__desc">무단 reset, force push, 임의 commit 금지. 최종 병합 권한은 사람에게 있음</span></li></ul></div>
       </section>
       <section class="section section--detail" id="notes" aria-labelledby="h-notes">
         <h2 class="section__title" id="h-notes">한계</h2>
-        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__desc">프롬프트 기반 운영 규칙이라 CI, 브랜치 보호 같은 기술적 강제는 아니다.</span></li><li><span class="titled-list__desc">생산성 향상 수치는 측정하지 않아 주장하지 않는다.</span></li></ul></div>
+        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__desc">프롬프트 기반 운영 규칙이므로 CI, 브랜치 보호와 같은 기술적 강제력은 없다.</span></li><li><span class="titled-list__desc">생산성 향상 수치는 측정하지 않아 주장하지 않는다.</span></li></ul></div>
       </section>
     </div>
   </div>

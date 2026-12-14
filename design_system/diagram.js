@@ -27,7 +27,7 @@ document.querySelectorAll('.figure').forEach(figure => {
     links.forEach(l => l.classList.toggle('is-on', !!id && (l.dataset.from === id || l.dataset.to === id)));
     boxes.forEach((n, key) => n.classList.toggle('is-on', on.has(key)));
     nodes.forEach(n => n.setAttribute('aria-pressed', n === picked));
-    note.textContent = picked ? `${name(picked)}에 이어진 ${word} ${on.size}개` : `${word === '상자' ? '상자를' : '테이블을'} 누르면 이어진 곳이 보입니다.`;
+    note.textContent = picked ? `${name(picked)}에 연결된 ${word} ${on.size}개` : `${word === '상자' ? '상자를' : '테이블을'} 누르면 연결 관계가 표시됩니다.`;
     read.textContent = picked ? [...on].map(key => name(boxes.get(key))).join(', ') : '';
   };
 

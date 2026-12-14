@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" class="dg" role="img" aria-label="HA`WE 배포 구성도. 모바일 앱이 퍼블릭 서브넷의 EC2와 통신하고, EC2가 프라이빗 서브넷의 비전 서비스 Lambda와 RDS, VPC 밖의 S3, Amazon Bedrock, EVM 체인을 쓴다" width="960" height="592">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" class="dg" role="img" aria-label="HA`WE 배포 구성도. 모바일 앱이 퍼블릭 서브넷의 EC2와 통신하고, EC2가 프라이빗 서브넷의 비전 서비스 Lambda와 RDS, VPC 밖의 S3, Amazon Bedrock, EVM 체인을 사용한다" width="960" height="592">
 <style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
 .dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
 .dg-group { fill: none; stroke: #60605B; stroke-width: 1; }

@@ -7,7 +7,7 @@
   // shots: 실제 화면을 사용자 흐름 순서로 [파일, 설명], kind: phone(세로) / wide(가로), cols: 간소화한 구조 (왼쪽에서 오른쪽으로 단계)
   const DATA = {
     hawe: { name: 'HA`WE', kind: 'phone', shots: [['flow-1', '그룹 생성'], ['flow-2', '오늘의 미션'], ['flow-3', '잠긴 답'], ['flow-4', '미션 수행'], ['flow-5', '답 열람'], ['flow-6', '반응과 댓글']], cols: [['모바일 앱'], ['Spring Boot'], ['MySQL', 'S3', 'Lambda', 'Bedrock']] },
-    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [[4, '웨이팅 관리'], [1, '촬영 시작'], [2, '사진 촬영'], [5, '인화 관리']], cols: [['손님 폰', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
+    pikcha: { name: 'Pik-Cha!', kind: 'wide', shots: [[4, '웨이팅 관리'], [1, '촬영 시작'], [2, '사진 촬영'], [5, '인화 관리']], cols: [['고객 단말', '부스 PC', '워커'], ['API Gateway'], ['Lambda'], ['DynamoDB', 'S3']] },
     ridely: { name: 'Ridely', kind: 'phone', shots: [[1, '주변 시설 검색'], [2, '관광지 보기'], [3, '코스 조건 입력'], [4, 'AI 코스 추천'], [5, '경유지 확인']], cols: [['Android 앱'], ['CloudFront'], ['Spring Boot'], ['PostGIS', 'LLM', '공공 API']] },
     watchman: { name: 'Watchman', kind: 'wide', shots: [[2, '공부 시작'], [3, '집중도 측정'], [4, '공부 통계 확인']], cols: [['MediaPipe', '웹 화면', 'WebRTC'], ['Spring Boot'], ['MySQL']] },
     tripic: { name: 'Tripic', kind: 'phone', shots: [[1, '여행 기록 확인']], cols: [['Flutter 앱'], ['Auth', 'Firestore', 'Storage', 'Maps']] },

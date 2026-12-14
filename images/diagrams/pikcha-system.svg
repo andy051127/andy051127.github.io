@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="dg" role="img" aria-label="Pik-Cha! 시스템 구성도. 손님 폰과 부스 PC, 프린트 워커가 API Gateway를 거쳐 Lambda 5개를 부르고, Lambda가 DynamoDB와 S3, SOLAPI를 쓴다" width="960" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="dg" role="img" aria-label="Pik-Cha! 시스템 구성도. 고객 단말과 부스 PC, 프린트 워커가 API Gateway를 거쳐 Lambda 5개를 호출하고, Lambda가 DynamoDB와 S3, SOLAPI를 사용한다" width="960" height="480">
 <style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
 .dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
 .dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
@@ -30,7 +30,7 @@
 <g class="dg-link" data-from="s3" data-to="lambda"><path class="dg-edge" d="M640 336L640 232"/><g class="dg-end"><path d="M644.5 240L640 233L635.5 240"/></g></g>
 <g class="dg-link" data-from="booth" data-to="s3"><path class="dg-edge" d="M224 400L520 400L520 376L544 376"/><g class="dg-end"><path d="M536 380.5L543 376L536 371.5"/></g></g>
 <g class="dg-link" data-from="lambda" data-to="sms"><path class="dg-edge" d="M744 192L824 192"/><g class="dg-end"><path d="M816 196.5L823 192L816 187.5"/></g></g>
-<g class="dg-node" data-id="phone"><rect class="dg-box" x="24" y="48" width="200" height="56"/><text class="dg-name" x="36" y="71">손님 폰</text><text class="dg-sub" x="36" y="91">웨이팅 웹 (S3)</text></g>
+<g class="dg-node" data-id="phone"><rect class="dg-box" x="24" y="48" width="200" height="56"/><text class="dg-name" x="36" y="71">고객 단말</text><text class="dg-sub" x="36" y="91">웨이팅 웹 (S3)</text></g>
 <g class="dg-node" data-id="booth"><rect class="dg-box" x="24" y="368" width="200" height="56"/><text class="dg-name" x="36" y="391">부스 PC</text><text class="dg-sub" x="36" y="411">FastAPI, Canon EDSDK</text></g>
 <g class="dg-node" data-id="worker"><rect class="dg-box" x="24" y="152" width="200" height="56"/><text class="dg-name" x="36" y="175">프린트 워커</text><text class="dg-sub" x="36" y="195">5초마다 인쇄 큐 확인</text></g>
 <g class="dg-node" data-id="printer"><rect class="dg-box" x="24" y="248" width="200" height="56"/><text class="dg-name" x="36" y="271">Canon SELPHY</text><text class="dg-sub" x="36" y="291">인화</text></g>

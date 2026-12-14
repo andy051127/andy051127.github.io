@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" class="dg" role="img" aria-label="Tripic 시스템 구성도. Flutter 앱이 Firebase의 Authentication, Cloud Firestore, Storage와 Google Maps Platform을 직접 쓴다" width="960" height="432">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" class="dg" role="img" aria-label="Tripic 시스템 구성도. Flutter 앱이 Firebase의 Authentication, Cloud Firestore, Storage와 Google Maps Platform을 직접 사용한다" width="960" height="432">
 <style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
 .dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
 .dg-group { fill: none; stroke: #60605B; stroke-width: 1; }

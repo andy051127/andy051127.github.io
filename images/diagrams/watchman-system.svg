@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" class="dg" role="img" aria-label="Watchman 시스템 구성도. 브라우저가 MediaPipe로 얼굴 방향을 재고, REST와 WebSocket으로 Spring Boot와 통신하며, 참가자끼리는 WebRTC로 영상을 나눈다" width="960" height="336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" class="dg" role="img" aria-label="Watchman 시스템 구성도. 브라우저가 MediaPipe로 얼굴 방향을 측정하고, REST와 WebSocket으로 Spring Boot와 통신하며, 참가자 간에는 WebRTC로 영상을 주고받는다" width="960" height="336">
 <style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
 .dg { font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; fill: #1A1A1A; }
 .dg-group { fill: none; stroke: #60605B; stroke-width: 1; }
@@ -27,7 +27,7 @@
 <g class="dg-link" data-from="server" data-to="db"><path class="dg-edge" d="M680 168L768 168"/><g class="dg-end"><path d="M688 163.5L681 168L688 172.5"/><path d="M760 172.5L767 168L760 163.5"/></g></g>
 <g class="dg-node" data-id="mp"><rect class="dg-box" x="24" y="48" width="232" height="56"/><text class="dg-name" x="36" y="71">MediaPipe</text><text class="dg-sub" x="36" y="91">얼굴 방향으로 집중 판정</text></g>
 <g class="dg-node" data-id="web"><rect class="dg-box" x="24" y="144" width="232" height="56"/><text class="dg-name" x="36" y="167">화면</text><text class="dg-sub" x="36" y="187">HTML, CSS, JavaScript</text></g>
-<g class="dg-node" data-id="rtc"><rect class="dg-box" x="24" y="248" width="232" height="56"/><text class="dg-name" x="36" y="271">WebRTC</text><text class="dg-sub" x="36" y="291">참가자끼리 P2P 영상</text></g>
+<g class="dg-node" data-id="rtc"><rect class="dg-box" x="24" y="248" width="232" height="56"/><text class="dg-name" x="36" y="271">WebRTC</text><text class="dg-sub" x="36" y="291">참가자 간 P2P 영상</text></g>
 <g class="dg-node" data-id="server"><rect class="dg-box" x="416" y="144" width="264" height="56"/><text class="dg-name" x="428" y="167">Spring Boot 3.5 (EC2)</text><text class="dg-sub" x="428" y="187">Controller, Service, Repository</text></g>
 <g class="dg-node" data-id="ws"><rect class="dg-box" x="416" y="248" width="264" height="56"/><text class="dg-name" x="428" y="271">WebSocket, STOMP</text><text class="dg-sub" x="428" y="291">입장, 집중, 채팅, 시그널</text></g>
 <g class="dg-node" data-id="db"><rect class="dg-box" x="768" y="136" width="168" height="80"/><text class="dg-name" x="780" y="159">MySQL (RDS)</text><text class="dg-sub" x="780" y="179">JdbcTemplate</text><text class="dg-sub" x="780" y="198">테이블 12개</text></g>

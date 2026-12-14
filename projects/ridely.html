@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ridely | 찬희</title>
-<meta name="description" content="Ridely: 자전거, 관광 데이터로 AI가 한강 코스를 짜주는 앱">
+<meta name="description" content="Ridely: 자전거, 관광 데이터로 AI가 한강 코스를 설계하는 앱">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../design_system/ds.css">
 </head>
@@ -21,7 +21,7 @@
   <div class="page-head grid">
     <div class="grid__main">
       <h1 class="page-head__title">Ridely</h1>
-      <p class="page-head__summary">흩어진 자전거 인프라와 관광 데이터를 엮어 코스를 설계하는 AI 트레이너 "Coach Ridely"</p>
+      <p class="page-head__summary">흩어진 자전거 인프라와 관광 데이터를 통합해 코스를 설계하는 AI 트레이너 "Coach Ridely"</p>
     </div>
   </div>
 
@@ -51,12 +51,12 @@
       </section>
       <section class="section section--detail section--compact" id="problem" aria-labelledby="h-problem">
         <h2 class="section__title" id="h-problem">문제와 해결</h2>
-        <div class="section__body"><p>급수대, 수리소, 따릉이, 사고다발지, 관광지 정보가 기관별로 흩어져 있다.</p><p>공공데이터 5종 이상을 통합하고, "12km, 풍경 위주, 물 마실 곳 있게" 같은 목적 기반 코스를 만든다.</p></div>
+        <div class="section__body"><p>급수대, 수리소, 따릉이, 사고다발지, 관광지 정보가 기관별로 분산되어 있다.</p><p>공공데이터 5종 이상을 통합하고, "12km, 풍경 위주, 급수대 포함"과 같은 목적 기반 코스를 생성한다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
         <h2 class="section__title" id="h-architecture">아키텍처</h2>
         <div class="section__body"><!--diagram:ridely-system-->
-<figure class="figure"><div class="diagram" role="region" aria-label="시스템 구성" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" class="dg" role="img" aria-label="Ridely 시스템 구성도. Android 앱이 CloudFront를 거쳐 EC2의 Spring Boot에 닿고, Spring Boot가 PostGIS가 있는 PostgreSQL과 LLM, 공공 API를 쓴다">
+<figure class="figure"><div class="diagram" role="region" aria-label="시스템 구성" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" class="dg" role="img" aria-label="Ridely 시스템 구성도. Android 앱이 CloudFront를 거쳐 EC2의 Spring Boot에 연결되고, Spring Boot가 PostGIS가 있는 PostgreSQL과 LLM, 공공 API를 사용한다">
 <rect class="dg-group" x="8" y="8" width="168" height="384"/>
 <rect class="dg-group" x="224" y="8" width="440" height="384"/>
 <rect class="dg-group" x="720" y="8" width="232" height="384"/>
@@ -79,7 +79,7 @@
       </section>
       <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
         <h2 class="section__title" id="h-design">핵심 설계</h2>
-        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">LLM을 그대로 믿지 않음</span><span class="titled-list__desc">후보에 없는 ID(환각)는 재시도 후 규칙 기반 폴백, 폴백 결과는 "FALLBACK"으로 정직하게 표시</span></li><li><span class="titled-list__title">위치를 올리지 않음</span><span class="titled-list__desc">주변 인프라는 전체 목록을 받아 폰에서 필터링, 계약 테스트로 고정</span></li><li><span class="titled-list__title">LLM 공급자 전환</span><span class="titled-list__desc">환경변수 하나로 LLM 공급자를 전환해, 운영 중 권한 회수 일정에 코드 변경 없이 대응</span></li><li><span class="titled-list__title">인프라 코드화와 자동 배포</span><span class="titled-list__desc">Terraform으로 AWS 정의, PR마다 Testcontainers 통합 테스트, main 병합 시 자동 배포</span></li></ul></div>
+        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">LLM 결과 검증</span><span class="titled-list__desc">후보에 없는 ID(환각)는 재시도 후 규칙 기반 폴백, 폴백 결과는 "FALLBACK"으로 명시</span></li><li><span class="titled-list__title">위치 정보 미전송</span><span class="titled-list__desc">주변 인프라는 전체 목록을 받아 단말에서 필터링, 계약 테스트로 고정</span></li><li><span class="titled-list__title">LLM 공급자 전환</span><span class="titled-list__desc">환경변수 하나로 LLM 공급자를 전환해, 운영 중 권한 회수 일정에 코드 변경 없이 대응</span></li><li><span class="titled-list__title">인프라 코드화와 자동 배포</span><span class="titled-list__desc">Terraform으로 AWS 정의, PR마다 Testcontainers 통합 테스트, main 병합 시 자동 배포</span></li></ul></div>
       </section>
       <section class="section section--detail section--compact" id="database" aria-labelledby="h-database">
         <h2 class="section__title" id="h-database">데이터베이스</h2>
@@ -124,13 +124,13 @@
 <text class="dg-label" x="20" y="806">공공데이터 영역 (9)</text>
 <text class="dg-note" x="272" y="270">SET NULL</text>
 <text class="dg-note" x="476" y="1505" text-anchor="middle">SET NULL</text>
-<text class="dg-label" x="8" y="1646">PK는 모두 BIGSERIAL. 두 영역 사이에는 FK가 없고, PostGIS 공간 쿼리로 읽어 결과를 waypoints_json에 남김</text>
+<text class="dg-label" x="8" y="1646">PK는 모두 BIGSERIAL. 두 영역 사이에는 FK가 없고, PostGIS 공간 쿼리로 읽어 결과를 waypoints_json에 저장함</text>
 </svg></div><figcaption>테이블 17개의 관계. <a href="../images/diagrams/ridely-erd.svg">크게 보기</a></figcaption></figure>
-<!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">공공데이터와 서비스 분리</span><span class="titled-list__desc">두 영역 사이에 FK가 없어요. 추천은 <code>ST_DWithin</code>으로 근처 장소를 읽고, 결과는 <code>waypoints_json</code>(JSONB)에 스냅샷으로 남겨요.</span></li><li><span class="titled-list__title">다시 넣어도 안전한 적재</span><span class="titled-list__desc">고유키가 있는 소스는 UPSERT, 고유키를 믿을 수 없는 소스는 (이름, 좌표) 자연키 + <code>ON CONFLICT DO NOTHING</code>.</span></li><li><span class="titled-list__title">위험 구간 회피</span><span class="titled-list__desc">사고다발지 폴리곤(MultiPolygon)을 경로 API의 <code>avoid_polygons</code>로 넘기고, 통과 여부는 <code>ST_Intersects</code>로 판정해요.</span></li><li><span class="titled-list__title">멱등성 저장소</span><span class="titled-list__desc"><code>recommendation_cache</code>는 Idempotency-Key 해시로 같은 요청의 재전송을 한 번만 처리해요.</span></li><li><span class="titled-list__title">취향 기반 추천 (RAG)</span><span class="titled-list__desc">라이딩 기록을 768차원 벡터로 저장하고 HNSW 코사인 유사도로 비슷한 코스를 찾아 추천에 반영해요.</span></li></ul></div>
+<!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">공공데이터와 서비스 분리</span><span class="titled-list__desc">두 영역 사이에 FK가 없다. 추천은 <code>ST_DWithin</code>으로 근처 장소를 읽고, 결과는 <code>waypoints_json</code>(JSONB)에 스냅샷으로 저장한다.</span></li><li><span class="titled-list__title">재실행에 안전한 적재</span><span class="titled-list__desc">고유키가 있는 소스는 UPSERT, 고유키를 신뢰할 수 없는 소스는 (이름, 좌표) 자연키 + <code>ON CONFLICT DO NOTHING</code>.</span></li><li><span class="titled-list__title">위험 구간 회피</span><span class="titled-list__desc">사고다발지 폴리곤(MultiPolygon)을 경로 API의 <code>avoid_polygons</code>로 넘기고, 통과 여부는 <code>ST_Intersects</code>로 판정한다.</span></li><li><span class="titled-list__title">멱등성 저장소</span><span class="titled-list__desc"><code>recommendation_cache</code>는 Idempotency-Key 해시로 같은 요청의 재전송을 한 번만 처리한다.</span></li><li><span class="titled-list__title">취향 기반 추천 (RAG)</span><span class="titled-list__desc">라이딩 기록을 768차원 벡터로 저장하고 HNSW 코사인 유사도로 비슷한 코스를 찾아 추천에 반영한다.</span></li></ul></div>
       </section>
       <section class="section section--detail section--compact" id="troubleshooting" aria-labelledby="h-troubleshooting">
         <h2 class="section__title" id="h-troubleshooting">트러블슈팅</h2>
-        <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">목표 12km인데 코스가 6~7km</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">후보 정렬, 상한 해제 등 4번 시도가 실패, 데이터로 원인을 다시 정의</dd><dt class="kv__key">해결</dt><dd class="kv__value">거리 책임을 LLM에서 서비스 단계로 옮겨 PostGIS로 연장점을 삽입. 4건 중 3건 오차 +3~7%</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">고도 보정은 하지 않기로 결정</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상</dd><dt class="kv__key">해결</dt><dd class="kv__value">보정 대신 강도 판정에서 고도를 제외</dd></dl></div></div></div>
+        <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">목표 12km 대비 코스 길이가 6~7km에 그침</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">후보 정렬, 상한 해제 등 4회 시도가 실패하여, 데이터로 원인을 다시 정의</dd><dt class="kv__key">해결</dt><dd class="kv__value">거리 책임을 LLM에서 서비스 단계로 이전하고 PostGIS로 연장점을 삽입. 4건 중 3건 오차 +3~7%</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">고도 보정 미적용 결정</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">6개 구간 실측 결과 평지에서 고도가 3~4배 과대 계상</dd><dt class="kv__key">해결</dt><dd class="kv__value">보정 대신 강도 판정에서 고도를 제외</dd></dl></div></div></div>
       </section>
     </div>
   </div>

@@ -21,7 +21,7 @@
   <div class="page-head grid">
     <div class="grid__main">
       <h1 class="page-head__title">Tripic</h1>
-      <p class="page-head__summary">여행을 계획하고, 다니는 동안 이동 경로를 기록하고, 다녀와서 공유하는 모바일 앱</p>
+      <p class="page-head__summary">여행 계획, 여행 중 이동 경로 기록, 여행 후 공유를 지원하는 모바일 앱</p>
     </div>
   </div>
 
@@ -47,12 +47,12 @@
       </section>
       <section class="section section--detail section--compact" id="features" aria-labelledby="h-features">
         <h2 class="section__title" id="h-features">기능</h2>
-        <div class="section__body"><p>여행 전의 계획, 여행 중의 기록, 여행 뒤의 공유를 한 앱에서 잇는다.</p><ul class="titled-list"><li><span class="titled-list__title">여행 계획</span><span class="titled-list__desc">일정과 국가, 항공과 숙소, 준비물과 할 일을 적고 친구와 공유</span></li><li><span class="titled-list__title">여행 기록</span><span class="titled-list__desc">이동 경로와 사진 위치를 지도에 남김</span></li><li><span class="titled-list__title">커뮤니티</span><span class="titled-list__desc">게시물, 댓글, 좋아요, 팔로우. 공개 범위는 팔로워, 맞팔로우, 고른 친구 가운데 선택</span></li><li><span class="titled-list__title">채팅</span><span class="titled-list__desc">글, 사진, 위치, 게시물, 여행 계획을 주고받음</span></li><li><span class="titled-list__title">관리자</span><span class="titled-list__desc">신고와 문의 처리, 회원과 게시물 관리</span></li></ul></div>
+        <div class="section__body"><p>여행 전의 계획, 여행 중의 기록, 여행 후의 공유를 하나의 앱에서 연결한다.</p><ul class="titled-list"><li><span class="titled-list__title">여행 계획</span><span class="titled-list__desc">일정과 국가, 항공과 숙소, 준비물과 할 일을 기록하고 친구와 공유</span></li><li><span class="titled-list__title">여행 기록</span><span class="titled-list__desc">이동 경로와 사진 위치를 지도에 기록</span></li><li><span class="titled-list__title">커뮤니티</span><span class="titled-list__desc">게시물, 댓글, 좋아요, 팔로우. 공개 범위는 팔로워, 맞팔로우, 지정한 친구 중 선택</span></li><li><span class="titled-list__title">채팅</span><span class="titled-list__desc">글, 사진, 위치, 게시물, 여행 계획을 주고받음</span></li><li><span class="titled-list__title">관리자</span><span class="titled-list__desc">신고와 문의 처리, 회원과 게시물 관리</span></li></ul></div>
       </section>
       <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
         <h2 class="section__title" id="h-architecture">아키텍처</h2>
         <div class="section__body"><!--diagram:tripic-system-->
-<figure class="figure"><div class="diagram" role="region" aria-label="시스템 구성" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" class="dg" role="img" aria-label="Tripic 시스템 구성도. Flutter 앱이 Firebase의 Authentication, Cloud Firestore, Storage와 Google Maps Platform을 직접 쓴다">
+<figure class="figure"><div class="diagram" role="region" aria-label="시스템 구성" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" class="dg" role="img" aria-label="Tripic 시스템 구성도. Flutter 앱이 Firebase의 Authentication, Cloud Firestore, Storage와 Google Maps Platform을 직접 사용한다">
 <rect class="dg-group" x="8" y="8" width="504" height="416"/>
 <rect class="dg-group" x="608" y="8" width="344" height="264"/>
 <rect class="dg-group" x="608" y="304" width="344" height="120"/>
@@ -79,11 +79,11 @@
 <text class="dg-label" x="620" y="326">Google Maps Platform</text>
 <text class="dg-note" x="556" y="217" text-anchor="middle">사진</text>
 </svg></div><figcaption>시스템 구성. <a href="../images/diagrams/tripic-system.svg">크게 보기</a></figcaption></figure>
-<!--/diagram--><p>따로 서버를 두지 않고 앱이 Firebase를 직접 쓴다.</p></div>
+<!--/diagram--><p>별도 서버 없이 앱이 Firebase를 직접 사용한다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="tracking" aria-labelledby="h-tracking">
         <h2 class="section__title" id="h-tracking">경로 기록</h2>
-        <div class="section__body"><p>GPS 값은 흔들리고 저장은 비용이 든다. 믿을 만한 위치만 남기고, 저장은 모아서 한다.</p><dl class="kv "><dt class="kv__key">수집</dt><dd class="kv__value">5m 이동할 때마다, 또는 5초마다</dd><dt class="kv__key">버림</dt><dd class="kv__value">정확도가 30m보다 나쁘거나 3m 미만으로 움직인 위치</dd><dt class="kv__key">저장</dt><dd class="kv__value">새 좌표 10개 또는 30초마다 Firestore에 한 번</dd><dt class="kv__key">이어 쓰기</dt><dd class="kv__value">앱을 다시 켜면 끝내지 않은 기록을 불러와 이어감</dd></dl></div>
+        <div class="section__body"><p>GPS 값은 오차가 있고 저장에는 비용이 발생한다. 신뢰할 수 있는 위치만 남기고, 일괄 저장한다.</p><dl class="kv "><dt class="kv__key">수집</dt><dd class="kv__value">5m 이동할 때마다, 또는 5초마다</dd><dt class="kv__key">제외</dt><dd class="kv__value">정확도 오차가 30m를 초과하거나 이동 거리가 3m 미만인 위치</dd><dt class="kv__key">저장</dt><dd class="kv__value">새 좌표 10개 또는 30초마다 Firestore에 한 번</dd><dt class="kv__key">이어 쓰기</dt><dd class="kv__value">앱을 다시 실행하면 종료하지 않은 기록을 불러와 이어서 기록</dd></dl></div>
       </section>
       <section class="section section--detail section--compact" id="database" aria-labelledby="h-database">
         <h2 class="section__title" id="h-database">데이터베이스</h2>
@@ -111,9 +111,9 @@
 <g class="dg-node" data-id="chatRooms/messages"><rect class="dg-box" x="24" y="648" width="248" height="120"/><text class="dg-name" x="34" y="667">chatRooms/messages</text><path class="dg-rule" d="M24 676H272"/><text x="34" y="695">senderId, receiverId</text><text class="dg-type" x="188.5" y="695">uid</text><text x="34" y="715">type</text><text class="dg-type" x="188.5" y="715">글, 사진 등</text><text x="34" y="735">content</text><text class="dg-type" x="188.5" y="735">String</text><text x="34" y="755">timestamp</text><text class="dg-type" x="188.5" y="755">Timestamp</text></g>
 <g class="dg-node" data-id="notifications"><rect class="dg-box" x="704" y="24" width="232" height="120"/><text class="dg-name" x="714" y="43">notifications</text><path class="dg-rule" d="M704 52H936"/><text x="714" y="71">userId, fromUserId</text><text class="dg-type" x="863.7" y="71">users</text><text x="714" y="91">type</text><text class="dg-type" x="863.7" y="91">String</text><text x="714" y="111">postId, chatRoomId</text><text class="dg-type" x="863.7" y="111">선택</text><text x="714" y="131">isRead</text><text class="dg-type" x="863.7" y="131">Boolean</text></g>
 <g class="dg-node" data-id="reports"><rect class="dg-box" x="704" y="248" width="232" height="120"/><text class="dg-name" x="714" y="267">reports</text><path class="dg-rule" d="M704 276H936"/><text x="714" y="295">reporterId</text><text class="dg-type" x="793.3" y="295">users</text><text x="714" y="315">targetId</text><text class="dg-type" x="793.3" y="315">posts</text><text x="714" y="335">reason</text><text class="dg-type" x="793.3" y="335">String</text><text x="714" y="355">status</text><text class="dg-type" x="793.3" y="355">pending 등</text></g>
-<text class="dg-label" x="8" y="846">주요 필드만 적음. 실선은 하위 컬렉션, 점선은 문서 ID로만 이어진 참조</text>
+<text class="dg-label" x="8" y="846">주요 필드만 표기함. 실선은 하위 컬렉션, 점선은 문서 ID로만 연결된 참조</text>
 </svg></div><figcaption>Firestore 컬렉션 구조. <a href="../images/diagrams/tripic-erd.svg">크게 보기</a></figcaption></figure>
-<!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">작성자 이름을 게시물에 복사</span><span class="titled-list__desc">목록을 읽을 때 사용자 문서를 다시 부르지 않음</span></li><li><span class="titled-list__title">두 사람의 채팅방은 하나</span><span class="titled-list__desc">두 사용자 ID를 정렬해 이어 붙인 값을 문서 ID로 써서, 누가 먼저 시작해도 같은 방이 열림</span></li></ul></div>
+<!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">작성자 이름을 게시물에 복사</span><span class="titled-list__desc">목록을 읽을 때 사용자 문서를 다시 조회하지 않음</span></li><li><span class="titled-list__title">두 사용자 간 채팅방 단일화</span><span class="titled-list__desc">두 사용자 ID를 정렬해 결합한 값을 문서 ID로 사용하여, 누가 먼저 시작해도 같은 채팅방이 열림</span></li></ul></div>
       </section>
     </div>
   </div>

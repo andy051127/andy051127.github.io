@@ -57,5 +57,5 @@
 <text class="dg-label" x="20" y="806">공공데이터 영역 (9)</text>
 <text class="dg-note" x="272" y="270">SET NULL</text>
 <text class="dg-note" x="476" y="1505" text-anchor="middle">SET NULL</text>
-<text class="dg-label" x="8" y="1646">PK는 모두 BIGSERIAL. 두 영역 사이에는 FK가 없고, PostGIS 공간 쿼리로 읽어 결과를 waypoints_json에 남김</text>
+<text class="dg-label" x="8" y="1646">PK는 모두 BIGSERIAL. 두 영역 사이에는 FK가 없고, PostGIS 공간 쿼리로 읽어 결과를 waypoints_json에 저장함</text>
 </svg>

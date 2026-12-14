@@ -4,11 +4,11 @@ document.querySelectorAll('.handoff').forEach(box => {
   const NODES = [['Developer', '요구사항, 최종 승인'], ['Claude Code', '탐색, 설계, 리뷰'], ['.agent/', 'plan, report, review'], ['Codex', '구현, 테스트, 검증']];
   // 단계 이름, 보내는 곳, 받는 곳, 문서, 설명
   const STEPS = [
-    ['요구사항', 0, 1, '요구사항', 'Developer가 Claude Code에게', '만들 것을 전하면 Claude Code가 코드를 탐색하고 설계한다.'],
-    ['계획', 1, 3, 'plan.md', 'Claude Code가 Codex에게', '세션끼리 대화 기록이 공유되지 않으므로 상세 내용은 모두 이 파일에 적는다.'],
-    ['구현', 3, 1, 'report.md', 'Codex가 Claude Code에게', '구현하고 테스트한 결과를 적어 돌려준다.'],
-    ['리뷰', 1, 3, 'review.md', 'Claude Code가 Codex에게', '실제 git diff를 보고 문제를 P0, P1, P2로 나눈다. Codex는 그대로 따르지 않고 코드로 재검증한다.'],
-    ['승인', 1, 0, 'git diff', 'Claude Code가 Developer에게', '완료 기준은 AI의 말이 아니라 git diff와 테스트 결과다. 병합은 사람이 결정한다.'],
+    ['요구사항', 0, 1, '요구사항', 'Developer가 Claude Code에게', '요구사항을 전달하면 Claude Code가 코드를 탐색하고 설계한다.'],
+    ['계획', 1, 3, 'plan.md', 'Claude Code가 Codex에게', '세션 간 대화 기록이 공유되지 않으므로 상세 내용은 모두 이 파일에 기록한다.'],
+    ['구현', 3, 1, 'report.md', 'Codex가 Claude Code에게', '구현과 테스트 결과를 기록해 전달한다.'],
+    ['리뷰', 1, 3, 'review.md', 'Claude Code가 Codex에게', '실제 git diff를 검토해 문제를 P0, P1, P2로 분류한다. Codex는 그대로 따르지 않고 코드로 재검증한다.'],
+    ['승인', 1, 0, 'git diff', 'Claude Code가 Developer에게', '완료 기준은 AI의 주장이 아니라 git diff와 테스트 결과이다. 병합은 사람이 결정한다.'],
   ];
   const TIME = 650, DOC = [96, 34]; // 문서가 옮겨 가는 시간(ms), 문서 크기
   const still = matchMedia('(prefers-reduced-motion: reduce)');

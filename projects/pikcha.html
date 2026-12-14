@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pik-Cha! | 찬희</title>
-<meta name="description" content="Pik-Cha!: 촬영부터 인화, QR, 웨이팅까지 무인으로 도는 DIY 포토부스">
+<meta name="description" content="Pik-Cha!: 촬영부터 인화, QR, 웨이팅까지 무인으로 운영되는 DIY 포토부스">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../design_system/ds.css">
 </head>
@@ -21,7 +21,7 @@
   <div class="page-head grid">
     <div class="grid__main">
       <h1 class="page-head__title">Pik-Cha!</h1>
-      <p class="page-head__summary">DSLR로 찍고, 인화하고, 문자까지 사람 손 없이 흘러가는 인생네컷 포토부스와 웨이팅 시스템</p>
+      <p class="page-head__summary">DSLR 촬영, 인화, 문자 발송까지 무인으로 처리하는 인생네컷 포토부스와 웨이팅 시스템</p>
     </div>
   </div>
 
@@ -51,12 +51,12 @@
       </section>
       <section class="section section--detail section--compact" id="flow" aria-labelledby="h-flow">
         <h2 class="section__title" id="h-flow">흐름</h2>
-        <div class="section__body"><ol class="flow" aria-label="포토부스 흐름"><li><div><span class="flow__name">QR로 웨이팅 등록</span></div></li><li><div><span class="flow__name">순번 발급</span></div></li><li><div><span class="flow__name">부스에서 순번 입력</span></div></li><li><div><span class="flow__name">4컷 촬영</span></div></li><li><div><span class="flow__name">프레임 합성</span></div></li><li><div><span class="flow__name">업로드</span></div></li><li><div><span class="flow__name">자동 인화</span></div></li><li><div><span class="flow__name">완료 문자</span></div></li></ol><p>웨이팅 등록부터 완료 문자까지 사람 개입 없이 이어지게 만들었다.</p></div>
+        <div class="section__body"><ol class="flow" aria-label="포토부스 흐름"><li><div><span class="flow__name">QR로 웨이팅 등록</span></div></li><li><div><span class="flow__name">순번 발급</span></div></li><li><div><span class="flow__name">부스에서 순번 입력</span></div></li><li><div><span class="flow__name">4컷 촬영</span></div></li><li><div><span class="flow__name">프레임 합성</span></div></li><li><div><span class="flow__name">업로드</span></div></li><li><div><span class="flow__name">자동 인화</span></div></li><li><div><span class="flow__name">완료 문자</span></div></li></ol><p>웨이팅 등록부터 완료 문자까지 사람의 개입 없이 이어지도록 구성했다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
         <h2 class="section__title" id="h-architecture">아키텍처</h2>
         <div class="section__body"><!--diagram:pikcha-system-->
-<figure class="figure"><div class="diagram" role="region" aria-label="시스템 구성" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="dg" role="img" aria-label="Pik-Cha! 시스템 구성도. 손님 폰과 부스 PC, 프린트 워커가 API Gateway를 거쳐 Lambda 5개를 부르고, Lambda가 DynamoDB와 S3, SOLAPI를 쓴다">
+<figure class="figure"><div class="diagram" role="region" aria-label="시스템 구성" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="dg" role="img" aria-label="Pik-Cha! 시스템 구성도. 고객 단말과 부스 PC, 프린트 워커가 API Gateway를 거쳐 Lambda 5개를 호출하고, Lambda가 DynamoDB와 S3, SOLAPI를 사용한다">
 <rect class="dg-group" x="8" y="8" width="232" height="464"/>
 <rect class="dg-group" x="312" y="8" width="448" height="464"/>
 <rect class="dg-group" x="808" y="8" width="144" height="464"/>
@@ -69,7 +69,7 @@
 <g class="dg-link" data-from="s3" data-to="lambda"><path class="dg-edge" d="M640 336L640 232"/><g class="dg-end"><path d="M644.5 240L640 233L635.5 240"/></g></g>
 <g class="dg-link" data-from="booth" data-to="s3"><path class="dg-edge" d="M224 400L520 400L520 376L544 376"/><g class="dg-end"><path d="M536 380.5L543 376L536 371.5"/></g></g>
 <g class="dg-link" data-from="lambda" data-to="sms"><path class="dg-edge" d="M744 192L824 192"/><g class="dg-end"><path d="M816 196.5L823 192L816 187.5"/></g></g>
-<g class="dg-node" data-id="phone"><rect class="dg-box" x="24" y="48" width="200" height="56"/><text class="dg-name" x="36" y="71">손님 폰</text><text class="dg-sub" x="36" y="91">웨이팅 웹 (S3)</text></g>
+<g class="dg-node" data-id="phone"><rect class="dg-box" x="24" y="48" width="200" height="56"/><text class="dg-name" x="36" y="71">고객 단말</text><text class="dg-sub" x="36" y="91">웨이팅 웹 (S3)</text></g>
 <g class="dg-node" data-id="booth"><rect class="dg-box" x="24" y="368" width="200" height="56"/><text class="dg-name" x="36" y="391">부스 PC</text><text class="dg-sub" x="36" y="411">FastAPI, Canon EDSDK</text></g>
 <g class="dg-node" data-id="worker"><rect class="dg-box" x="24" y="152" width="200" height="56"/><text class="dg-name" x="36" y="175">프린트 워커</text><text class="dg-sub" x="36" y="195">5초마다 인쇄 큐 확인</text></g>
 <g class="dg-node" data-id="printer"><rect class="dg-box" x="24" y="248" width="200" height="56"/><text class="dg-name" x="36" y="271">Canon SELPHY</text><text class="dg-sub" x="36" y="291">인화</text></g>
@@ -84,7 +84,7 @@
 <text class="dg-note" x="648" y="288">업로드 이벤트</text>
 <text class="dg-note" x="352" y="420">presigned URL로 업로드</text>
 </svg></div><figcaption>시스템 구성. <a href="../images/diagrams/pikcha-system.svg">크게 보기</a></figcaption></figure>
-<!--/diagram--><div class="stack--tight stack"><p class="t-label">On-site</p><ol class="flow" aria-label="현장 인쇄 흐름"><li><div><span class="flow__name">프린트 워커</span></div></li><li><div><span class="flow__name">Canon SELPHY</span></div></li><li><div><span class="flow__name">SOLAPI 문자</span></div></li></ol></div><p class="t-meta">인쇄 큐를 5초마다 가져와 출력하고, 스풀 큐가 비면 완료 문자를 보낸다.</p></div>
+<!--/diagram--><div class="stack--tight stack"><p class="t-label">On-site</p><ol class="flow" aria-label="현장 인쇄 흐름"><li><div><span class="flow__name">프린트 워커</span></div></li><li><div><span class="flow__name">Canon SELPHY</span></div></li><li><div><span class="flow__name">SOLAPI 문자</span></div></li></ol></div><p class="t-meta">인쇄 큐를 5초마다 조회해 출력하고, 스풀 큐가 비면 완료 문자를 발송한다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
         <h2 class="section__title" id="h-design">핵심 설계</h2>
@@ -113,17 +113,17 @@
 <text class="dg-label" x="420" y="502">S3 사진 버킷</text>
 <text class="dg-note" x="184" y="292">번호 발급</text>
 <text class="dg-note" x="568" y="400">session_id 접두어</text>
-<text class="dg-label" x="8" y="646">점선 상자는 같은 테이블 안의 예약 키 아이템. 점선 연결은 키 값으로만 이어짐 (DynamoDB는 FK 없음)</text>
+<text class="dg-label" x="8" y="646">점선 상자는 같은 테이블 안의 예약 키 아이템. 점선 연결은 키 값으로만 연결됨 (DynamoDB는 FK 없음)</text>
 </svg></div><figcaption>저장 구조. <a href="../images/diagrams/pikcha-erd.svg">크게 보기</a></figcaption></figure>
-<!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">원자적 번호 발급</span><span class="titled-list__desc">카운터 아이템을 <code>if_not_exists(counter, 0) + 1</code>로 올려서, 번호가 비는 일은 있어도 중복은 생기지 않아요.</span></li><li><span class="titled-list__title">나눠서 쓰는 세션</span><span class="titled-list__desc">presign, logger Lambda가 같은 세션 아이템을 <code>update_item</code> + <code>if_not_exists</code>로 나눠 채워서, 어느 쪽이 먼저 와도 값이 덮이지 않아요.</span></li><li><span class="titled-list__title">한 번만 성공하는 상태 전환</span><span class="titled-list__desc">입장 처리를 <code>ConditionExpression</code>으로 걸어 같은 번호를 다시 넣어도 다음 팀이 두 번 호출되지 않아요.</span></li><li><span class="titled-list__title">경쟁 없는 인쇄 대기열</span><span class="titled-list__desc">인쇄 작업을 리스트 하나가 아니라 <code>__PRINT__</code> + session_id 정렬 키의 개별 아이템으로 둬서, 동시에 추가, 삭제해도 유실이 없어요. URL은 저장하지 않고 가져갈 때마다 presigned URL을 만들어요.</span></li><li><span class="titled-list__title">scan 대신 query</span><span class="titled-list__desc">status + ticket_number GSI로 대기 팀과 다음 호출 팀을 바로 찾아요.</span></li><li><span class="titled-list__title">양방향 연결, 개인정보 자동 삭제</span><span class="titled-list__desc">입장 시 티켓에 session_id, 세션에 ticketNumber를 함께 기록하고, 이름과 전화번호는 TTL로 행사 후 자동 삭제돼요. 날짜 기준은 KST로 통일했어요.</span></li></ul></div>
+<!--/diagram--><ul class="titled-list"><li><span class="titled-list__title">원자적 번호 발급</span><span class="titled-list__desc">카운터 아이템을 <code>if_not_exists(counter, 0) + 1</code>로 증가시켜, 번호가 누락될 수는 있어도 중복은 발생하지 않는다.</span></li><li><span class="titled-list__title">세션 분할 기록</span><span class="titled-list__desc">presign, logger Lambda가 같은 세션 아이템을 <code>update_item</code> + <code>if_not_exists</code>로 나눠 기록하여, 처리 순서와 관계없이 값이 덮어쓰이지 않는다.</span></li><li><span class="titled-list__title">한 번만 성공하는 상태 전환</span><span class="titled-list__desc">입장 처리를 <code>ConditionExpression</code>으로 제한하여, 같은 번호를 다시 입력해도 다음 팀이 중복 호출되지 않는다.</span></li><li><span class="titled-list__title">경쟁 없는 인쇄 대기열</span><span class="titled-list__desc">인쇄 작업을 리스트 하나가 아니라 <code>__PRINT__</code> + session_id 정렬 키의 개별 아이템으로 저장하여, 동시에 추가, 삭제해도 유실이 없다. URL은 저장하지 않고 조회할 때마다 presigned URL을 생성한다.</span></li><li><span class="titled-list__title">scan 대신 query</span><span class="titled-list__desc">status + ticket_number GSI로 대기 팀과 다음 호출 팀을 바로 조회한다.</span></li><li><span class="titled-list__title">양방향 연결, 개인정보 자동 삭제</span><span class="titled-list__desc">입장 시 티켓에 session_id, 세션에 ticketNumber를 함께 기록하고, 이름과 전화번호는 TTL로 행사 후 자동 삭제된다. 날짜 기준은 KST로 통일했다.</span></li></ul></div>
       </section>
       <section class="section section--detail section--compact" id="troubleshooting" aria-labelledby="h-troubleshooting">
         <h2 class="section__title" id="h-troubleshooting">트러블슈팅</h2>
-        <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">처리 순서에 따라 세션 정보가 사라짐</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value"><code>put_item</code>이 먼저 기록된 이름과 전화번호를 통째로 덮어씀</dd><dt class="kv__key">해결</dt><dd class="kv__value"><code>update_item</code> + <code>if_not_exists</code>로 기존 값을 지키며 상태만 채움</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">인쇄가 끝나기 전에 문자가 갈 수 있음</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">인쇄 명령을 보낸 시점과 실제 출력 완료 시점이 다름</dd><dt class="kv__key">해결</dt><dd class="kv__value">Windows 스풀 큐가 완전히 빈 뒤에만 완료 보고와 문자 발송, 중복 발송 플래그</dd></dl></div></div></div>
+        <div class="section__body"><div class="stack--loose stack"><div class="stack--tight stack"><h3 class="titled-list__title">처리 순서에 따른 세션 정보 유실</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value"><code>put_item</code>이 먼저 기록된 이름과 전화번호를 모두 덮어씀</dd><dt class="kv__key">해결</dt><dd class="kv__value"><code>update_item</code> + <code>if_not_exists</code>로 기존 값을 유지하며 상태만 기록</dd></dl></div><div class="stack--tight stack"><h3 class="titled-list__title">인쇄 완료 전 문자가 발송될 수 있음</h3><dl class="kv kv--key-s"><dt class="kv__key">원인</dt><dd class="kv__value">인쇄 명령을 보낸 시점과 실제 출력 완료 시점이 다름</dd><dt class="kv__key">해결</dt><dd class="kv__value">Windows 스풀 큐가 완전히 비워진 뒤에만 완료 보고와 문자 발송, 중복 발송 플래그</dd></dl></div></div></div>
       </section>
       <section class="section section--detail section--compact" id="notes" aria-labelledby="h-notes">
         <h2 class="section__title" id="h-notes">회고</h2>
-        <div class="section__body"><p>웨이팅 번호와 세션이 DB에서 직접 연결되지 않아 문자가 누락될 수 있다. 서버가 연결 관계를 기록하는 것이 개선안이다.</p></div>
+        <div class="section__body"><p>웨이팅 번호와 세션이 DB에서 직접 연결되지 않아 문자가 누락될 수 있다. 개선안은 서버가 연결 관계를 기록하는 것이다.</p></div>
       </section>
       <section class="section section--detail" id="links" aria-labelledby="h-links">
         <h2 class="section__title" id="h-links">링크</h2>

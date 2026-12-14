@@ -125,7 +125,7 @@ document.querySelectorAll('a[data-copy]').forEach(link => {
   status.className = 'copy-status';
   status.setAttribute('role', 'status');
   link.classList.add('has-copy');
-  link.title = '눌러서 주소 복사';
+  link.title = '클릭하여 주소 복사';
   link.append(status);
 
   let timer = 0;
@@ -133,7 +133,7 @@ document.querySelectorAll('a[data-copy]').forEach(link => {
     event.preventDefault();
     let ok = true;
     try { await navigator.clipboard.writeText(link.dataset.copy); } catch { ok = false; }
-    status.textContent = ok ? '복사됨' : '복사하지 못함';
+    status.textContent = ok ? '복사됨' : '복사 실패';
     clearTimeout(timer);
     timer = setTimeout(() => { status.textContent = ''; }, 1500);
   });

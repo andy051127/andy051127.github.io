@@ -69,5 +69,5 @@
 <text class="dg-note" x="312" y="200">owner</text>
 <text class="dg-note" x="488" y="73" text-anchor="middle">from, to</text>
 <text class="dg-note" x="864" y="408">outbox</text>
-<text class="dg-label" x="8" y="1206">주요 키만 적음. 점선 테이블은 다른 테이블과 이어지지 않음</text>
+<text class="dg-label" x="8" y="1206">주요 키만 표기함. 점선 테이블은 다른 테이블과 연결되지 않음</text>
 </svg>
