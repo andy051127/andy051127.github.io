@@ -73,6 +73,17 @@ document.querySelectorAll('.handoff').forEach(box => {
   };
 
   steps.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+  // ←→: 그림이 화면에 보이면 먼저 누르지 않아도 된다. 다른 링크나 버튼에 포커스가 있으면 건드리지 않는다
+  addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], inBox = box.contains(document.activeElement);
+    if (!d || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !(inBox || document.activeElement === document.body)) return;
+    const r = svg.getBoundingClientRect(), mid = r.top + r.height / 2;
+    if (!inBox && (mid < 0 || mid > innerHeight)) return;
+    e.preventDefault();
+    if (!steps[now + d]) return;
+    show(now + d, true);
+    if (inBox) steps[now].focus();
+  });
   const fit = () => {
     const w = Math.floor(svg.getBoundingClientRect().width);
     if (!w || w === width) return;
