@@ -23,3 +23,20 @@
 .dg-end circle { fill: var(--color-draft); }
 .dg-note { font-size: 13px; fill: var(--color-ink-2); paint-order: stroke; stroke: var(--color-draft); stroke-width: 5px; stroke-linejoin: round; }
 /* /svg */
+
+/* 상자를 누르면 이어진 선과 상자만 진해지고, 나머지 선은 옅어진다. 글자는 흐리게 하지 않는다 (diagram.js) */
+.dg.is-live :is(.dg-link, .dg-box) { transition: opacity var(--motion-swap), stroke-width var(--motion-swap); }
+.dg-node[role=button] { cursor: pointer; outline: none; }
+.dg-node.is-on .dg-box, .dg-node:focus-visible .dg-box { stroke-width: 2.5; }
+@media (hover: hover) { .dg-node[role=button]:hover .dg-box { stroke-width: 2.5; } }
+.dg.is-picked .dg-link:not(.is-on) { opacity: .22; }
+.dg-link.is-on .dg-edge, .dg-link.is-on .dg-end { stroke-width: 2.25; }
+.dg-node[aria-pressed=true] .dg-box { fill: var(--color-ink); }
+.dg-node[aria-pressed=true] text { fill: var(--color-paper); }
+.dg-node[aria-pressed=true] .dg-rule { stroke: var(--color-paper); }
+.dg-node:focus-visible .dg-box { stroke-width: 4; }
+.figure figcaption.has-note { display: flex; flex-wrap: wrap; column-gap: .4em; }
+.diagram__note { margin-left: auto; }
+.diagram__read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 좁은 화면: 안내를 늘 따로 한 줄에 두어, 누를 때 아래가 밀리지 않게 */
+@media (max-width: 640px) { .diagram__note { flex-basis: 100%; margin-left: 0; } }
