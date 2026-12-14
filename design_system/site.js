@@ -28,11 +28,22 @@ document.querySelectorAll('.toc').forEach(toc => {
   update();
 });
 
-// 상단 메뉴: 첫 화면이 메뉴 뒤에 있는 동안은 도면지, 지나가면 종이색.
-const header = document.querySelector('.site-header'), banner = document.querySelector('.banner');
-if (header && banner) {
-  const update = () => header.classList.toggle('is-draft', banner.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
-  addEventListener('scroll', update, { passive: true });
+// 상단 메뉴: 메뉴 아래 끝에 걸친 바탕을 따라간다. 도면지(첫 화면, 프로젝트 배너)면 도면지,
+// 띠 섹션이면 띠 색, 그 밖에는 종이색.
+const header = document.querySelector('.site-header');
+if (header) {
+  const drafts = [...document.querySelectorAll('.banner, .section-banner')];
+  const bands = [...document.querySelectorAll('.section--band')];
+  const covers = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const y = header.getBoundingClientRect().bottom;
+    const draft = drafts.some(el => covers(el, y));
+    header.classList.toggle('is-draft', draft);
+    header.classList.toggle('is-band', !draft && bands.some(el => covers(el, y)));
+  };
+  addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
   addEventListener('resize', update);
   update();
 }

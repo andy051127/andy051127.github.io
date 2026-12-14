@@ -27,6 +27,8 @@
   box-shadow: 0 0 0 100vmax var(--color-band);
   clip-path: inset(0 -100vmax);
 }
+/* 맨 끝 띠는 바로 아래 푸터와 붙인다 */
+.section--band:last-child { margin-bottom: 0; }
 
 /* 3열 중 2열 | 1열. 프로젝트 3열과 같은 선에 맞는다 */
 .section__split {

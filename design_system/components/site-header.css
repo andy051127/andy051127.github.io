@@ -1,12 +1,15 @@
-/* 1. site-header: 상단 메뉴. 화면 위에 붙어 있고, 첫 화면 위에서는 도면지, 본문에서는 종이색 */
+/* 1. site-header: 상단 메뉴. 화면 위에 붙어 있고, 뒤에 있는 페이지 바탕(도면지, 띠, 종이색)을 따라간다 */
 .site-header {
   position: sticky;
   top: calc(var(--size-header-stuck) - var(--size-header));
   z-index: 1;
   height: var(--size-header);
   background: var(--color-paper);
+  transition: background-color var(--motion-fade);
 }
-/* 도면지 층 (바탕은 banner.css). is-draft는 첫 화면이 메뉴 뒤에 있는 동안만 붙는다 (site.js) */
+/* 띠 섹션 위에 있을 때는 띠 색 (site.js) */
+.site-header.is-band { background: var(--color-band); }
+/* 도면지 층 (바탕은 banner.css). is-draft는 첫 화면이나 프로젝트 배너가 메뉴 뒤에 있는 동안만 붙는다 (site.js) */
 .site-header::before {
   content: "";
   position: absolute;
