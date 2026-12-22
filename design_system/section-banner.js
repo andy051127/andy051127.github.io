@@ -1,9 +1,13 @@
-// 프로젝트 배너 (README 7장, 9장). 첫 화면과 같은 방식으로 조립한 "Projects". 스크롤하면 경계선이 지나가며 도면이 완성본으로 채워진다.
+// 프로젝트 배너 (README 7장, 9장). 첫 화면과 같은 방식으로 조립한 "Projects" (?focus=ax 면 "Workflow", focus.js). 스크롤하면 경계선이 지나가며 도면이 완성본으로 채워진다.
 (() => {
   const cv = document.querySelector('.section-banner__art');
   if (!cv) return;
-  const A = Math.PI, NAME = [...'Projects'], T = 34, L = 100, GAP = 14, D = 52, m = T / 2, r = (L - T) / 2, R = L - m;
-  const J = 44, at = i => i * (L + GAP) - (i > 2 ? J : 0), lo = i => i === 3 ? J : 0, w = at(7) + L; // j는 왼쪽 빈 곳만큼 당긴다
+  const word = document.documentElement.dataset.focus === 'ax' ? 'Workflow' : 'Projects';
+  const A = Math.PI, NAME = [...word], T = 34, L = 100, GAP = 14, D = 52, m = T / 2, r = (L - T) / 2, R = L - m;
+  // 글자 폭: W, w는 U 두 개를 이은 모양이라 넓다. j는 왼쪽 빈 곳만큼 당긴다
+  const J = 44, size = c => 'Ww'.includes(c) ? 2 * L - T : L, lo = i => NAME[i] === 'j' ? J : 0, starts = [];
+  NAME.reduce((p, c) => { if (c === 'j') p -= J; starts.push(p); return p + size(c) + GAP; }, 0);
+  const at = i => starts[i], w = at(NAME.length - 1) + size(NAME[NAME.length - 1]);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, box = cv.parentElement;
 
   // 글자: 기준선 y=0, 폭 L, h 대문자 높이, x 소문자 높이, D 기준선 아래 길이
@@ -27,6 +31,21 @@
       pen(() => { g.moveTo(32, -h * .94); g.lineTo(32, -50); g.arc(65, -50, r, A, A / 2, true); g.lineTo(96, -m); });
       pen(() => { g.moveTo(0, -x + T * .4); g.lineTo(92, -x + T * .4); }, T * .8);
     }
+    if ('Ww'.includes(c)) {
+      const top = c === 'W' ? h : x, mid = top * .62;
+      pen(() => { g.moveTo(m, -top); g.lineTo(m, -50); g.arc(50, -50, r, A, 0, true); g.lineTo(R, -mid); });
+      pen(() => { g.moveTo(R, -50); g.arc(R + r, -50, r, A, 0, true); g.lineTo(R + 2 * r, -top); });
+    }
+    if (c === 'k') {
+      pen(() => { g.moveTo(m, 0); g.lineTo(m, -h); });
+      pen(() => { g.moveTo(m, -x * .3); g.lineTo(L - 4, -x); });
+      pen(() => { g.moveTo(44, -x * .52); g.lineTo(L - 2, 0); });
+    }
+    if (c === 'f') {
+      pen(() => { g.moveTo(32, 0); g.lineTo(32, -h + 50); g.arc(65, -h + 50, r, A, -A / 2); g.lineTo(96, -h + m); });
+      pen(() => { g.moveTo(0, -x + T * .4); g.lineTo(92, -x + T * .4); }, T * .8);
+    }
+    if (c === 'l') pen(() => { g.moveTo(32, -h); g.lineTo(32, -50); g.arc(65, -50, r, A, A / 2, true); g.lineTo(96, -m); });
     if (c === 's') {
       const y = -x / 2;
       pen(() => { g.moveTo(R, -x * .7); g.lineTo(R, -x + 50); g.arc(50, -x + 50, r, 0, A, true); g.lineTo(m, y - r); g.arc(50, y - r, r, A, A / 2, true); g.arc(50, y + r, r, -A / 2, 0); g.lineTo(R, -50); g.arc(50, -50, r, 0, A); g.lineTo(m, -x * .3); });
@@ -56,14 +75,15 @@
     q.globalAlpha = .28;
     for (const y of [0, 50, x / 2, x - 50, x, h, -D]) line(0, px(Y(y)), W, px(Y(y)));
     q.setLineDash([10, 4, 2, 4]);
-    NAME.forEach((c, i) => { for (const v of [lo(i), L]) line(px(X(at(i) + v)), px(Y(h) - off * 1.3), px(X(at(i) + v)), px(Y(-D) + off * .6)); });
+    NAME.forEach((c, i) => { for (const v of [lo(i), size(c)]) line(px(X(at(i) + v)), px(Y(h) - off * 1.3), px(X(at(i) + v)), px(Y(-D) + off * .6)); });
     q.setLineDash([]);
-    const centers = { P: [h - 50], r: [x - 50], o: [x - 50, 50], j: [50 - D], e: [x - 50, 50], c: [x - 50, 50], t: [], s: [x - 50, 50] };
-    NAME.forEach((c, i) => { for (const y of centers[c]) for (const a of [50, 50 - T]) { q.beginPath(); q.arc(X(at(i) + 50), Y(y), a * k, 0, 2 * A); q.stroke(); } });
+    const centers = { P: [h - 50], r: [x - 50], o: [x - 50, 50], j: [50 - D], e: [x - 50, 50], c: [x - 50, 50], t: [], s: [x - 50, 50], k: [], f: [h - 50], l: [50], W: [50], w: [50] };
+    const across = c => 'Ww'.includes(c) ? [50, R + r] : c === 'f' || c === 'l' ? [65] : [50];
+    NAME.forEach((c, i) => { for (const y of centers[c]) for (const cx of across(c)) for (const a of [50, 50 - T]) { q.beginPath(); q.arc(X(at(i) + cx), Y(y), a * k, 0, 2 * A); q.stroke(); } });
     // 치수선: 양 끝에 사선 눈금
     q.globalAlpha = 1; const t = small ? 3 : 5;
     const dim = (...p) => { const [a, b, c, e] = p.map(px); line(a, b, c, e); for (const [u, v] of [[a, b], [c, e]]) line(u - t, v + t, u + t, v - t); };
-    NAME.forEach((c, i) => dim(X(at(i) + lo(i)), Y(h) - off * .8, X(at(i) + L), Y(h) - off * .8));
+    NAME.forEach((c, i) => dim(X(at(i) + lo(i)), Y(h) - off * .8, X(at(i) + size(c)), Y(h) - off * .8));
     dim(X(w) + off * .6, Y(0), X(w) + off * .6, Y(x));
     if (!small) dim(X(w) + off * 1.4, Y(0), X(w) + off * 1.4, Y(h));
 
