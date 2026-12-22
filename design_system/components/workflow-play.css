@@ -9,11 +9,6 @@
 .workflow-focus .section__split > :last-child > ol > li { margin: 0; } /* 세 칸 윗줄을 맞춘다 */
 @media (max-width: 1024px) { .workflow-focus .section__split > :last-child > ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }
 
-/* 흐름을 누르면 상세 페이지의 작업 순서 그림(handoff)으로 바뀐다 */
-.workflow-trigger { cursor: pointer; width: fit-content; }
-.workflow-trigger:hover .flow__name { color: var(--color-hover); }
-.workflow-trigger:focus-visible { outline: var(--focus-ring) solid var(--color-ink); outline-offset: var(--space-2); }
-.workflow-handoff { animation: workflow-in .5s cubic-bezier(.3, 0, .2, 1); }
+/* 흐름 자리의 작업 순서 그림(handoff). 그림을 누르면 처음부터 재생한다 */
+.workflow-handoff .handoff__sheet { cursor: pointer; }
 .workflow-handoff .handoff__note { font-size: var(--fs-lead); }
-@keyframes workflow-in { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { .workflow-handoff { animation: none; } }
