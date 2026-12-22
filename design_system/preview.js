@@ -57,7 +57,8 @@
     return `<svg class="preview__plan preview__plan--${vert ? 'v' : 'h'}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines}${boxes}</svg>`;
   };
 
-  const section = document.querySelector('#projects .section');
+  // ?focus=ax 에서는 #projects 자체가 섹션이다 (focus.js)
+  const section = document.querySelector('#projects .section') || document.getElementById('projects');
   const rows = [...section.querySelectorAll('.feature, .line-item:not(.line-item--note)')];
 
   const items = [];
