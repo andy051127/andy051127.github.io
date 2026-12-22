@@ -5,7 +5,7 @@
   const word = document.documentElement.dataset.focus === 'ax' ? 'Workflow' : 'Projects';
   const A = Math.PI, NAME = [...word], T = 34, L = 100, GAP = 14, D = 52, m = T / 2, r = (L - T) / 2, R = L - m;
   // 글자 폭: W, w는 U 두 개를 이은 모양이라 넓다. j는 왼쪽 빈 곳만큼 당긴다
-  const J = 44, size = c => 'Ww'.includes(c) ? 2 * L - T : L, lo = i => NAME[i] === 'j' ? J : 0, starts = [];
+  const J = 44, size = c => 'Ww'.includes(c) ? 162 : c === 'l' ? T : L, lo = i => NAME[i] === 'j' ? J : 0, starts = [];
   NAME.reduce((p, c) => { if (c === 'j') p -= J; starts.push(p); return p + size(c) + GAP; }, 0);
   const at = i => starts[i], w = at(NAME.length - 1) + size(NAME[NAME.length - 1]);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, box = cv.parentElement;
@@ -31,21 +31,20 @@
       pen(() => { g.moveTo(32, -h * .94); g.lineTo(32, -50); g.arc(65, -50, r, A, A / 2, true); g.lineTo(96, -m); });
       pen(() => { g.moveTo(0, -x + T * .4); g.lineTo(92, -x + T * .4); }, T * .8);
     }
-    if ('Ww'.includes(c)) {
-      const top = c === 'W' ? h : x, mid = top * .62;
-      pen(() => { g.moveTo(m, -top); g.lineTo(m, -50); g.arc(50, -50, r, A, 0, true); g.lineTo(R, -mid); });
-      pen(() => { g.moveTo(R, -50); g.arc(R + r, -50, r, A, 0, true); g.lineTo(R + 2 * r, -top); });
-    }
+    // 사선 글자는 획을 위아래로 늘려 그린 뒤 기준선과 윗선에서 잘라 끝을 수평으로 맞춘다
+    const cut = (top, f, wide = 400) => { g.save(); g.beginPath(); g.rect(0, -top, wide, top); g.clip(); g.lineJoin = 'miter'; g.miterLimit = 20; f(); g.restore(); };
+    const zig = (top, xs) => pen(() => xs.forEach((v, i) => { const y = i % 2 ? 0 : -top, o = i % 2 ? 60 : -60; i ? g.lineTo(v, y) : g.moveTo(v - (xs[1] - v) * 60 / top, y - 60); if (i === xs.length - 1) g.lineTo(v + (v - xs[i - 1]) * 60 / top, y + o); }), T * .9);
+    if (c === 'W') cut(h, () => zig(h, [m + 4, 50, 83, 116, 162 - m]));
+    if (c === 'w') cut(x, () => zig(x, [m + 4, 50, 83, 116, 162 - m]));
     if (c === 'k') {
       pen(() => { g.moveTo(m, 0); g.lineTo(m, -h); });
-      pen(() => { g.moveTo(m, -x * .3); g.lineTo(L - 4, -x); });
-      pen(() => { g.moveTo(44, -x * .52); g.lineTo(L - 2, 0); });
+      cut(x, () => { pen(() => { g.moveTo(m, -x * .28); g.lineTo(L + 40, -x - 60); }); pen(() => { g.moveTo(m + 30, -x * .52); g.lineTo(L + 30, 60); }); }, L);
     }
     if (c === 'f') {
-      pen(() => { g.moveTo(32, 0); g.lineTo(32, -h + 50); g.arc(65, -h + 50, r, A, -A / 2); g.lineTo(96, -h + m); });
-      pen(() => { g.moveTo(0, -x + T * .4); g.lineTo(92, -x + T * .4); }, T * .8);
+      pen(() => { g.moveTo(m, 0); g.lineTo(m, -h + 50); g.arc(50, -h + 50, r, A, -A / 2); g.lineTo(L - 10, -h + m); });
+      pen(() => { g.moveTo(0, -x + T * .4); g.lineTo(L - 24, -x + T * .4); }, T * .8);
     }
-    if (c === 'l') pen(() => { g.moveTo(32, -h); g.lineTo(32, -50); g.arc(65, -50, r, A, A / 2, true); g.lineTo(96, -m); });
+    if (c === 'l') pen(() => { g.moveTo(m, 0); g.lineTo(m, -h); });
     if (c === 's') {
       const y = -x / 2;
       pen(() => { g.moveTo(R, -x * .7); g.lineTo(R, -x + 50); g.arc(50, -x + 50, r, 0, A, true); g.lineTo(m, y - r); g.arc(50, y - r, r, A, A / 2, true); g.arc(50, y + r, r, -A / 2, 0); g.lineTo(R, -50); g.arc(50, -50, r, 0, A); g.lineTo(m, -x * .3); });
@@ -77,9 +76,8 @@
     q.setLineDash([10, 4, 2, 4]);
     NAME.forEach((c, i) => { for (const v of [lo(i), size(c)]) line(px(X(at(i) + v)), px(Y(h) - off * 1.3), px(X(at(i) + v)), px(Y(-D) + off * .6)); });
     q.setLineDash([]);
-    const centers = { P: [h - 50], r: [x - 50], o: [x - 50, 50], j: [50 - D], e: [x - 50, 50], c: [x - 50, 50], t: [], s: [x - 50, 50], k: [], f: [h - 50], l: [50], W: [50], w: [50] };
-    const across = c => 'Ww'.includes(c) ? [50, R + r] : c === 'f' || c === 'l' ? [65] : [50];
-    NAME.forEach((c, i) => { for (const y of centers[c]) for (const cx of across(c)) for (const a of [50, 50 - T]) { q.beginPath(); q.arc(X(at(i) + cx), Y(y), a * k, 0, 2 * A); q.stroke(); } });
+    const centers = { P: [h - 50], r: [x - 50], o: [x - 50, 50], j: [50 - D], e: [x - 50, 50], c: [x - 50, 50], t: [], s: [x - 50, 50], k: [], f: [h - 50], l: [], W: [], w: [] };
+        NAME.forEach((c, i) => { for (const y of centers[c]) for (const a of [50, 50 - T]) { q.beginPath(); q.arc(X(at(i) + 50), Y(y), a * k, 0, 2 * A); q.stroke(); } });
     // 치수선: 양 끝에 사선 눈금
     q.globalAlpha = 1; const t = small ? 3 : 5;
     const dim = (...p) => { const [a, b, c, e] = p.map(px); line(a, b, c, e); for (const [u, v] of [[a, b], [c, e]]) line(u - t, v + t, u + t, v - t); };
