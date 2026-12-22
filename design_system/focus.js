@@ -30,6 +30,7 @@
     // 프로젝트: 다른 메인 섹션처럼 제목 + 치수선
     const section = document.createElement('section'), head = document.createElement('h2'), body = document.createElement('div'), box = document.createElement('div');
     section.className = 'section section--main';
+    section.style.paddingTop = 'var(--layout-section)'; // 워크플로 띠가 상자 끝이라 아래 여백이 없어진다(:last-child). 위 여백으로 띄운다
     section.id = 'projects';
     section.setAttribute('aria-labelledby', 'projects-title');
     head.className = 'section__title';
