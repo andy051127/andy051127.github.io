@@ -18,7 +18,7 @@
     workflow.removeAttribute('aria-labelledby');
     const title = banner.querySelector('h2');
     title.id = 'workflow-title';
-    title.textContent = '개발 워크플로';
+    title.textContent = 'AI 워크플로';
     block.id = 'workflow';
     block.setAttribute('aria-labelledby', 'workflow-title');
     banner.style.marginBottom = '0'; // 띠가 배너 바로 아래에서 시작한다

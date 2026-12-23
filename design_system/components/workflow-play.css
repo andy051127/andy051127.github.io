@@ -5,9 +5,11 @@
 .workflow-focus .flow__name { font-size: var(--fs-h2); line-height: var(--lh-tight); }
 .workflow-focus .flow > li + li::before { font-size: var(--fs-h3); }
 .workflow-focus .flow__desc { font-size: var(--fs-body); }
-.workflow-focus .section__split > :last-child > ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); font-size: var(--fs-lead); }
-.workflow-focus .section__split > :last-child > ol > li { margin: 0; } /* 세 칸 윗줄을 맞춘다 */
-@media (max-width: 1024px) { .workflow-focus .section__split > :last-child > ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }
+.workflow-focus .workflow-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); max-width: none; }
+.workflow-focus .workflow-points .titled-list__title { font-size: var(--fs-h3); font-weight: 600; }
+.workflow-focus .workflow-points .titled-list__desc { font-size: var(--fs-lead); }
+.workflow-focus .workflow-points > li { margin: 0; } /* 칸 윗줄을 맞춘다 */
+@media (max-width: 1024px) { .workflow-focus .workflow-points { grid-template-columns: minmax(0, 1fr); } }
 
 /* 흐름 자리의 작업 순서 그림(handoff). 그림을 누르면 처음부터 재생한다 */
 .workflow-handoff .handoff__sheet { cursor: pointer; }
