@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engineering Workflow (ORCA) | 찬희</title>
-<meta name="description" content="Claude Code와 Codex를 역할별로 분리해 운영하는 멀티 에이전트 AI 개발 환경">
+<title>AI Workflow (ORCA) | 찬희</title>
+<meta name="description" content="ORCA 터미널에서 Claude Code와 Codex가 한 팀처럼 설계, 구현, 리뷰를 이어 가는 협업 개발 환경">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="design_system/ds.css">
 </head>
@@ -20,36 +20,40 @@
 <main class="container">
   <div class="page-head grid">
     <div class="grid__main">
-      <h1 class="page-head__title">Engineering Workflow (ORCA)</h1>
-      <p class="page-head__summary">Claude Code와 Codex를 역할별로 분리해 운영하는 멀티 에이전트 AI 개발 환경</p>
+      <h1 class="page-head__title">AI Workflow (ORCA)</h1>
+      <p class="page-head__summary">ORCA 터미널에서 Claude Code와 Codex가 한 팀처럼 설계, 구현, 리뷰를 이어 가는 협업 개발 환경</p>
     </div>
   </div>
 
   <div class="grid">
     <nav class="toc grid__rail" aria-label="목차">
       <p class="toc__label">목차</p>
-      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">제작 배경</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#notes">한계</a></li></ul>
+      <ul class="toc__list"><li><a href="#overview">개요</a></li><li><a href="#problem">제작 배경</a></li><li><a href="#architecture">아키텍처</a></li><li><a href="#design">핵심 설계</a></li><li><a href="#change">활용 전후</a></li><li><a href="#notes">한계</a></li></ul>
     </nav>
     <div class="grid__main">
       <section class="section section--detail section--compact" id="overview" aria-labelledby="h-overview">
         <h2 class="section__title" id="h-overview">개요</h2>
-        <div class="section__body"><dl class="kv "><dt class="kv__key">형태</dt><dd class="kv__value">에이전트 지침 2종(CLAUDE.md, AGENTS.md) + Quick Command 6종</dd><dt class="kv__key">역할</dt><dd class="kv__value">설계, 구성</dd><dt class="kv__key">도구</dt><dd class="kv__value">ORCA CLI, Claude Code, OpenAI Codex, Git worktree</dd></dl></div>
+        <div class="section__body"><dl class="kv "><dt class="kv__key">형태</dt><dd class="kv__value">AI별 지침 파일 2종(CLAUDE.md, AGENTS.md) + <code>.agent</code> 작업 문서 3종(plan, report, review)</dd><dt class="kv__key">역할</dt><dd class="kv__value">직접 설계, 구성</dd><dt class="kv__key">도구</dt><dd class="kv__value">ORCA, Claude Code, OpenAI Codex, Claude Design, Git worktree, LLM API</dd><dt class="kv__key">적용</dt><dd class="kv__value">HA`WE 백엔드(4인 팀), 백엔드 테스트 561개 통과 (2026.11)</dd></dl></div>
       </section>
       <section class="section section--detail section--compact" id="problem" aria-labelledby="h-problem">
         <h2 class="section__title" id="h-problem">제작 배경</h2>
-        <div class="section__body"><p>하나의 AI에 탐색, 구현, 자체 리뷰를 모두 맡기면 단계 경계가 흐려지고, 검증 없이 "완료"로 보고된다.</p><p>역할을 나누고, 대화 대신 문서로 작업을 인계하며, 실제 diff와 테스트 결과로만 완료를 판단하도록 구성했다.</p></div>
+        <div class="section__body"><p>HA`WE 백엔드를 개발하며 AI에게 매번 하나씩 지시하는 방식이 비효율적이라고 판단했다. 그래서 작업마다 목표와 제약, 테스트 기준을 .md 문서로 정리하고, 이 문서를 팀원 간 업무 분배와 AI 프롬프트의 기준으로 삼았다.</p><p>또한 하나의 AI에 모든 일을 맡기니 설계와 구현이 뒤섞였고, 검증하지 않은 작업도 "완료"로 보고됐다. 서로 다른 두 AI가 결과를 검증하면 효율과 정확도를 함께 높일 수 있다고 보고, 각 AI의 강점에 맞춰 역할을 나눴다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="architecture" aria-labelledby="h-architecture">
         <h2 class="section__title" id="h-architecture">아키텍처</h2>
-        <div class="section__body"><div class="handoff"><ol class="flow" aria-label="역할 흐름"><li><div><span class="flow__name">Developer</span><span class="flow__desc">요구사항, 최종 승인</span></div></li><li><div><span class="flow__name">Claude Code</span><span class="flow__desc">탐색, 설계, 리뷰</span></div></li><li><div><span class="flow__name">.agent/</span><span class="flow__desc">plan, report, review</span></div></li><li><div><span class="flow__name">Codex</span><span class="flow__desc">구현, 테스트, 검증</span></div></li></ol><div class="stack--tight stack"><p class="t-label">작업 루프</p><ol class="flow" aria-label="작업 루프"><li><div><span class="flow__name">plan.md</span></div></li><li><div><span class="flow__name">구현</span></div></li><li><div><span class="flow__name">report.md</span></div></li><li><div><span class="flow__name">리뷰</span></div></li><li><div><span class="flow__name">review.md</span></div></li><li><div><span class="flow__name">재검증</span></div></li></ol></div></div><p class="t-meta">기능별 Git worktree 안에서 1:1로 협업한다.</p></div>
+        <div class="section__body"><div class="handoff"><ol class="flow" aria-label="역할 흐름"><li><div><span class="flow__name">Developer</span><span class="flow__desc">요구사항, 최종 결정</span></div></li><li><div><span class="flow__name">Claude Code</span><span class="flow__desc">탐색, 설계, 리뷰</span></div></li><li><div><span class="flow__name">.agent/</span><span class="flow__desc">plan, report, review</span></div></li><li><div><span class="flow__name">Codex</span><span class="flow__desc">구현, 테스트, 수정</span></div></li></ol><div class="stack--tight stack"><p class="t-label">작업 루프</p><ol class="flow" aria-label="작업 루프"><li><div><span class="flow__name">plan.md</span></div></li><li><div><span class="flow__name">구현</span></div></li><li><div><span class="flow__name">report.md</span></div></li><li><div><span class="flow__name">리뷰</span></div></li><li><div><span class="flow__name">review.md</span></div></li><li><div><span class="flow__name">재검증</span></div></li></ol></div></div><p class="t-meta">기능별 Git worktree 안에서 1:1로 협업한다.</p></div>
       </section>
       <section class="section section--detail section--compact" id="design" aria-labelledby="h-design">
         <h2 class="section__title" id="h-design">핵심 설계</h2>
-        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">파일 기반 작업 인계</span><span class="titled-list__desc">세션 간 대화 기록이 공유되지 않으므로 <code>.agent/*.md</code> 파일을 작업 계약으로 사용</span></li><li><span class="titled-list__title">메시지는 한 줄 신호로 제한</span><span class="titled-list__desc">ORCA 메시지는 "plan.md를 읽어라"와 같은 한 줄 신호로 제한하고, 상세 내용은 파일에 기록</span></li><li><span class="titled-list__title">완료 기준은 diff와 테스트</span><span class="titled-list__desc">완료 기준은 AI의 주장이 아닌 실제 git diff와 테스트, 빌드 결과</span></li><li><span class="titled-list__title">P0, P1, P2 리뷰</span><span class="titled-list__desc">리뷰는 P0, P1, P2로 분류하고, Codex는 리뷰를 그대로 따르지 않고 코드로 재검증</span></li><li><span class="titled-list__title">병합은 사람이 결정</span><span class="titled-list__desc">무단 reset, force push, 임의 commit 금지. 최종 병합 권한은 사람에게 있음</span></li></ul></div>
+        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__title">강점에 맞춘 역할</span><span class="titled-list__desc">각 AI의 강점을 분석해 AI별 지침 파일에 서로 다른 업무와 규칙을 정했다. Claude Code(<code>CLAUDE.md</code>)는 전체 흐름 파악과 판단에 강해 탐색, 설계, 리뷰를, Codex(<code>AGENTS.md</code>)는 계획을 코드로 옮기고 확인하는 데 강해 구현, 테스트, 수정을 맡는다.</span></li><li><span class="titled-list__title">문서로 소통</span><span class="titled-list__desc">두 AI는 서로의 대화를 볼 수 없다. 그래서 프로젝트 안의 <code>.agent</code> 폴더에서 plan.md(계획), report.md(구현 결과), review.md(리뷰)를 주고받는다.</span></li><li><span class="titled-list__title">메시지는 한 줄 신호로</span><span class="titled-list__desc">ORCA로는 "이 파일을 읽어라"는 신호만 보내고, 자세한 내용은 문서에 남긴다.</span></li><li><span class="titled-list__title">교차 리뷰</span><span class="titled-list__desc">코드를 작성하지 않은 다른 AI가 리뷰한다. 한 AI가 놓친 오류를 다른 관점에서 찾아내 코드의 정확성과 정밀성을 높인다.</span></li><li><span class="titled-list__title">검증과 최종 결정</span><span class="titled-list__desc">AI가 "완료"라고 해도 실제 변경 내용과 테스트 결과를 확인한 뒤 완료로 판단한다. 커밋과 병합은 사람이 최종 결정한다.</span></li></ul></div>
+      </section>
+      <section class="section section--detail section--compact" id="change" aria-labelledby="h-change">
+        <h2 class="section__title" id="h-change">활용 전후</h2>
+        <div class="section__body"><dl class="kv "><dt class="kv__key">전</dt><dd class="kv__value">하나의 AI에 모든 일을 맡기니 설계와 구현이 뒤섞였고, 검증하지 않은 작업도 "완료"로 보고됐다.</dd><dt class="kv__key">후</dt><dd class="kv__value">각 AI의 강점에 맞춰 업무를 나눠 불필요한 토큰 소모를 줄였다. 구현하지 않은 다른 AI가 결과를 교차 검증하면서 코드의 완성도가 높아졌다.</dd><dt class="kv__key">팀</dt><dd class="kv__value">작업 단위 문서 덕분에 팀원과 일을 나누기 쉬웠고, 새 AI 세션을 시작해도 배경 설명을 반복하지 않고 바로 이어서 작업할 수 있었다.</dd></dl></div>
       </section>
       <section class="section section--detail" id="notes" aria-labelledby="h-notes">
         <h2 class="section__title" id="h-notes">한계</h2>
-        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__desc">프롬프트 기반 운영 규칙이므로 CI, 브랜치 보호와 같은 기술적 강제력은 없다.</span></li><li><span class="titled-list__desc">생산성 향상 수치는 측정하지 않아 주장하지 않는다.</span></li></ul></div>
+        <div class="section__body"><ul class="titled-list"><li><span class="titled-list__desc">AI가 정해 둔 규칙을 항상 지킨다는 보장은 없고, 리뷰도 틀릴 수 있다. 그래서 리뷰 의견은 실제 코드로 다시 확인하고, 커밋과 병합은 사람이 결정한다.</span></li><li><span class="titled-list__desc">프롬프트 기반 운영 규칙이므로 CI, 브랜치 보호와 같은 기술적 강제력은 없다.</span></li><li><span class="titled-list__desc">생산성 향상 수치는 측정하지 않아 주장하지 않는다.</span></li></ul></div>
       </section>
     </div>
   </div>

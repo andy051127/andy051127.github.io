@@ -1,14 +1,14 @@
 // handoff.js: 워크플로 상세의 작업 순서 (README 9장 handoff). 단계를 누르면 문서가 보낸 쪽에서 받는 쪽으로 선을 따라 옮겨 간다.
 // 스크립트가 없으면 페이지에 있는 가로 흐름(flow)이 그대로 보인다.
 document.querySelectorAll('.handoff').forEach(box => {
-  const NODES = [['Developer', '요구사항, 최종 승인'], ['Claude Code', '탐색, 설계, 리뷰'], ['.agent/', 'plan, report, review'], ['Codex', '구현, 테스트, 검증']];
+  const NODES = [['Developer', '요구사항, 최종 결정'], ['Claude Code', '탐색, 설계, 리뷰'], ['.agent/', 'plan, report, review'], ['Codex', '구현, 테스트, 수정']];
   // 단계 이름, 보내는 곳, 받는 곳, 문서, 설명
   const STEPS = [
     ['요구사항', 0, 1, '요구사항', 'Developer가 Claude Code에게', '요구사항을 전달하면 Claude Code가 코드를 탐색하고 설계한다.'],
-    ['계획', 1, 3, 'plan.md', 'Claude Code가 Codex에게', '세션 간 대화 기록이 공유되지 않으므로 상세 내용은 모두 이 파일에 기록한다.'],
-    ['구현', 3, 1, 'report.md', 'Codex가 Claude Code에게', '구현과 테스트 결과를 기록해 전달한다.'],
-    ['리뷰', 1, 3, 'review.md', 'Claude Code가 Codex에게', '실제 git diff를 검토해 문제를 P0, P1, P2로 분류한다. Codex는 그대로 따르지 않고 코드로 재검증한다.'],
-    ['승인', 1, 0, 'git diff', 'Claude Code가 Developer에게', '완료 기준은 AI의 주장이 아니라 git diff와 테스트 결과이다. 병합은 사람이 결정한다.'],
+    ['계획', 1, 3, 'plan.md', 'Claude Code가 Codex에게', '두 AI는 서로의 대화를 볼 수 없어 계획을 이 파일에 남긴다. ORCA로는 "이 파일을 읽어라"는 신호만 보낸다.'],
+    ['구현', 3, 1, 'report.md', 'Codex가 Claude Code에게', '계획을 코드로 옮기고 테스트한 결과를 남긴다.'],
+    ['리뷰', 1, 3, 'review.md', 'Claude Code가 Codex에게', '코드를 작성하지 않은 AI가 리뷰해 놓친 오류를 다른 관점에서 찾는다. Codex는 리뷰 의견을 실제 코드로 다시 확인하고 수정한다.'],
+    ['승인', 1, 0, 'git diff', 'Claude Code가 Developer에게', 'AI가 "완료"라고 해도 실제 변경 내용과 테스트 결과를 확인한 뒤 완료로 판단한다. 커밋과 병합은 사람이 결정한다.'],
   ];
   const TIME = 650, DOC = [96, 34]; // 문서가 옮겨 가는 시간(ms), 문서 크기
   const still = matchMedia('(prefers-reduced-motion: reduce)');
